@@ -23,10 +23,21 @@
       "statsmodels": "0.14.5",
       "openpyxl": "3.1.5",
       "nbformat": "5.10.4",
-      "jupyter/nbconvert": "8.x"
+      "jupyter/nbconvert": "8.x",
+      "fastapi": "0.128.0",
+      "uvicorn": "0.44.0",
+      "pydantic": "2.12.5",
+      "joblib": "1.5.3",
+      "pytest": "9.0.2"
     },
-    "non_installe_volontairement": ["SHAP", "Optuna", "MLflow", "pandera", "plotly", "pytest",
-      "imbalanced-learn (installé mais non requis : classes équilibrées, SMOTE non justifié)"]
+    "non_installe_volontairement": [
+      "SHAP",
+      "Optuna",
+      "MLflow",
+      "pandera",
+      "plotly",
+      "imbalanced-learn (installé mais non requis : classes équilibrées, SMOTE non justifié)"
+    ]
   },
   "donnees": {
     "fichier_attribue": "CLASSIFICATION_Groupe5_AquacultureWaterQuality (2).xlsx (feuille 'in', 4301 lignes x 1 colonne textuelle)",
@@ -36,11 +47,26 @@
     "sha256_16_xlsx": "c7abb09d53017cac",
     "source_documentee": "V. Veeramsetty, R. Arabelli et T. Bernatin, 'Aquaculture - Water Quality Dataset', Mendeley Data, V1, 2024. DOI: 10.17632/y78ty2g293.1 (licence CC BY 4.0)",
     "nature": "Jeu synthétique : généré à partir des plages seuils (acceptable / souhaitable / stress) des variables pour la croissance des poissons en bassin, selon la description officielle du dépôt",
-    "signification_classes_documentee": {"0": "qualité excellente", "1": "qualité bonne", "2": "qualité mauvaise"},
-    "dimensions": [4300, 15],
-    "observations": 4300, "variables_explicatives": 14, "cible": "Water Quality (0, 1, 2)",
-    "manquants": 0, "doublons": 0, "colonnes_constantes": 0,
-    "distribution_classes": {"0": 1400, "1": 1400, "2": 1500}
+    "signification_classes_documentee": {
+      "0": "qualité excellente",
+      "1": "qualité bonne",
+      "2": "qualité mauvaise"
+    },
+    "dimensions": [
+      4300,
+      15
+    ],
+    "observations": 4300,
+    "variables_explicatives": 14,
+    "cible": "Water Quality (0, 1, 2)",
+    "manquants": 0,
+    "doublons": 0,
+    "colonnes_constantes": 0,
+    "distribution_classes": {
+      "0": 1400,
+      "1": 1400,
+      "2": 1500
+    }
   },
   "protocole": {
     "baseline_V0": {
@@ -52,11 +78,26 @@
         "RandomForest": "RandomForestClassifier(n_estimators=100, random_state=42)"
       },
       "resultats_test": {
-        "KNN": {"accuracy": 0.8558, "f1_macro": 0.8477},
-        "Regression_logistique": {"accuracy": 0.8140, "f1_macro": 0.8080},
-        "Arbre_decision": {"accuracy": 0.9233, "f1_macro": 0.9241},
-        "GaussianNB": {"accuracy": 0.8698, "f1_macro": 0.8640},
-        "RandomForest": {"accuracy": 0.9872, "f1_macro": 0.9873}
+        "KNN": {
+          "accuracy": 0.8558,
+          "f1_macro": 0.8477
+        },
+        "Regression_logistique": {
+          "accuracy": 0.814,
+          "f1_macro": 0.808
+        },
+        "Arbre_decision": {
+          "accuracy": 0.9233,
+          "f1_macro": 0.9241
+        },
+        "GaussianNB": {
+          "accuracy": 0.8698,
+          "f1_macro": 0.864
+        },
+        "RandomForest": {
+          "accuracy": 0.9872,
+          "f1_macro": 0.9873
+        }
       }
     },
     "experiences": {
@@ -68,7 +109,10 @@
       "V6": "ExtraTrees(300), GradientBoosting, HistGradientBoosting, Voting soft",
       "V7": "Sélection finale : classement, test de Wilcoxon apparié, CV imbriquée, évaluation test unique"
     },
-    "tableau_experiences": ["results/experiments_v1_v4.csv", "results/experiments_v5_v7.csv"],
+    "tableau_experiences": [
+      "results/experiments_v1_v4.csv",
+      "results/experiments_v5_v7.csv"
+    ],
     "decisions_retenues": {
       "V1": "RobustScaler retenu pour la grille KNN (gain +0,004) ; log1p retenu pour NB et LogReg uniquement",
       "V2": "Aucun traitement d'outiers retenu : la winsorisation agressive dégrade KNN (-0,017) ; la suppression des pH>14 est quasi neutre",
@@ -78,39 +122,119 @@
       "V6": "HistGradBoosting 0,9960 en tête mais gain non significatif face à la baseline",
       "V7": "Baseline RandomForest(100) conservée : Wilcoxon apparié p=0,0625 (non significatif, gain +0,004), parcimonie et interprétabilité retenues"
     },
-    "cv_imbriquee_f1_macro": {"moyenne": 0.9928, "ecart_type": 0.0044},
+    "cv_imbriquee_f1_macro": {
+      "moyenne": 0.9928,
+      "ecart_type": 0.0044
+    },
     "tests_statistiques": {
-      "wilcoxon_apparie_HGB_vs_RF": {"p": 0.0625, "conclusion": "non significatif à 5 %"},
-      "t_apparie_HGB_vs_RF": {"p": 0.1138},
-      "mcnemar_RF_vs_arbre_test": {"rf_seul_correct": 58, "arbre_seul_correct": 3, "p": 4.71e-12},
-      "bootstrap_test_B1000_F1_macro_RF": {"moyenne": 0.9873, "ic95": [0.982, 0.992]}
+      "wilcoxon_apparie_HGB_vs_RF": {
+        "p": 0.0625,
+        "conclusion": "non significatif à 5 %"
+      },
+      "t_apparie_HGB_vs_RF": {
+        "p": 0.1138
+      },
+      "mcnemar_RF_vs_arbre_test": {
+        "rf_seul_correct": 58,
+        "arbre_seul_correct": 3,
+        "p": 4.71e-12
+      },
+      "bootstrap_test_B1000_F1_macro_RF": {
+        "moyenne": 0.9873,
+        "ic95": [
+          0.982,
+          0.992
+        ]
+      }
     },
     "modele_final": {
       "nom": "RandomForest(100) — baseline officielle",
-      "hyperparametres": {"n_estimators": 100, "random_state": 42, "criterion": "gini", "bootstrap": true},
-      "performance_test": {"accuracy": 0.987209, "precision_macro": 0.987296, "recall_macro": 0.987381, "f1_macro": 0.987336},
-      "matrice_confusion_test": [[277, 0, 3], [0, 278, 2], [3, 3, 294]],
-      "calibration": {"log_loss": 0.0528, "brier_ovr": 0.0080, "part_confiance>=0.99": 0.614, "exactitude_si_confiance>=0.99": 1.0},
-      "robustesse_bruit": {"0%": 0.9873, "1%": 0.9667, "2%": 0.9338, "5%": 0.8255, "10%": 0.6660}
-    }
+      "hyperparametres": {
+        "n_estimators": 100,
+        "random_state": 42,
+        "criterion": "gini",
+        "bootstrap": true
+      },
+      "performance_test": {
+        "accuracy": 0.987209,
+        "precision_macro": 0.987296,
+        "recall_macro": 0.987381,
+        "f1_macro": 0.987336
+      },
+      "matrice_confusion_test": [
+        [
+          277,
+          0,
+          3
+        ],
+        [
+          0,
+          278,
+          2
+        ],
+        [
+          3,
+          3,
+          294
+        ]
+      ],
+      "calibration": {
+        "log_loss": 0.0528,
+        "brier_ovr": 0.008,
+        "part_confiance>=0.99": 0.614,
+        "exactitude_si_confiance>=0.99": 1.0
+      },
+      "robustesse_bruit": {
+        "0%": 0.9873,
+        "1%": 0.9667,
+        "2%": 0.9338,
+        "5%": 0.8255,
+        "10%": 0.666
+      }
+    },
+    "section_exploitation": "Section 15 du notebook : export joblib des 5 modèles baseline + du pipeline final (models/production/), rechargement vérifié depuis le disque, inférence autonome (scripts/predict.py), API FastAPI (api/) testée par 31 tests pytest (tests/)."
   },
   "verifications": {
-    "manuelle_vs_scikitlearn": {"ecart_max": 0.0, "fichier": "results/verification_manuelle_globale.csv"},
+    "manuelle_vs_scikitlearn": {
+      "ecart_max": 0.0,
+      "fichier": "results/verification_manuelle_globale.csv"
+    },
     "convention_denominateur_nul": "valeur 0, identique à zero_division=0 de scikit-learn",
     "quasi_doublons_train_test": "distance minimale standardisée = 0,208 ; aucun point de test à distance < 0,1",
     "notes_figures": "16 figures en français, 300 DPI, dans figures/ et affichées dans le notebook"
   },
   "livrables": {
-    "notebook": "classification_aquaculture.ipynb",
-    "rapport": "rapport_classification.md",
-    "figures": ["01_boxplots_outliers.png", "02_distributions_histogrammes.png", "03_distribution_classes.png",
-      "04_correlation_heatmap.png", "05_boxplots_par_classe.png", "06_profils_moyens_classes.png",
-      "07_comparaison_modeles.png", "08_matrices_confusion_tous.png", "09_feature_importance_rf.png",
-      "10_arbre_decision_visuel.png", "11_courbes_apprentissage.png", "12_courbes_validation.png",
-      "13_analyse_erreurs.png", "14_intervalles_confiance_bootstrap.png", "15_stabilite_importances.png",
-      "16_synthese_experimentations.png"],
+    "notebook": "notebooks/classification_aquaculture.ipynb",
+    "rapport": "rapport_classification.md (+ version PDF : rapport_classification.pdf)",
+    "figures": [
+      "01_boxplots_outliers.png",
+      "02_distributions_histogrammes.png",
+      "03_distribution_classes.png",
+      "04_correlation_heatmap.png",
+      "05_boxplots_par_classe.png",
+      "06_profils_moyens_classes.png",
+      "07_comparaison_modeles.png",
+      "08_matrices_confusion_tous.png",
+      "09_feature_importance_rf.png",
+      "10_arbre_decision_visuel.png",
+      "11_courbes_apprentissage.png",
+      "12_courbes_validation.png",
+      "13_analyse_erreurs.png",
+      "14_intervalles_confiance_bootstrap.png",
+      "15_stabilite_importances.png",
+      "16_synthese_experimentations.png"
+    ],
     "resultats": "results/ (24 fichiers CSV/JSON + confusion_matrices/)",
     "bibliographie": "references/bibliographie.md",
-    "lisezmoi": "README.md"
+    "lisezmoi": "README.md",
+    "modele_exporte": "models/production/random_forest_final.joblib (pipeline complet, rechargeable)",
+    "metadonnees_modeles": "models/model_metadata.json"
+  },
+  "verification_qualite": {
+    "tests_pytest": "31 tests, tous réussis (tests/test_data, test_models, test_inference, test_api)",
+    "coherence_metriques": "scripts/evaluate.py : chaque métrique coïncide avec results/metrics/ (écart < 1e-6)",
+    "rechargement_artefact": "models/production/random_forest_final.joblib rechargé dans un processus Python neuf (scripts/export_models.py)",
+    "api_endpoints": "GET /health, GET /model-info, POST /predict, POST /predict-batch testés sur serveur uvicorn réel (HTTP 200) ; entrées invalides rejetées en 422",
+    "coherence_notebook_script_api": "ligne 2900 → classe 0 (confiance 1,0) dans le notebook, scripts/predict.py et l'API"
   }
 }
