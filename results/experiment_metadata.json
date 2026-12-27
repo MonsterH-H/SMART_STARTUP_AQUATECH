@@ -192,7 +192,7 @@
         "10%": 0.666
       }
     },
-    "section_exploitation": "Section 15 du notebook : export joblib des 5 modèles baseline + du pipeline final (models/production/), rechargement vérifié depuis le disque, inférence autonome (scripts/predict.py), API FastAPI (api/) testée par 31 tests pytest (tests/)."
+    "section_exploitation": "Section 15 du notebook : export joblib des 5 modèles baseline, des 5 candidats optimisés V5 (models/optimized/, statut expérimental non retenu, fidélité CV vérifiée < 1e-6 vs gridsearch_best_params.json) et du pipeline final (models/production/), rechargement vérifié depuis le disque, inférence autonome (scripts/predict.py), API FastAPI (api/) testée par 33 tests pytest (tests/)."
   },
   "verifications": {
     "manuelle_vs_scikitlearn": {
@@ -231,10 +231,11 @@
     "metadonnees_modeles": "models/model_metadata.json"
   },
   "verification_qualite": {
-    "tests_pytest": "31 tests, tous réussis (tests/test_data, test_models, test_inference, test_api)",
+    "tests_pytest": "33 tests, tous réussis (tests/test_data, test_models, test_inference, test_api ; dont vérification de fidélité CV des 5 candidats V5 exportés)",
     "coherence_metriques": "scripts/evaluate.py : chaque métrique coïncide avec results/metrics/ (écart < 1e-6)",
     "rechargement_artefact": "models/production/random_forest_final.joblib rechargé dans un processus Python neuf (scripts/export_models.py)",
     "api_endpoints": "GET /health, GET /model-info, POST /predict, POST /predict-batch testés sur serveur uvicorn réel (HTTP 200) ; entrées invalides rejetées en 422",
-    "coherence_notebook_script_api": "ligne 2900 → classe 0 (confiance 1,0) dans le notebook, scripts/predict.py et l'API"
+    "coherence_notebook_script_api": "ligne 2900 → classe 0 (confiance 1,0) dans le notebook, scripts/predict.py et l'API",
+    "automatisation": "Makefile (make help/test/evaluate/export/api/notebook) et CI GitHub Actions (.github/workflows/ci.yml) : non-régression des métriques, tests, chargement des artefacts et endpoints API à chaque push/PR sur main"
   }
 }

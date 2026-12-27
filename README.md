@@ -3,7 +3,8 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5.2-F7931E?logo=scikitlearn&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-31%2F31%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-33%2F33%20passed-brightgreen)
+![CI](https://github.com/MonsterH-H/SMART_STARTUP_AQUATECH/actions/workflows/ci.yml/badge.svg)
 ![Licence](https://img.shields.io/badge/Licence-MIT-green)
 
 **Groupe 5 — Module Digital Skills & IA — Cycle d'ingénieur IAGE — 2026-2027**
@@ -14,7 +15,7 @@ analyse exploratoire, préparation sans fuite d'information, cinq modèles impos
 cahier pédagogique, recherche expérimentale organisée (V0 → V7), vérification
 mathématique manuelle des métriques, explicabilité, interprétation aquacole, **modèles
 entraînés exportés sur disque, script d'inférence autonome, API FastAPI fonctionnelle et
-31 tests automatisés**. Aucun résultat de ce dépôt n'est inventé : chaque chiffre provient
+33 tests automatisés**. Aucun résultat de ce dépôt n'est inventé : chaque chiffre provient
 de l'exécution réelle du notebook (graine 42) et reste vérifiable dans `results/`.
 
 > **Avertissement scientifique** — le jeu de données est **synthétique** (Mendeley Data,
@@ -142,7 +143,7 @@ SMART_STARTUP_AQUATECH/
 │   └── inference.py                        #   prédiction structurée
 ├── models/
 │   ├── baseline/                           # 5 pipelines V0 (référence pédagogique)
-│   ├── optimized/                          # (réservé : candidats V5 non retenus)
+│   ├── optimized/                          # 5 candidats V5 (GridSearchCV, non retenus)
 │   ├── production/random_forest_final.joblib   # pipeline final (prototype)
 │   └── model_metadata.json                 # documentation de chaque artefact
 ├── api/                                    # API FastAPI (voir api/README.md)
@@ -163,7 +164,8 @@ SMART_STARTUP_AQUATECH/
 │   ├── confusion_matrices/
 │   └── experiment_metadata.json            # protocole, environnement, SHA-256
 ├── references/bibliographie.md             # 23 références IEEE vérifiables
-├── rapport_classification.md               # rapport : les 21 questions + annexes A-E
+├── rapport_classification.md               # rapport source : 21 questions + annexes A-E
+├── rapport_classification.docx / .pdf      # édition complète (53 p., 16 figures) + compacte (30 p., 8 figures)
 ├── requirements.txt
 ├── README.md                               # ce fichier
 └── LICENSE                                  # MIT (code) — données sources CC BY 4.0
@@ -225,12 +227,30 @@ Documentation interactive : http://127.0.0.1:8000/docs — détails et exemples 
   compare chaque métrique à `results/metrics/` (échoue si écart > 1e-6) ; la ligne 2900
   du jeu donne classe 0 dans le notebook, le script et l'API ; l'artefact rechargé dans
   un processus neuf reproduit exactement le modèle en mémoire.
-- **31 tests pytest** : invariants des données, reproduction des métriques de référence,
+- **33 tests pytest** : invariants des données, reproduction des métriques de référence,
   rechargement des artefacts, rejet propre des entrées invalides (422), signalement des
   extrapolations, endpoints de l'API.
 - **Anti-fuite** : toutes les transformations « apprenantes » vivent dans les pipelines,
   ajustées sur le seul entraînement de chaque pli ; le test n'a participé à aucune
   décision (CV imbriquée) ; audit de quasi-doublons train/test (distance min 0,21).
+
+## Automatisation : Makefile et intégration continue
+
+```bash
+make help        # liste des cibles
+make install     # virtualenv + dépendances
+make test        # suite complète (33 tests)
+make evaluate    # non-régression : échoue si écart > 1e-6 vs résultats de référence
+make export      # régénère les 11 artefacts + métadonnées (vérifications incluses)
+make api         # démarre l'API (Swagger sur /docs)
+make notebook    # réexécute le notebook complet
+```
+
+Une **CI GitHub Actions** (`.github/workflows/ci.yml`) s'exécute à chaque push
+et pull request sur `main` : installation, contrôle syntaxe, non-régression des
+métriques (`scripts/evaluate.py`, échec si écart > 1e-6), 33 tests pytest,
+chargement des artefacts versionnés dans un contexte neuf et vérification des
+endpoints de l'API — badge de statut en tête de ce README.
 
 ## Environnement
 

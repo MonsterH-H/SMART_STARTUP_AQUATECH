@@ -8,7 +8,7 @@
 | **Groupe** | Groupe 5 — startup fictive « AquaSentinel » |
 | **Année universitaire** | 2026–2027 |
 | **Jeu de données attribué** | `CLASSIFICATION_Groupe5_AquacultureWaterQuality.xlsx` |
-| **Livrables associés** | `notebooks/classification_aquaculture.ipynb` (exécuté de bout en bout), `figures/` (16 figures, 300 DPI), `results/` (24 fichiers), `models/` (artefacts joblib + `model_metadata.json`), `src/aqua_ml/` (paquet Python), `scripts/` (CLI train/evaluate/export/predict), `api/` (FastAPI), `tests/` (31 tests pytest), `references/bibliographie.md`, `README.md` |
+| **Livrables associés** | `notebooks/classification_aquaculture.ipynb` (exécuté de bout en bout), `figures/` (16 figures, 300 DPI), `results/` (41 fichiers), `models/` (artefacts joblib + `model_metadata.json`), `src/aqua_ml/` (paquet Python), `scripts/` (CLI train/evaluate/export/predict), `api/` (FastAPI), `tests/` (33 tests pytest), `references/bibliographie.md`, `README.md` |
 
 > **Avertissement d'intégrité scientifique** : tous les chiffres, tableaux et figures de ce rapport
 > proviennent exclusivement de l'exécution réelle du notebook `notebooks/classification_aquaculture.ipynb`
@@ -989,6 +989,38 @@ preuve de concept méthodologiquement défendable du moteur de classification, u
 d'évaluation et de sélection rigoureux et reproductible, et une quantification honnête des limites
 métrologiques à lever avant tout pilote réel.
 
+**Recommandations opérationnelles concrètes (synthèse actionnable).** Les huit points suivants
+découlent directement des mesures de ce rapport ; ils constituent la feuille de route que
+recommande le groupe 5, par ordre de priorité :
+
+1. **Ne pas déployer en l'état.** Les métriques (0,9872) valent pour le jeu synthétique ; aucune
+   décision d'exploitation ne doit reposer sur le modèle actuel seul.
+2. **Prioriser la métrologie avant le modèle.** La robustesse mesurée (Tableau 18) montre un F1
+   macro à 0,93 dès 2 % de bruit relatif et 0,67 à 10 % : capteurs calibrés (dérive < 1-2 %),
+   maintenance planifiée et contrôles croisés inter-laboratoires sont le prérequis n° 1 — plus
+   déterminant que tout gain d'algorithme.
+3. **Lancer une collecte terrain multi-sites et multi-saisons** sur les 14 variables (fréquence
+   hebdomadaire minimale, protocole de mesure consigné : profondeur, heure, méthode au disque de
+   Secchi pour la turbidité), avec étiquetage par un hydrobiologiste — le protocole complet du
+   dépôt (pipelines, CV, tests) est rejouable tel quel sur ces données.
+4. **Compléter le jeu de variables** : nitrates, salinité, chlorophylle, température de l'air,
+   espèce et stade d'élevage, saison, historique récent du bassin — l'analyse d'erreurs (les 11
+   faux plafonnés dans les recouvrements de plages) et l'absence de contexte documentée (I.7)
+   identifient précisément ces manques.
+5. **Conserver le filtre de confiance ≥ 0,99 pour toute alerte automatique** : sur le test, il
+   correspond à zéro erreur observée ; les prédictions sous ce seuil (38,6 % du test) partent en
+   vérification humaine — règle intégrée dans l'API (champ `confiance` de chaque réponse).
+6. **Restreindre le rôle du modèle à la priorisation de l'attention** (rappel 0,98 sur la classe
+   « mauvaise ») : il alerte l'exploitant, qui garde la décision (aération, renouvellement d'eau,
+   réduction d'alimentation) ; l'arbre lisible (figure 10) sert de support de formation.
+7. **Instrumenter la dérive** : suivi hebdomadaire des distributions d'entrée (détection de data
+   drift), journalisation de chaque prédiction (mesures, classe, confiance, version du modèle,
+   décision humaine — champs déjà prévus par l'API), et réentraînement planifié sur données réelles
+   étiquetées avec validation bloquée dans le temps.
+8. **Reformuler l'offre commerciale en conséquence** : AquaSentinel vend aujourd'hui une
+   méthodologie et un prototype démontrable (API fonctionnelle, 33 tests, artefacts rechargeables),
+   pas un produit certifié ; le pilotage terrain annoncé conditionne toute promesse de performance.
+
 ---
 
 ## 14. Conclusion générale
@@ -1133,9 +1165,11 @@ pédagogique exige « au moins trois modèles parmi les cinq », tandis que la c
 demandait les cinq. Les **cinq** modèles ont été entraînés : l'exigence minimale est satisfaite
 avec excédent documenté. Autre point d'attention : le cahier pédagogique demande un rapport final
 PDF de 25-30 pages pour le projet **complet** (trois parties) ; le présent document est le rapport
-**détaillé de la Partie I**. Il est livré en trois formats cohérents : source éditable
-(`rapport_classification.md` et `rapport_classification.docx`) et version de lecture
-(`rapport_classification.pdf`), prêt à être intégré au rapport final de l'équipe.
+**détaillé de la Partie I**. Il est livré en deux éditions cohérentes : l'édition complète
+(source `rapport_classification.md`, `rapport_classification.docx` et `rapport_classification.pdf`,
+53 pages avec les 16 figures et les cinq annexes) et une **édition compacte de 30 pages**
+(`rapport_classification_compact.docx` / `.pdf` : mêmes 21 questions et résultats, 8 figures clés,
+annexes A et E), conforme au format 25-30 pages demandé par le cahier pédagogique.
 
 ### Annexe B — Tableau complet des expérimentations (V0 à V7)
 
@@ -1203,7 +1237,7 @@ présentent séparément.
 | Data Scientist (PhD-level) | github.com/magnus919/agent-skills (MIT), cloné, audité, installé | Rigueur statistique (tests appariés, bootstrap, puissance limitée des tests sur 5 folds) |
 | Scientific writing | idem itallstartedwithaidea (MIT), installé | Normes de rédaction et de citation IEEE |
 | Environnement Python 3.12 | pandas 2.2.3, numpy 2.1.3, scikit-learn 1.5.2, scipy 1.14.1, matplotlib 3.9.2, seaborn 0.13.2, statsmodels 0.14.5, openpyxl 3.1.5, nbformat 5.10.4 | Versions consignées dans `results/experiment_metadata.json` |
-| Outils d'exploitation (finalisation) | fastapi 0.128.0, uvicorn 0.44.0, pydantic 2.12.5, joblib 1.5.3, pytest 9.0.2 | API prototype (`api/`), export et rechargement des artefacts (`models/`), suite de 31 tests automatisés (`tests/`) — section E de l'annexe E |
+| Outils d'exploitation (finalisation) | fastapi 0.128.0, uvicorn 0.44.0, pydantic 2.12.5, joblib 1.5.3, pytest 9.0.2 | API prototype (`api/`), export et rechargement des artefacts (`models/`), suite de 33 tests automatisés (`tests/`) — section E de l'annexe E |
 | Non installés (décision documentée) | SHAP, Optuna, MLflow, pandera, plotly, pymdown | Soit hors besoin démontré, soit redondants avec scikit-learn/scipy ; imbalanced-learn installé mais non requis (classes équilibrées) |
 
 **Reproductibilité** : graine 42 unique ; `train_test_split(test_size=0.2, random_state=42,
@@ -1254,12 +1288,12 @@ Chaque brique ne fait qu'une chose, et une seule source de vérité existe : le 
 hyperparamètres V0, plages de plausibilité, libellés documentés). Le notebook, les scripts
 CLI et l'API importent ce paquet ; aucun hyperparamètre n'est recopié en dur ailleurs.
 
-**E.2 Artefacts exportés et statuts.** Trois familles, aux statuts explicitement distincts :
+**E.2 Artefacts exportés et statuts.** Onze artefacts joblib en trois familles, aux statuts explicitement distincts :
 
 | Emplacement | Contenu | Statut |
 |---|---|---|
 | `models/baseline/` | Les 5 pipelines V0 (KNN+scaler, LogReg+scaler, arbre, GaussianNB, RF 100) | Référence pédagogique — évaluation officielle sur test |
-| `models/optimized/` | (emplacement réservé) Candidats V5 — aucun n'a remplacé la baseline (décision V7) | Expérimental, non retenu |
+| `models/optimized/` | Les 5 candidats V5 (meilleurs hyperparamètres GridSearchCV : KNN k=3 RobustScaler, LR C=100, arbre entropy libre, NB 1e-8, RF 250 sqrt) — fidélité vérifiée : CV reconstruite = CV documentée, écart < 1e-6 | Expérimental, non retenu (décision V7) — ne pas utiliser en production |
 | `models/production/` | `random_forest_final.joblib` : le pipeline final retenu (V7 = baseline) | Prototype — évalué une fois sur le test intact |
 | `models/model_metadata.json` | Algorithme, hyperparamètres, ordre des 14 variables, performances mesurées, avertissement scientifique, statut | Documentation de tous les artefacts |
 
@@ -1281,11 +1315,18 @@ reproductibles depuis la racine du dépôt :
 - `uvicorn api.main:app` puis requêtes réelles sur `/health`, `/model-info`, `/predict`,
   `/predict-batch` : HTTP 200 ; entrées invalides (pH > 14, variable manquante, valeur
   négative, champ inconnu) rejetées en HTTP 422 sans interrompre le service.
-- `pytest tests/ -v` — **31 tests réussis** couvrant : invariants des données
+- `python scripts/export_models.py` — entraîne aussi les 5 candidats optimisés V5 et
+  vérifie leur fidélité : chaque score CV reconstruit coïncide avec la valeur documentée
+  du GridSearchCV (écart < 1e-6 sur les cinq).
+- `pytest tests/ -v` — **33 tests réussis** couvrant : invariants des données
   (dimensions, effectifs 1 400/1 400/1 500, 0 manquant, 0 doublon), reproduction des
-  métriques de référence à 1e-6 près, rechargement des artefacts, cohérence
-  notebook ↔ artefact ↔ API (ligne 2900 → classe 0 partout), rejet propre des entrées
-  invalides et signalement des extrapolations.
+  métriques de référence à 1e-6 près, rechargement des artefacts (baseline, V5, production),
+  fidélité CV des candidats V5, cohérence notebook ↔ artefact ↔ API (ligne 2900 →
+  classe 0 partout), rejet propre des entrées invalides et signalement des extrapolations.
+- **Makefile et CI GitHub Actions** : `make test` / `make evaluate` / `make export` en
+  local ; à chaque push sur `main`, la CI (`.github/workflows/ci.yml`) rejoue
+  l'installation, la non-régression des métriques, les 33 tests, le chargement des
+  artefacts versionnés dans un contexte neuf et les endpoints de l'API.
 
 **E.4 Avertissement scientifique applicable à toute l'exploitation.** Les artefacts et
 l'API portent l'avertissement suivant : *« Modèle entraîné sur un jeu de données
@@ -1298,6 +1339,6 @@ plages observées pendant l'audit (`avertissements` : extrapolation, pas interpo
 ---
 
 *Fin du rapport de la Partie I. Le notebook `notebooks/classification_aquaculture.ipynb`, les 16 figures de
-`figures/`, les 24 fichiers de `results/`, les artefacts de `models/` et les 31 tests de
+`figures/`, les 41 fichiers de `results/`, les 11 artefacts de `models/` et les 33 tests de
 `tests/` constituent les preuves expérimentales et techniques de chaque affirmation de ce
 document.*

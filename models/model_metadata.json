@@ -1,6 +1,6 @@
 {
   "projet": "Smart Startup Aquatech — Partie I : Classification de la qualité de l'eau",
-  "genere_le": "2026-12-27 19:36 UTC",
+  "genere_le": "2026-12-27 20:11 UTC",
   "graine_aleatoire": 42,
   "sklearn_version": "1.5.2",
   "joblib_version": "1.5.3",
@@ -174,6 +174,154 @@
         }
       }
     },
+    "optimized": {
+      "KNN optimisé (V5)": {
+        "fichier": "optimized/knn_optimise_v5.joblib",
+        "algorithme": "Pipeline",
+        "configuration": "Pipeline(steps=[('scaler', RobustScaler()),\n                ('knn',\n                 KNeighborsClassifier(metric='euclidean', n_neighbors=3))])",
+        "hyperparametres": {
+          "scaler": {
+            "copy": true,
+            "quantile_range": [
+              25.0,
+              75.0
+            ],
+            "unit_variance": false,
+            "with_centering": true,
+            "with_scaling": true
+          },
+          "knn": {
+            "algorithm": "auto",
+            "leaf_size": 30,
+            "metric": "euclidean",
+            "metric_params": null,
+            "n_jobs": null,
+            "n_neighbors": 3,
+            "p": 2,
+            "weights": "uniform"
+          }
+        },
+        "version_experimentale": "V5 (GridSearchCV, train uniquement)",
+        "cv_5_folds_f1_macro": {
+          "moyenne": 0.8903420348711917,
+          "ecart_type": 0.012263559195258237
+        },
+        "source_scores": "results/experiments/gridsearch_best_params.json",
+        "statut": "Candidat expérimental V5 — score CV sur le train uniquement ; non retenu (décision V7 : gain non significatif vs baseline, parcimonie et interprétabilité). Ne pas utiliser en production."
+      },
+      "Régression logistique optimisée (V5)": {
+        "fichier": "optimized/regression_logistique_optimisee_v5.joblib",
+        "algorithme": "Pipeline",
+        "configuration": "Pipeline(steps=[('scaler', StandardScaler()),\n                ('lr',\n                 LogisticRegression(C=100, max_iter=1000, random_state=42))])",
+        "hyperparametres": {
+          "scaler": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          },
+          "lr": {
+            "C": 100,
+            "class_weight": null,
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": null,
+            "max_iter": 1000,
+            "multi_class": "deprecated",
+            "n_jobs": null,
+            "penalty": "l2",
+            "random_state": 42,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+          }
+        },
+        "version_experimentale": "V5 (GridSearchCV, train uniquement)",
+        "cv_5_folds_f1_macro": {
+          "moyenne": 0.8311522014513605,
+          "ecart_type": 0.012048733153437229
+        },
+        "source_scores": "results/experiments/gridsearch_best_params.json",
+        "statut": "Candidat expérimental V5 — score CV sur le train uniquement ; non retenu (décision V7 : gain non significatif vs baseline, parcimonie et interprétabilité). Ne pas utiliser en production."
+      },
+      "Arbre de décision optimisé (V5)": {
+        "fichier": "optimized/arbre_de_decision_optimise_v5.joblib",
+        "algorithme": "DecisionTreeClassifier",
+        "configuration": "DecisionTreeClassifier(criterion='entropy', random_state=42)",
+        "hyperparametres": {
+          "ccp_alpha": 0.0,
+          "class_weight": null,
+          "criterion": "entropy",
+          "max_depth": null,
+          "max_features": null,
+          "max_leaf_nodes": null,
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 1,
+          "min_samples_split": 2,
+          "min_weight_fraction_leaf": 0.0,
+          "monotonic_cst": null,
+          "random_state": 42,
+          "splitter": "best"
+        },
+        "version_experimentale": "V5 (GridSearchCV, train uniquement)",
+        "cv_5_folds_f1_macro": {
+          "moyenne": 0.9890593957682491,
+          "ecart_type": 0.005733066436553552
+        },
+        "source_scores": "results/experiments/gridsearch_best_params.json",
+        "statut": "Candidat expérimental V5 — score CV sur le train uniquement ; non retenu (décision V7 : gain non significatif vs baseline, parcimonie et interprétabilité). Ne pas utiliser en production."
+      },
+      "GaussianNB optimisé (V5)": {
+        "fichier": "optimized/gaussiannb_optimise_v5.joblib",
+        "algorithme": "GaussianNB",
+        "configuration": "GaussianNB(var_smoothing=1e-08)",
+        "hyperparametres": {
+          "priors": null,
+          "var_smoothing": 1e-08
+        },
+        "version_experimentale": "V5 (GridSearchCV, train uniquement)",
+        "cv_5_folds_f1_macro": {
+          "moyenne": 0.897829940572269,
+          "ecart_type": 0.018422094218162034
+        },
+        "source_scores": "results/experiments/gridsearch_best_params.json",
+        "statut": "Candidat expérimental V5 — score CV sur le train uniquement ; non retenu (décision V7 : gain non significatif vs baseline, parcimonie et interprétabilité). Ne pas utiliser en production."
+      },
+      "Random Forest optimisée (V5)": {
+        "fichier": "optimized/random_forest_optimisee_v5.joblib",
+        "algorithme": "RandomForestClassifier",
+        "configuration": "RandomForestClassifier(n_estimators=250, random_state=42)",
+        "hyperparametres": {
+          "bootstrap": true,
+          "ccp_alpha": 0.0,
+          "class_weight": null,
+          "criterion": "gini",
+          "max_depth": null,
+          "max_features": "sqrt",
+          "max_leaf_nodes": null,
+          "max_samples": null,
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 1,
+          "min_samples_split": 2,
+          "min_weight_fraction_leaf": 0.0,
+          "monotonic_cst": null,
+          "n_estimators": 250,
+          "n_jobs": null,
+          "oob_score": false,
+          "random_state": 42,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "version_experimentale": "V5 (GridSearchCV, train uniquement)",
+        "cv_5_folds_f1_macro": {
+          "moyenne": 0.9928034294647535,
+          "ecart_type": 0.004366969614881936
+        },
+        "source_scores": "results/experiments/gridsearch_best_params.json",
+        "statut": "Candidat expérimental V5 — score CV sur le train uniquement ; non retenu (décision V7 : gain non significatif vs baseline, parcimonie et interprétabilité). Ne pas utiliser en production."
+      }
+    },
     "production": {
       "fichier": "production/random_forest_final.joblib",
       "algorithme": "RandomForestClassifier",
@@ -200,7 +348,7 @@
         "Plankton_noL"
       ],
       "version_experimentale": "V7-final (identique à la baseline V0)",
-      "date_entrainement": "2026-12-27 19:36 UTC",
+      "date_entrainement": "2026-12-27 20:11 UTC",
       "performances_mesurees": {
         "accuracy_test": 0.9872093023255814,
         "precision_macro_test": 0.987295716558443,

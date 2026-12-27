@@ -5,6 +5,7 @@ Vérifie que le paquet reproduit exactement les résultats du notebook
 rechargent correctement depuis un nouveau processus.
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -100,3 +101,52 @@ def test_baseline_artifacts_all_exist():
     ]
     for name in expected:
         assert (root / "models" / "baseline" / name).exists(), f"baseline/{name} manquant"
+
+
+def test_optimized_artifacts_exist_and_match_documented_cv():
+    """Les 5 candidats optimisés V5 sont exportés et leurs scores CV consignés
+    dans les métadonnées coïncident avec les valeurs documentées du GridSearchCV
+    (tolérance 1e-6) ; leur statut interdit explicitement la production."""
+    root = Path(__file__).resolve().parents[1]
+    expected = [
+        "knn_optimise_v5.joblib",
+        "regression_logistique_optimisee_v5.joblib",
+        "arbre_de_decision_optimise_v5.joblib",
+        "gaussiannb_optimise_v5.joblib",
+        "random_forest_optimisee_v5.joblib",
+    ]
+    for name in expected:
+        path = root / "models" / "optimized" / name
+        assert path.exists(), f"optimized/{name} manquant"
+        model = joblib.load(path)
+        assert hasattr(model, "predict")
+
+    doc = json.loads(
+        (root / "results" / "experiments" / "gridsearch_best_params.json").read_text(encoding="utf-8")
+    )
+    meta = json.loads((root / "models" / "model_metadata.json").read_text(encoding="utf-8"))
+    couples = [
+        ("KNN optimisé (V5)", "KNN"),
+        ("Régression logistique optimisée (V5)", "LogReg"),
+        ("Arbre de décision optimisé (V5)", "DecisionTree"),
+        ("GaussianNB optimisé (V5)", "GaussianNB"),
+        ("Random Forest optimisée (V5)", "RandomForest"),
+    ]
+    for name_v5, key in couples:
+        entry = meta["modeles"]["optimized"][name_v5]
+        assert "non retenu" in entry["statut"], "le statut V5 doit interdire la production"
+        measured = entry["cv_5_folds_f1_macro"]["moyenne"]
+        documented = float(doc[key]["best_cv_f1_macro"])
+        assert abs(measured - documented) < 1e-6, f"{name_v5} : {measured} ≠ {documented}"
+
+
+def test_optimized_rf_reproducible_cv():
+    """La RF optimisée V5 (250 arbres) entraînée à la demande reproduit son
+    score CV documenté (0,9928) — traçabilité artefact ↔ protocole."""
+    df = load_dataset()
+    X_tr, _, y_tr, _ = make_split(df)
+    opt = config.build_optimized_models()
+    train_baseline_models(X_tr, y_tr, opt)
+    cv = cross_validate_models(opt, X_tr, y_tr)
+    rf = cv[cv["modele"] == "Random Forest optimisée (V5)"].iloc[0]
+    assert rf["cv_f1_macro_moyenne"] == pytest.approx(0.992803, abs=1e-6)
