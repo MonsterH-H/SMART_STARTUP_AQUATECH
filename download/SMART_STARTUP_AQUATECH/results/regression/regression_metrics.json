@@ -1,0 +1,32 @@
+{
+  "mae_test": {
+    "Régression linéaire": 42.119899,
+    "Arbre de régression": 46.807688,
+    "KNN régression": 50.720938
+  },
+  "rmse_test": {
+    "Régression linéaire": 52.162985,
+    "Arbre de régression": 58.516148,
+    "KNN régression": 62.585259
+  },
+  "r2_test": {
+    "Régression linéaire": 0.700687,
+    "Arbre de régression": 0.623338,
+    "KNN régression": 0.569132
+  },
+  "mae_train": {
+    "Régression linéaire": 39.234548,
+    "Arbre de régression": 39.176141,
+    "KNN régression": 39.2244
+  },
+  "rmse_train": {
+    "Régression linéaire": 49.222876,
+    "Arbre de régression": 49.175883,
+    "KNN régression": 49.47717
+  },
+  "r2_train": {
+    "Régression linéaire": 0.714032,
+    "Arbre de régression": 0.714578,
+    "KNN régression": 0.71107
+  }
+}

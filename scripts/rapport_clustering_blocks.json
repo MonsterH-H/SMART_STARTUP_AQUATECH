@@ -1,0 +1,938 @@
+{
+ "meta": {
+  "module": "Digital Skills & IA — cycle d'ingénieur IAGE, filière Aquaculture et Gestion des Exploitations",
+  "groupe": "Groupe 5 — startup fictive « AquaSentinel »",
+  "annee": "2026–2027",
+  "dataset": "Jeu de données : CLUSTERING_Pondsdata.csv — sans étiquette"
+ },
+ "fig_subdir": "clustering",
+ "fig_titles": {
+  "1": "Exploration de k : méthode du coude et silhouette (k final = 3)",
+  "2": "Regroupements K-Means (k = 3) des 18 053 relevés de bassins",
+  "3": "Dispersion des variables discriminantes par cluster (unités d'origine)"
+ },
+ "cover": {
+  "title": "Rapport de projet appliqué — Smart Startup Aquatech",
+  "subtitle": "Partie III — Clustering : segmentation des bassins (Pondsdata)",
+  "englishLabel": "AQUASENTINEL — SMART STARTUP AQUATECH",
+  "metaLines": [
+   "Module : Digital Skills & IA — cycle d'ingénieur IAGE",
+   "Filière : Aquaculture et Gestion des Exploitations",
+   "Groupe 5 — startup fictive « AquaSentinel »",
+   "Année universitaire 2026–2027",
+   "Jeu de données : CLUSTERING_Pondsdata.csv — sans étiquette"
+  ],
+  "footerLeft": "Groupe 5 — AquaSentinel",
+  "footerRight": "2026–2027"
+ },
+ "header": "Smart Startup Aquatech — Partie III : clustering des bassins",
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "# Rapport de projet appliqué — Smart Startup Aquatech"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Partie III — Clustering : segmentation des bassins (Pondsdata)"
+  },
+  {
+   "type": "paragraph",
+   "text": "Module : Digital Skills & IA — cycle d'ingénieur IAGE, filière Aquaculture et Gestion des Exploitations Groupe : 5 — startup fictive « AquaSentinel » | Année universitaire : 2026–2027 Jeu de données : CLUSTERING_Pondsdata.csv — 18 102 relevés environnementaux, sans étiquette"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Table des matières"
+  },
+  {
+   "type": "olist",
+   "items": [
+    "Introduction",
+    "Contexte du projet et concept de startup",
+    "Problématique et objectifs",
+    "Présentation du dataset",
+    "Méthodologie et protocole expérimental",
+    "Partie III.1 — Données et prétraitement (questions 1 à 3)",
+    "Partie III.2 — Modélisation (questions 4 et 5)",
+    "Partie III.3 — Évaluation et interprétation (questions 6 à 8)",
+    "Partie III.4 — Exercice théorique sur K-Means (questions 9 à 11)",
+    "Conclusion de la Partie III",
+    "Bibliographie (style IEEE)",
+    "Annexes"
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "1. Introduction"
+  },
+  {
+   "type": "paragraph",
+   "text": "Ce rapport documente la Partie III du projet Smart Startup Aquatech : la segmentation non supervisée de relevés environnementaux de bassins aquacoles par K-Means. Il complète la Partie I (classification de la qualité de l'eau) et la Partie II (régression du prix du poisson), chacune livrée dans son propre rapport — les trois parties sont indépendantes par leur jeu de données, leur méthode et leur livrable, et cette séparation est assumée dans toute la documentation du dépôt."
+  },
+  {
+   "type": "paragraph",
+   "text": "La démarche couvre les questions 1 à 11 du cahier des charges technique (Partie III) : audit du jeu, choix et standardisation des variables, K-Means imposé (k = 3, n_init = 10, random_state = 42), critères internes (inertie, silhouette), profils métier des trois clusters, observations atypiques, et l'exercice théorique d'une itération manuelle de K-Means. Le travail est reproduit dans le notebook notebooks/clustering_pondsdata.ipynb (exécuté de bout en bout, 34 cellules), adossé au paquet src/aqua_ml/clustering/, avec résultats dans results/clustering/ et figures dans figures/clustering/."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "2. Contexte du projet et concept de startup"
+  },
+  {
+   "type": "paragraph",
+   "text": "Pour AquaSentinel, la Partie III répond à une question que ni la classification (qui prédit une classe étiquetée) ni la régression (qui prédit un nombre) ne posent : quels profils de bassins existent dans nos données, sans aucun etiquetage préalable ? L'exploitant dispose de relevés capteurs bruts (18 102 mesures sur trois stations) sans aucune colonne cible ; la segmentation non supervisée découvre la structure interne de ces mesures. Concrètement, le service AquaSentinel peut alors proposer à ses clients une typologie de bassins : plutôt que d'analyser chaque relevé isolément, le regroupement fait émerger des « familles hydrauliques » (sain / intermédiaire / dégradé) qui pilotent des recommandations de surveillance différenciées. La Partie III est le socle du module « profilage » de la startup : les clusters servent d'états de référence auxquels comparer chaque nouveau relevé."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "3. Problématique et objectifs"
+  },
+  {
+   "type": "paragraph",
+   "text": "Problématique : existe-t-il, dans les 18 102 relevés des trois stations, des groupes naturels de mesures physico-chimiques qui correspondent à des états de bassin reconnaissables par un aquaculteur, et le K-Means imposé (k = 3) les fait-il émerger proprement ?"
+  },
+  {
+   "type": "paragraph",
+   "text": "Objectifs : (i) auditer et préparer le jeu sans étiquette (manquants, doublons, impossibilités physiques) ; (ii) retenir les variables pertinentes et standardiser justifié ; (iii) appliquer K-Means avec les hyperparamètres imposés, explorer k = 2..8 (coude, silhouette) en gardant k = 3 pour le modèle final ; (iv) interpréter les trois profils en unités d'origine et leur donner un sens métier ; (v) repérer les relevés atypiques ou mal rattachés ; (vi) traiter l'exercice théorique (itération manuelle). Critère de réussite du groupe : une silhouette clairement au-dessus du hasard (≈ 0,05) et des profils interprétables sans expertise statistique."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "4. Présentation du dataset"
+  },
+  {
+   "type": "paragraph",
+   "text": "Fichier : CLUSTERING_Pondsdata.csv (fichier autorisé, cahier pédagogique section 3.C — « Mesures environnementales de bassins »). 18 102 observations × 9 colonnes :"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Colonne",
+    "Rôle",
+    "Unité",
+    "Remarque"
+   ],
+   "rows": [
+    [
+     "Station",
+     "identifiant",
+     "—",
+     "3 stations : 6 249 / 6 249 / 5 604 relevés"
+    ],
+    [
+     "Date",
+     "horodatage",
+     "jj-mm-aaaa hh:mm",
+     "du 01-02-2022 08:00 au 31-03-2022 23:59 (pas de 20 min)"
+    ],
+    [
+     "NITRATE(PPM)",
+     "mesure",
+     "ppm",
+     "0 – 140"
+    ],
+    [
+     "PH",
+     "mesure",
+     "—",
+     "0 – 10 (0 = défaut capteur)"
+    ],
+    [
+     "AMMONIA(mg/l)",
+     "mesure",
+     "mg/L",
+     "0 – 2 (21 % de zéros : capteur sous seuil)"
+    ],
+    [
+     "TEMP",
+     "mesure",
+     "°C",
+     "0 – 42 (0 = défaut capteur)"
+    ],
+    [
+     "DO",
+     "mesure",
+     "mg/L",
+     "oxygène dissous, 0 – 12"
+    ],
+    [
+     "TURBIDITY",
+     "mesure",
+     "NTU",
+     "0,5 – 398,9"
+    ],
+    [
+     "MANGANESE(mg/l)",
+     "mesure",
+     "mg/L",
+     "0,6 – 3,5"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Aucune colonne cible : c'est l'essence du clustering (cahier pédagogique : la séparation 80/20 est facultative pour cette activité — elle n'est pas utilisée ici, tout le jeu participant au regroupement)."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "5. Méthodologie et protocole expérimental"
+  },
+  {
+   "type": "olist",
+   "items": [
+    "Audit (module aqua_ml.clustering.data) : invariants de dimensions, manquants,"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "doublons, bornes de plausibilité physique ; traitement documenté ligne à ligne."
+  },
+  {
+   "type": "olist",
+   "items": [
+    "Variables : les 7 mesures numériques ; Station et Date écartées du"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "regroupement (identifiant et horodatage — justification en III.1-Q2)."
+  },
+  {
+   "type": "olist",
+   "items": [
+    "Standardisation : StandardScaler (z-score) ajusté sur l'ensemble — prérequis du"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "K-Means (justification en III.1-Q3)."
+  },
+  {
+   "type": "olist",
+   "items": [
+    "Modèle imposé : K-Means n_clusters=3, n_init=10, random_state=42 (cahier"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "des charges) ; exploration coude + silhouette pour k = 2..8 à titre indicatif, le modèle final conserve k = 3."
+  },
+  {
+   "type": "olist",
+   "items": [
+    "Évaluation par critères internes (pas de vérité terrain) : inertie (WCSS) et"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "silhouette moyenne (exacte sur les 18 053 points pour le modèle final ; silhouette d'exploration estimée sur échantillon de 10 000 points, graine 42, pour k ≠ 3)."
+  },
+  {
+   "type": "olist",
+   "items": [
+    "Interprétation : profils moyens par cluster en unités d'origine (moyennes"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "réelles, pas les z-scores), effectifs, répartition par station ; relevés atypiques par distance au centroïde (seuil : 99ᵉ centile)."
+  },
+  {
+   "type": "olist",
+   "items": [
+    "Exercice théorique : une itération de K-Means calculée à la main sur six points"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "fictifs, puis vérifiée par le code (III.4)."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "6. Partie III.1 — Données et prétraitement"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 1. Combien d'observations et de variables contient le jeu de données ? Relevez les valeurs manquantes et les doublons, puis justifiez leur traitement."
+  },
+  {
+   "type": "paragraph",
+   "text": "Le jeu brut contient 18 102 observations × 9 colonnes (2 identifiants/horodatage + 7 mesures numériques). L'audit (rapport complet dans le notebook, section 1) relève :"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Contrôle",
+    "Résultat",
+    "Traitement"
+   ],
+   "rows": [
+    [
+     "Valeurs manquantes",
+     "204 valeurs sur les 7 colonnes de mesure (19 à 41 par colonne), touchant 47 lignes ; aucune dans Station ni Date",
+     "suppression des 47 lignes (0,26 %)"
+    ],
+    [
+     "Doublons stricts",
+     "0",
+     "rien à faire"
+    ],
+    [
+     "Valeurs physiquement impossibles",
+     "2 relevés à pH = 0 (station 3 ; l'un cumule TEMP = 0, NH₃ = 0 — signature de capteur hors service)",
+     "suppression des 2 lignes"
+    ],
+    [
+     "Jeu final",
+     "18 053 relevés",
+     "—"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Justification du traitement. (i) Manquants : les 7 capteurs d'une même station mesurent au même instant — un relevé partiel n'a pas de sens physique, et l'imputer par la moyenne globale fabriquerait des relevés « moyens » artificiels qui brouilleraient précisément les profils que le clustering cherche à découvrir ; avec 0,26 % de lignes retirées sur 18 102, aucune perte d'information structurelle. (ii) pH = 0 : un pH de 0 (acide batterie) est une impossibilité physique pour un bassin d'élevage ; ces deux relevés formeraient à eux seuls un « cluster du capteur cassé » sans intérêt métier — les écarter est un choix de qualité de mesure, pas de commodité. Le total retiré (49 lignes, 0,27 %) est consigné dans le rapport d'audit du module."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 2. Quelles variables numériques avez-vous retenues ? Écartez les identifiants et les étiquettes, et justifiez le traitement des éventuelles variables de date ou d'heure."
+  },
+  {
+   "type": "paragraph",
+   "text": "Variables retenues : les 7 mesures numériques — NITRATE(PPM), PH, AMMONIA(mg/l), TEMP, DO, TURBIDITY, MANGANESE(mg/l). Écartées :"
+  },
+  {
+   "type": "list",
+   "items": [
+    "Station : identifiant catégoriel de la station de mesure. L'inclure (par"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "exemple encodé 1/2/3) forcerait l'algorithme à séparer les stations plutôt que les profils hydrauliques — or l'objectif du service est justement de vérifier si les états de l'eau sont partagés entre sites. La station est conservée en réserve pour l'interprétation (répartition croisée cluster × station, section III.3-Q7)."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Date : horodatage du relevé. C'est une variable de temps, pas une"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "caractéristique du milieu : la garder introduirait une dérive chronologique dans les distances (les relevés de fin février seraient « loin » de ceux de début février indépendamment de leur chimie). Aucune composante saisonnière n'est dérivée car la série ne couvre que deux mois (février–mars 2022) : extraire « jour de la semaine » ou « heure » n'aurait aucune signification climatique sur une si courte fenêtre. La date sert uniquement à l'interprétation (vérifier la stabilité temporelle des clusters et dater les relevés atypiques)."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 3. Pourquoi standardiser les variables numériques avant K-Means ? Expliquez l'effet des différences d'échelle sur le calcul des distances."
+  },
+  {
+   "type": "paragraph",
+   "text": "K-Means regroupe les points par proximité euclidienne : chaque point est affecté au centroïde qui minimise la distance d²(x, c) = Σⱼ (xⱼ − cⱼ)², où chaque terme est exprimé dans l'unité carrée de sa variable. Sans standardisation, l'échelle de chaque colonne décide de son poids dans la distance :"
+  },
+  {
+   "type": "list",
+   "items": [
+    "la turbidité (écart-type 91,6 NTU, plage 0,5–399) domine mécaniquement la somme :"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "un écart de 100 NTU contribue pour 100² = 10 000, alors qu'un écart de 2 mg/L d'ammoniac — mortel pour les poissons — contribue pour 4. L'algorithme classerait les bassins presque uniquement sur la turbidité ;"
+  },
+  {
+   "type": "list",
+   "items": [
+    "le pH (σ = 1,44) et le manganèse (σ = 0,51) deviendraient quantitativement"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "invisibles (leurs écarts comptent pour quelques unités), alors qu'ils portent des informations discriminantes ;"
+  },
+  {
+   "type": "list",
+   "items": [
+    "les centroïdes seraient tirés par les unités, pas par la structure des données."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "La standardisation z-score, (x − moyenne)/écart-type, ramène chaque variable à une variance de 1 sans unité : toutes les mesures contribuent également à la distance. C'est une exigence de cohérence physique — l'importance d'une variable doit venir des données, pas de son unité — et le prérequis méthodologique du cahier pédagogique (StandardScaler avant K-Means)."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "7. Partie III.2 — Modélisation"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 4. Rapportez les valeurs utilisées et le nombre de clusters obtenus."
+  },
+  {
+   "type": "table",
+   "header": [
+    "Modèle",
+    "Paramètres imposés",
+    "Valeurs utilisées",
+    "Nombre de clusters obtenus"
+   ],
+   "rows": [
+    [
+     "K-Means",
+     "n_clusters, n_init, random_state",
+     "3, 10, 42",
+     "3"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Les trois centroïdes finaux (espace standardisé, consignés dans results/clustering/clustering_kmeans_final.json) donnent des effectifs : cluster 0 : 3 885 relevés (21,5 %) ; cluster 1 : 7 580 (42,0 %) ; cluster 2 : 6 588 (36,5 %)."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 5. Définissez l'inertie et le score de silhouette, donnez leurs formules et expliquez ce qu'ils mesurent. Si vous explorez plusieurs valeurs de k, vous pouvez tracer l'inertie et comparer les scores de silhouette lorsqu'ils sont calculables."
+  },
+  {
+   "type": "paragraph",
+   "text": "Inertie (within-cluster sum of squares, WCSS) :"
+  },
+  {
+   "type": "codeblock",
+   "text": "I = Σᵢ ‖x⁽ⁱ⁾ − c_a(i)‖²  =  Σₖ Σ_{x ∈ Cₖ} Σⱼ (xⱼ − c_kj)²"
+  },
+  {
+   "type": "paragraph",
+   "text": "somme, sur les n points, du carré de la distance euclidienne au centroïde de son cluster. Elle mesure la compacité : plus elle est basse, plus les clusters sont serrés autour de leur centroïde. Elle décroît mécaniquement quand k augmente (k = n donnerait I = 0) — d'où la méthode du coude : tracer I(k) et chercher le k où le gain marginal s'effondre."
+  },
+  {
+   "type": "paragraph",
+   "text": "Score de silhouette d'un point i : s(i) = (b(i) − a(i)) / max(a(i), b(i)) où a(i) = distance moyenne de i aux points de son propre cluster (dispersion) et b(i) = plus petite distance moyenne de i aux points des autres clusters (séparation). Le score du modèle est la moyenne des s(i). Il mesure le compromis compacité vs séparation, borné par −1 et +1 (lecture détaillée en Q6). Il « when computable » du cahier : il exige au moins 2 clusters non vides et reste coûteux en O(n²) — sur 18 053 points, il est calculé exactement (quelques secondes) ; pour l'exploration k = 2..8, la silhouette est estimée sur un échantillon fixe de 10 000 points (graine 42) pour rester rapide, la valeur du modèle final (k = 3) étant calculée sur l'ensemble complet."
+  },
+  {
+   "type": "paragraph",
+   "text": "Exploration k = 2..8 (results/experiments/clustering_exploration_k.csv, figure C1) :"
+  },
+  {
+   "type": "figure",
+   "num": 1,
+   "file": "C1_coude_silhouette.png"
+  },
+  {
+   "type": "table",
+   "header": [
+    "k",
+    "Inertie",
+    "Silhouette"
+   ],
+   "rows": [
+    [
+     "2",
+     "45 501",
+     "0,565"
+    ],
+    [
+     "3",
+     "38 890",
+     "0,404"
+    ],
+    [
+     "4",
+     "34 411",
+     "0,402"
+    ],
+    [
+     "5",
+     "31 617",
+     "0,384"
+    ],
+    [
+     "6",
+     "29 782",
+     "0,380"
+    ],
+    [
+     "7",
+     "28 410",
+     "0,376"
+    ],
+    [
+     "8",
+     "27 352",
+     "0,376"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Interprétation. L'inertie décroît régulièrement, sans coude net : la structure est graduelle (un continuum hydraulique), pas une séparation en groupes saillants. La silhouette est maximale à k = 2 (0,565) — la coupure la plus nette est bimodale (sain vs dégradé) — puis vaut 0,404 à k = 3 et plafonne ensuite. Le modèle final conserve k = 3 comme imposé par le cahier, et ce choix est défendable métier : trois profils graduent la réponse de l'exploitant (routine / vigilance / intervention), là où k = 2 perd la nuance intermédiaire qui est justement la plus utile pour agir avant la dégradation. La silhouette de 0,40 reste bien au-dessus du niveau aléatoire (≈ 0,05) : la structure k = 3 est réelle, simplement aux frontières progressives."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "8. Partie III.3 — Évaluation et interprétation"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 6. Calculez le score de silhouette du modèle à trois clusters, s'il est calculable. Expliquez ce que signifient un score proche de 1, un score proche de 0 et un score négatif."
+  },
+  {
+   "type": "paragraph",
+   "text": "Silhouette du modèle final (k = 3) : s = 0,404 (calculée sur l'intégralité des 18 053 relevés standardisés ; inertie 38 889,6)."
+  },
+  {
+   "type": "list",
+   "items": [
+    "s proche de +1 : chaque relevé est bien plus proche des points de son cluster que"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "de tout autre cluster — partition nette, groupes franchement séparés ;"
+  },
+  {
+   "type": "list",
+   "items": [
+    "s proche de 0 : les relevés sont à peu près à égale distance des deux clusters"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "voisins — frontière floue, groupes qui se touchent (chevauchement) ;"
+  },
+  {
+   "type": "list",
+   "items": [
+    "s négatif : des relevés sont en moyenne **plus proches d'un autre cluster que du"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "leur** — mauvaises affectations, partition à revoir (k ou variables)."
+  },
+  {
+   "type": "paragraph",
+   "text": "À 0,404, le modèle est dans le registre « structure réelle, frontières partiellement recouvertes » : nettement mieux que du hasard, mais loin du 0,9 d'une séparation franche. C'est cohérent avec l'exploration (k = 2 plus net) et avec la nature du phénomène : l'état d'un bassin évolue continûment, les relevés de transition sont nombreux, et deux des trois profils partagent une chimie voisine (voir Q7)."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 7. Présentez une figure des regroupements. Indiquez les variables ou la projection représentées et interprétez la figure à partir des données aquacoles. Décrivez les profils en revenant aux unités initiales."
+  },
+  {
+   "type": "paragraph",
+   "text": "La figure C2 (notebook, section 4) montre : (a) les 18 053 relevés dans le plan température × oxygène dissous (les deux variables les plus lisibles pour un aquaculteur), colorés par cluster avec les centroïdes en rouge ; (b) les profils moyens standardisés des trois clusters sur les 7 variables. La figure C3 complète par les distributions (boîtes à moustaches) des deux variables les plus discriminantes par cluster, en unités d'origine. Profils moyens (unités d'origine, consignés dans results/clustering/profils_clusters.csv) :"
+  },
+  {
+   "type": "figure",
+   "num": 2,
+   "file": "C2_clusters.png"
+  },
+  {
+   "type": "figure",
+   "num": 3,
+   "file": "C3_dispersion_clusters.png"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Cluster",
+    "Effectif",
+    "Nitrate (ppm)",
+    "pH",
+    "NH₃ (mg/L)",
+    "Temp. (°C)",
+    "DO (mg/L)",
+    "Turbidité (NTU)",
+    "Mn (mg/L)"
+   ],
+   "rows": [
+    [
+     "0",
+     "3 885 (21,5 %)",
+     "89,4",
+     "8,28",
+     "0,83",
+     "34,0",
+     "3,1",
+     "230,7",
+     "1,73"
+    ],
+    [
+     "1",
+     "7 580 (42,0 %)",
+     "19,1",
+     "5,50",
+     "0,05",
+     "17,4",
+     "7,7",
+     "49,3",
+     "0,68"
+    ],
+    [
+     "2",
+     "6 588 (36,5 %)",
+     "69,7",
+     "7,60",
+     "0,50",
+     "29,5",
+     "3,9",
+     "185,0",
+     "1,28"
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "header": [
+    "Cluster",
+    "Profil moyen",
+    "Interprétation métier"
+   ],
+   "rows": [
+    [
+     "0",
+     "chaud, hypoxique, eutrophe, trouble",
+     "Bassins dégradés : forte charge organique et nutritive, oxygène < 3,1 mg/L en moyenne (zone de stress létal pour la plupart des espèces élevées), ammoniac 0,83 mg/L. État d'alerte : aération et renouvellement d'eau urgents."
+    ],
+    [
+     "1",
+     "frais, oxygéné, clair, peu chargé",
+     "Bassins sains : oxygène 7,7 mg/L, ammoniac quasi nulle (0,05), turbidité faible (49 NTU). Conditions optimales d'élevage : surveillance de routine."
+    ],
+    [
+     "2",
+     "signatures 0 atténuées",
+     "Bassins intermédiaires / en dérive eutrophe : paramètres défavorables mais moins marqués. Zone de vigilance : la bascule vers l'état 0 est le scénario à prévenir — renforcer la surveillance et agir préventivement (réduction de l'alimentation, aération partielle)."
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Lecture des figures. Dans le plan température × oxygène (C2-a), le cluster 1 occupe le coin froid–oxygéné (≈ 17 °C, 7,7 mg/L), le cluster 0 le coin chaud–hypoxique (≈ 34 °C, 3,1 mg/L) et le cluster 2 s'étire entre les deux — traduction visuelle de la silhouette 0,40 : la frontière 0/2 est progressive, le gradient est continu. Le diagramme en barres standardisées (C2-b) confirme la structure : les trois profils sont colinéaires dans l'espace des 7 variables (toutes les mesures montent ou descendent ensemble) — c'est un axe d'eutrophisation unique que k = 3 découpe en trois tranches. Interprétation aquacole : les trois stations se partagent les trois profils (répartition croisée quasi équilibrée : chaque station contient ~20 % de relevés dégradés) — la segmentation décrit des états de l'eau (stades d'eutrophisation d'un même système suivi dans le temps), pas des particularités de site."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 8. Des observations paraissent-elles atypiques ou mal rattachées, par exemple parce qu'elles sont éloignées de leur centroïde ? Expliquez comment vous les avez repérées et ce qu'elles pourraient représenter."
+  },
+  {
+   "type": "paragraph",
+   "text": "Méthode de repérage : distance euclidienne de chaque relevé au centroïde de son cluster dans l'espace standardisé ; sont signalées comme atypiques les observations au-delà du 99ᵉ centile de distance (seuil documenté, resserrable sans changer la méthode). Résultat : 181 relevés atypiques (1,0 % de l'effectif), consignés dans results/clustering/observations_atypiques.csv. Fait notable : les 181 relèvent tous du cluster 0 (dégradé), qui est aussi la famille la plus dispersée (distance moyenne au centroïde 1,90 vs 0,65 pour le cluster 1) : l'état « dégradé » est hétérogène — il mélange probablement plusieurs régimes de défaillance."
+  },
+  {
+   "type": "paragraph",
+   "text": "Ce qu'elles pourraient représenter : (i) des relevés de transition — instants de bascule d'un état à l'autre (démarrage d'aération, pluie, alimentation), combinaisons que ni le profil 0 ni le 2 n'acceptent vraiment (exemples observés : turbidité > 280 NTU avec DO > 4 mg/L ; nitrate > 130 ppm avec pH neutre) ; (ii) des défauts capteurs subtils — une sonde qui dérive sur une seule colonne produit des combinaisons implausibles sans valeur aberrante isolée ; (iii) des événements ponctuels réels (nettoyage de bassin, mortalité localisée, rejet). Pour AquaSentinel, ce ne sont pas des points à supprimer : ce sont les instants les plus précieux pour la surveillance (ils précèdent les bascules d'état). Le service les marquera « à vérification humaine »."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "9. Partie III.4 — Exercice théorique sur K-Means"
+  },
+  {
+   "type": "paragraph",
+   "text": "Six points fictifs (température en °C, turbidité en NTU) : A(20, 10), B(22, 12), C(38, 45), D(40, 50), E(21, 8), F(39, 47). Centroïdes initiaux C₁ = (20, 10) et C₂ = (40, 50). Une seule itération, distances euclidiennes."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 9. Calculez les deux distances euclidiennes pour chaque point. Affectez le point au centroïde le plus proche."
+  },
+  {
+   "type": "paragraph",
+   "text": "Formule : d(p, C) = √((T − T_c)² + (Tu − Tu_c)²). Calculs détaillés (vérifiés par le code, results/clustering/exercice_theorique_distances.csv) :"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Point",
+    "Distance à C₁ = (20, 10)",
+    "Distance à C₂ = (40, 50)",
+    "Cluster affecté"
+   ],
+   "rows": [
+    [
+     "A (20, 10)",
+     "√(0² + 0²) = 0,000",
+     "√(20² + 40²) = √2 000 ≈ 44,721",
+     "C1"
+    ],
+    [
+     "B (22, 12)",
+     "√(2² + 2²) = √8 ≈ 2,828",
+     "√(18² + 38²) = √1 780 ≈ 42,191",
+     "C1"
+    ],
+    [
+     "C (38, 45)",
+     "√(18² + 35²) = √1 534 ≈ 39,166",
+     "√(2² + 5²) = √29 ≈ 5,385",
+     "C2"
+    ],
+    [
+     "D (40, 50)",
+     "√(20² + 40²) = √2 000 ≈ 44,721",
+     "√(0² + 0²) = 0,000",
+     "C2"
+    ],
+    [
+     "E (21, 8)",
+     "√(1² + 2²) = √5 ≈ 2,236",
+     "√(19² + 42²) = √2 125 ≈ 46,098",
+     "C1"
+    ],
+    [
+     "F (39, 47)",
+     "√(19² + 37²) = √1 730 ≈ 41,593",
+     "√(1² + 3²) = √10 ≈ 3,162",
+     "C2"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Affectations : C1 = {A, B, E} ; C2 = {C, D, F}. Aucune hésitation : chaque point est plus de sept fois plus proche d'un centroïde que de l'autre."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 10. Après cette affectation, recalculez les coordonnées de chaque centroïde en prenant la moyenne, variable par variable, des points de son cluster."
+  },
+  {
+   "type": "paragraph",
+   "text": "Nouveau centroïde = moyenne, variable par variable :"
+  },
+  {
+   "type": "list",
+   "items": [
+    "C₁ (cluster {A, B, E}) : température = (20 + 22 + 21)/3 = 21,00 °C ;"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "turbidité = (10 + 12 + 8)/3 = 10,00 NTU → C₁ = (21 ; 10)."
+  },
+  {
+   "type": "list",
+   "items": [
+    "C₂ (cluster {C, D, F}) : température = (38 + 40 + 39)/3 = 39,00 °C ;"
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "turbidité = (45 + 50 + 47)/3 = 47,33 NTU → C₂ = (39 ; 47,33)."
+  },
+  {
+   "type": "paragraph",
+   "text": "C'est exactement le recalcul formel de l'algorithme : le centroïde migre vers le centre de gravité de ses points (vérification exacte par le code, notebook section 6)."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Question 11. Décrivez ce qui distingue les deux groupes du point de vue de la température et de la turbidité."
+  },
+  {
+   "type": "paragraph",
+   "text": "Les deux groupes diffèrent simultanément sur les deux variables, et les deux variables racontent la même histoire : le groupe 1 {A, B, E} est une eau froide et claire (températures 20-22 °C, moyenne 21 °C ; turbidités 8-12 NTU, moyenne 10) — profil de bassin sain ; le groupe 2 {C, D, F} est une eau chaude et trouble (38-40 °C, moyenne 39 °C ; 45-50 NTU, moyenne 47,3) — stress thermique et charge organique élevée. La séparation est très nette (distance inter-centroïdes ≈ 33,7 contre des diamètres internes ≤ 2,8) : la silhouette de ce jeu fictif serait proche de 1. On retrouve le même axe de lecture que sur les données réelles de la Partie III : froid-clair contre chaud-trouble — le K-Means formalise en une règle reproductible le diagnostic qu'un aquaculteur fait à l'œil et au thermomètre."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "10. Conclusion de la Partie III"
+  },
+  {
+   "type": "paragraph",
+   "text": "Le jeu Pondsdata (18 102 relevés × 9 colonnes, 3 stations, février–mars 2022) a demandé un nettoyage minimal et entièrement documenté : 47 lignes incomplètes et 2 relevés à pH impossible (0,27 % au total) écartés avec justification. Après standardisation des 7 mesures, le K-Means imposé (k = 3, n_init = 10, random_state = 42) fait émerger trois profils gradués le long d'un axe d'eutrophisation unique : 42,0 % de bassins sains (17,4 °C, 7,7 mg/L d'oxygène, 49 NTU), 36,5 % en dérive intermédiaire et 21,5 % dégradés (34 °C, 3,1 mg/L, 231 NTU, 0,83 mg/L d'ammoniac). La silhouette de 0,404 atteste une structure réelle aux frontières progressives — cohérent avec l'absence de coude franc dans l'inertie et avec la nature continue du phénomène ; l'exploration montre qu'une coupure bimodale serait plus nette (0,565) mais moins utile à l'exploitant, le k = 3 imposé graduant la réponse opérationnelle (routine / vigilance / intervention). Les 181 relevés atypiques (99ᵉ centile de distance, tous dans le cluster dégradé) sont interprétés comme des transitions — des instants à surveiller, pas du bruit. L'exercice théorique (une itération manuelle : affectations exactes, centroïdes recalculés à (21 ; 10) et (39 ; 47,33)) vérifie la maîtrise de l'algorithme."
+  },
+  {
+   "type": "paragraph",
+   "text": "Apport pour AquaSentinel : le module de profilage peut étiqueter chaque relevé « sain / vigilance / intervention » et l'étiquette dégradée déclencher une alerte aération. Limites documentées : K-Means suppose des clusters sphériques de variance comparable — le gradient observé fait se toucher les groupes (un modèle de mélanges gaussiens affinerait les frontières) ; les seuils métier de chaque profil (à quelle turbidité exacte basculer ?) requièrent la validation d'un hydrobiologiste ; et la généralisation à d'autres sites/nutriments exigera de réentraîner la segmentation. Conformité aux questions 1 à 11 : annexe A."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "11. Bibliographie (style IEEE)"
+  },
+  {
+   "type": "paragraph",
+   "text": "[1] S. Lloyd, « Least squares quantization in PCM », IEEE Transactions on Information Theory, vol. 28, no 2, pp. 128–137, 1982."
+  },
+  {
+   "type": "paragraph",
+   "text": "[2] J. MacQueen, « Some methods for classification and analysis of multivariate observations », in Proc. Fifth Berkeley Symposium on Mathematical Statistics and Probability, vol. 1, Berkeley, CA, 1967, pp. 281–297."
+  },
+  {
+   "type": "paragraph",
+   "text": "[3] P. J. Rousseeuw, « Silhouettes: A graphical aid to the interpretation and validation of cluster analysis », Journal of Computational and Applied Mathematics, vol. 20, pp. 53–65, 1987."
+  },
+  {
+   "type": "paragraph",
+   "text": "[4] D. Arthur et S. Vassilvitskii, « k-means++: The advantages of careful seeding », in Proc. 18th ACM-SIAM SODA, 2007, pp. 1027–1035."
+  },
+  {
+   "type": "paragraph",
+   "text": "[5] F. Pedregosa et al., « Scikit-learn: Machine Learning in Python », Journal of Machine Learning Research, vol. 12, pp. 2825–2830, 2011."
+  },
+  {
+   "type": "paragraph",
+   "text": "[6] A. K. Jain, « Data clustering: 50 years beyond K-means », Pattern Recognition Letters, vol. 31, no 8, pp. 651–666, 2010."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "12. Annexes"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Annexe A — Matrice de conformité aux 11 questions du cahier des charges technique (Partie III)"
+  },
+  {
+   "type": "table",
+   "header": [
+    "N°",
+    "Exigence du cahier",
+    "Où ce rapport y répond",
+    "Statut"
+   ],
+   "rows": [
+    [
+     "III.1-Q1",
+     "Dimensions, manquantes, doublons, traitement justifié",
+     "§6, Question 1 (18 102 × 9 ; 204 valeurs/47 lignes ; 0 doublon ; 2 pH=0)",
+     "Traité"
+    ],
+    [
+     "III.1-Q2",
+     "Variables retenues, identifiants/étiquettes écartés, traitement date/heure",
+     "§6, Question 2 (7 mesures ; Station/Date écartées et justifiées)",
+     "Traité"
+    ],
+    [
+     "III.1-Q3",
+     "Pourquoi standardiser ; effet des échelles sur les distances",
+     "§6, Question 3 (formule de la distance, exemple chiffré turbidité/ammoniac)",
+     "Traité"
+    ],
+    [
+     "III.2-Q4",
+     "Paramètres utilisés et nombre de clusters obtenus",
+     "§7, Question 4 (k=3, n_init=10, graine 42 → 3 clusters)",
+     "Traité"
+    ],
+    [
+     "III.2-Q5",
+     "Inertie et silhouette : définitions, formules, exploration de k",
+     "§7, Question 5 (formules, tableau k=2..8, interprétation, k=3 conservé)",
+     "Traité"
+    ],
+    [
+     "III.3-Q6",
+     "Silhouette du modèle final ; signification de +1/0/négatif",
+     "§8, Question 6 (0,404 + lecture des trois régimes)",
+     "Traité"
+    ],
+    [
+     "III.3-Q7",
+     "Figure des regroupements, profils moyens, interprétation métier",
+     "§8, Question 7 (figures C2-C3, tableau des profils en unités d'origine)",
+     "Traité"
+    ],
+    [
+     "III.3-Q8",
+     "Observations atypiques : méthode et interprétation",
+     "§8, Question 8 (99ᵉ centile, 181 relevés, tous cluster 0, lecture)",
+     "Traité"
+    ],
+    [
+     "III.4-Q9",
+     "Distances aux centroïdes et affectations",
+     "§9, Question 9 (tableau exact des 6 points)",
+     "Traité"
+    ],
+    [
+     "III.4-Q10",
+     "Recalcul des centroïdes après affectation",
+     "§9, Question 10 ((21 ; 10) et (39 ; 47,33))",
+     "Traité"
+    ],
+    [
+     "III.4-Q11",
+     "Distinction des deux groupes",
+     "§9, Question 11 (froid-clair vs chaud-trouble)",
+     "Traité"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Annexe B — Artefacts produits"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Artefact",
+    "Contenu",
+    "Statut"
+   ],
+   "rows": [
+    [
+     "notebooks/clustering_pondsdata.ipynb",
+     "Analyse intégrale exécutée (34 cellules, 0 erreur)",
+     "Référence"
+    ],
+    [
+     "src/aqua_ml/clustering/",
+     "Paquet Python (config, data, evaluation) — audit, bornes de plausibilité, K-Means, profils, atypiques",
+     "Code source"
+    ],
+    [
+     "data/processed/clustering_pondsdata.csv",
+     "Jeu audité (18 053 relevés)",
+     "Donnée"
+    ],
+    [
+     "results/clustering/clustering_kmeans_final.json",
+     "Inertie, silhouette, k du modèle final",
+     "Résultat"
+    ],
+    [
+     "results/clustering/profils_clusters.csv",
+     "Effectifs et profils moyens par cluster (unités d'origine)",
+     "Résultat"
+    ],
+    [
+     "results/clustering/observations_atypiques.csv",
+     "181 relevés atypiques (99ᵉ centile de distance)",
+     "Résultat"
+    ],
+    [
+     "results/clustering/exercice_theorique_distances.csv",
+     "Vérification exacte de l'exercice Q9-Q10",
+     "Résultat"
+    ],
+    [
+     "results/experiments/clustering_exploration_k.csv",
+     "Exploration k = 2..8 (inertie, silhouette)",
+     "Résultat"
+    ],
+    [
+     "figures/clustering/C1..C3",
+     "3 figures 300 DPI (coude/silhouette, regroupements, dispersion)",
+     "Figures"
+    ]
+   ]
+  }
+ ]
+}

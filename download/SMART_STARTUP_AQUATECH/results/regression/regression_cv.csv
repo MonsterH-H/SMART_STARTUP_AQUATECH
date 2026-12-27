@@ -1,0 +1,4 @@
+modele,cv_r2_moyenne,cv_r2_ecart_type,cv_mae_moyenne,cv_rmse_moyenne
+Régression linéaire,0.709661,0.023094,39.471444,49.477562
+Arbre de régression,0.612435,0.024904,45.315218,57.176637
+KNN régression,0.564669,0.023991,48.148823,60.606283

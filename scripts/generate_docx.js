@@ -33,11 +33,17 @@ const allNoBorders = { top: NB, bottom: NB, left: NB, right: NB, insideHorizonta
 const ROOT = "/home/z/my-project/download/SMART_STARTUP_AQUATECH";
 // Mode compact : rapport condensé (≤ 30 pages) au lieu de la version complète (53 p.)
 const COMPACT = process.env.COMPACT === "1";
-const data = JSON.parse(fs.readFileSync(
-  COMPACT ? "/home/z/my-project/scripts/rapport_blocks_compact.json"
-          : "/home/z/my-project/scripts/rapport_blocks.json", "utf-8"));
+// Rapport à générer : classification (défaut) | regression | clustering
+const REPORT = process.env.REPORT || "classification";
+const BLOCKS_FILE = process.env.BLOCKS_FILE || (
+  REPORT === "classification"
+    ? (COMPACT ? "/home/z/my-project/scripts/rapport_blocks_compact.json"
+               : "/home/z/my-project/scripts/rapport_blocks.json")
+    : `/home/z/my-project/scripts/rapport_${REPORT}_blocks.json`);
+const data = JSON.parse(fs.readFileSync(BLOCKS_FILE, "utf-8"));
 const blocks = data.blocks;
 const FIG_TITLES = data.fig_titles;
+const FIG_SUBDIR = data.fig_subdir || "";   // ex. "regression", "clustering"
 
 // --------------------------------------------------------------------------
 // calcTitleLayout / splitTitleLines / calcCoverSpacing (design-system.md)
@@ -301,7 +307,7 @@ function buildTable(header, rows, tableIndex) {
 }
 
 function figureBlock(num, file) {
-  const imgPath = path.join(ROOT, "figures", file);
+  const imgPath = path.join(ROOT, "figures", FIG_SUBDIR || ".", file);
   const buf = fs.readFileSync(imgPath);
   const dims = sizeOf.imageSize ? sizeOf.imageSize(buf) : sizeOf(buf);
   const displayWidth = FIG_W;
@@ -399,7 +405,7 @@ function pageHeader() {
     children: [new Paragraph({
       alignment: AlignmentType.CENTER,
       border: { bottom: { style: BorderStyle.SINGLE, size: 2, color: "C5D8D0", space: 4 } },
-      children: [new TextRun({ text: "Smart Startup Aquatech — Partie I : classification de la qualité de l'eau", size: 16, color: "808080", font: FONT })],
+      children: [new TextRun({ text: data.header || "Smart Startup Aquatech — Partie I : classification de la qualité de l'eau", size: 16, color: "808080", font: FONT })],
     })],
   });
 }
@@ -424,18 +430,18 @@ const doc = new Document({
     { // Section 1 : couverture — marges 0, pas de pied de page
       properties: { page: { size: pgSize, margin: { top: 0, bottom: 0, left: 0, right: 0 } } },
       children: buildCoverR1({
-        title: "Rapport de projet appliqué — Smart Startup Aquatech",
-        subtitle: "Partie I — Classification de la qualité de l'eau en aquaculture",
-        englishLabel: "AQUASENTINEL — SMART STARTUP AQUATECH",
-        metaLines: [
+        title: data.cover?.title || "Rapport de projet appliqué — Smart Startup Aquatech",
+        subtitle: data.cover?.subtitle || "Partie I — Classification de la qualité de l'eau en aquaculture",
+        englishLabel: data.cover?.englishLabel || "AQUASENTINEL — SMART STARTUP AQUATECH",
+        metaLines: data.cover?.metaLines || [
           "Module : Digital Skills & IA — cycle d'ingénieur IAGE",
           "Filière : Aquaculture et Gestion des Exploitations",
           "Groupe 5 — startup fictive « AquaSentinel »",
           "Année universitaire 2026–2027",
           "Jeu de données : CLASSIFICATION_Groupe5_AquacultureWaterQuality.xlsx",
         ],
-        footerLeft: "Groupe 5 — AquaSentinel",
-        footerRight: "2026–2027",
+        footerLeft: data.cover?.footerLeft || "Groupe 5 — AquaSentinel",
+        footerRight: data.cover?.footerRight || "2026–2027",
       }),
     },
     { // Section 2 : liminaires — romains
@@ -462,7 +468,10 @@ const doc = new Document({
 Packer.toBuffer(doc).then((buf) => {
   // Le rapport livré EST l'édition 30 pages (cahier : 25-30 pages) ; le mode
   // non-compact (rendu intégral de la source MD) reste disponible sous un nom distinct.
-  const outName = COMPACT ? "rapport_classification.docx" : "rapport_classification_complet.docx";
+  const defaultName = REPORT === "classification"
+    ? (COMPACT ? "rapport_classification.docx" : "rapport_classification_complet.docx")
+    : `rapport_${REPORT}.docx`;
+  const outName = process.env.OUT_NAME || defaultName;
   fs.writeFileSync(path.join(ROOT, outName), buf);
   console.log(`DOCX écrit : ${outName} (${Math.round(buf.length / 1024)} Ko) — ${tableCount} tableaux`);
 });
