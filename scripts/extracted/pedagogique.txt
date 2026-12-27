@@ -1,0 +1,282 @@
+===== PAGE 1/8 =====
+UniversitéAbdelmalekEssaâdi
+FacultédessciencesettechniquesdeTanger
+MODULE DIGITAL SKILLS & IA
+CAHIER DES CHARGES
+PÉDAGOGIQUE
+Smart Startup Aquatech
+Machine Learning appliqué à l’aquaculture
+Cycled’ingénieurIAGE
+FilièreAquacultureetGestiondesExploitations
+Année universitaire 2026–2027
+Supervisionacadémique Pr. AbdellahAZMANI
+Animationpédagogique SaidAMGHARetHoudaLAHRACHE
+
+===== PAGE 2/8 =====
+CONTEXTEETVISIONDUPROJET
+1. Contexte et vision du projet
+Face aux enjeux croissants de production, de qualité, de durabilité et de compétitivité, le secteur
+aquacole connaît une transformation progressive portée par les technologies numériques et
+l’exploitation intelligente des données. La surveillance des paramètres environnementaux, le suivi
+descaractéristiquesdespoissonsetl’analysedesinformationséconomiquesconstituentdesleviers
+importantspouraméliorerlagestiondesexploitations,anticipercertainsrisquesetaccompagnerla
+prisededécision.
+Dans ce contexte, l’intelligence artificielle ﴾IA﴿, et plus particulièrement le Machine Learning ﴾ML﴿,
+offre des perspectives intéressantes pour exploiter les données aquacoles, identifier des tendances,
+réaliser des prédictions et découvrir des relations difficilement observables par les méthodes con‐
+ventionnelles.
+C’est dans ce cadre que s’inscrit le projet « Smart Startup Aquatech — Machine Learning appliqué
+à l’aquaculture », proposé aux étudiantes et étudiants du cycle d’ingénieur IAGE dans le cadre du
+moduleDigitalSkills&IA.
+Ce projet combine l’apprentissage par projet et l’expérimentation scientifique. Il vous initie égale‐
+ment à l’entrepreneuriat innovant. En équipe, vous prendrez le rôle des fondateurs d’une startup
+fictive spécialisée dans les solutions intelligentes pour l’aquaculture. Chaque équipe identifiera une
+problématique concrète, proposera une solution innovante et étudiera comment les techniques de
+MachineLearningpeuventcontribueràsarésolution.
+Letravails’articuleautourdetroisapprochesduMachineLearning.
+• Laclassification,pourprédiredescatégoriesàpartirdedonnéesaquacoles.
+• Larégression,pourestimerdesgrandeursnumériquestellesquelepoidsouleprixdespoissons.
+• Le clustering, pour identifier des groupes homogènes et découvrir des profils similaires à partir
+dedonnéesnonétiquetées.
+Àpartirdejeuxdedonnéesréelsetàl’aidedePython,vousmènerezunedémarchecomplètequiva
+de l’exploration et du prétraitement des données à la construction, à l’évaluation, à la comparaison
+etàl’interprétationdesmodèles.
+Vousapprendrezàtirerdesconclusionsutilesdevosdonnées,àexaminervosrésultatsavecreculet
+àconstruireunepropositiondevaleuràpartird’unbesoinprofessionnelidentifié. Leprojetassocie
+ainsisciencedesdonnées,innovationtechnologiqueetentrepreneuriat.
+Chaqueéquipeprésenterauneidéedestartupinnovantefondéesursesrésultatsetrépondantàun
+besoin concret du secteur aquacole. La solution pourra prendre la forme d’un système intelligent
+desurveillancereposantsurl’Internetdesobjets﴾IoT﴿,d’uneplateformenumériqued’aideàladéci‐
+sion, d’une application de prédiction, d’un service d’analyse de données ou de toute autre solution
+technologiquepertinente.
+Expliquezlefonctionnementenvisagédelasolution,identifiezlesutilisateurspotentielsetproposez
+unearchitecturededéploiement. Précisezlavaleurajoutéedelasolution. Letravailattenduestune
+idéedestartupstructurée,accompagnéed’unepreuvedeconcept﴾ProofofConceptouPoC﴿fondée
+sur vos expérimentations de Machine Learning. Cette preuve de concept doit être scientifiquement
+justifiée,techniquementréalisableetsusceptibled’évoluerversuneapplicationréelleenaquaculture.
+Ledéveloppementd’unproduitcommercialentièrementopérationnelrestefacultatif.
+2 SmartStartupAquatech | 2026–2027
+
+===== PAGE 3/8 =====
+OBJECTIFSETCONSTITUTIONDESGROUPES
+2. Objectifs pédagogiques
+Àl’issueduprojet,chaquemembredel’équipedevraêtreenmesurededémontrerlescompétences
+suivantes.
+• Expliquer les principes de l’IA et du Machine Learning et distinguer apprentissage supervisé et
+nonsupervisé.
+• Explorerunjeudedonnées,identifierlesvariables,produiredesstatistiquesdescriptivesetinter‐
+préterdesvisualisations.
+• Préparerlesdonnéesdemanièrejustifiée,sansintroduiredefuited’informationsentreentraîne‐
+mentettest.
+• Entraîner,compareretévaluerdesmodèlesclassiquesadaptésauxtâchesétudiées.
+• Présenterdesrésultatsreproductibles,analyserleserreursetformulerdeslimitesréalistes.
+• Décrire une idée de service aquacole, une architecture de déploiement envisageable et sa valeur
+métier.
+• Communiquerdefaçonrigoureuseetautonome,parlecode,lerapportetunecourtesoutenance.
+3. Organisation du projet
+3.1 Constitution des groupes
+La promotion est répartie en cinq groupes de six. Chaque groupe porte un concept de startup et
+réalise les trois activités de Machine Learning. La répartition des rôles ci‐dessous est conseillée. La
+participationeffectivedechaquemembreestobligatoire.
+Rôleconseillé Responsabilitésdansle projet
+Chefdeprojet Coordonnerl’équipe,planifierletravail,suivresonavancementet
+vérifieretvaliderlestâches. Veilleraurespectdeséchéances,àla
+cohérenceduprojetetàl’applicationducahierdescharges.
+Donnéesetanalyse Collecteretimporterlesdonnées,conduirel’analyseexploratoire
+﴾EDA﴿,produirelesstatistiquesdescriptivesetréaliserles
+visualisations.
+Prétraitement Nettoyerlesdonnées,traiterlesvaleursmanquantes,encoderles
+variablesetlesstandardisersinécessaire. Préparerlesjeux
+d’entraînementetdetest.
+Modélisation Choisiretentraînerlesalgorithmes,configurerleshyperparamètres,
+évalueretcomparerlesperformances,puisinterpréterlesrésultats.
+Déploiementet Développerleconceptdestartup,étudiersafaisabilitéetproposer
+innovation unearchitecturetechniqueetdesperspectivesdedéploiement.
+Communicationet Organiserladocumentation,planifierlestâchesdecommunicationet
+médias lesréunions,identifierdesfournisseurspotentielsetpréparerles
+actionsdecommunicationetdemarketing.
+3 SmartStartupAquatech | 2026–2027
+
+===== PAGE 4/8 =====
+ORGANISATIONDUPROJET
+3.2 Répartition des jeux de données
+Lescinqgroupesabordentdesproblématiquesliéesàl’aquaculture,auxressourcesaquatiquesetà
+la valorisation des produits de la pêche. Les missions ci‐dessous cadrent le travail. Chaque groupe
+doit examiner les variables, la qualité des données et, lorsque cela s’applique, les classes et leur
+répartition,puisjustifiersaméthodeetinterprétersespropresrésultats.
+Les fichiers validés sont disponibles dans le dossier commun du module. Les liens portés par les
+nomsdefichiersrenvoientauxsourcesdedonnées.
+A. Classification — un fichier attribué par groupe
+Utilisez le fichier attribué à votre groupe. Tout remplacement exige l’autorisation de l’équipe péda‐
+gogique.
+Groupe Fichierattribué Mission
+G1 CLASSIFICATION_Groupe1_FishPrice.csv Catégorisationduprixdes
+poissons
+G2 CLASSIFICATION_Groupe2_FishMarket.csv Identificationdesespècesde
+poissons
+G3 CLASSIFICATION_Groupe3_ Identificationdecatégoriesà
+RealTimePondWater.csv partirdemesuresdebassin
+G4 CLASSIFICATION_Groupe4_CropWaterQuality.csv Classificationdelapotabilitéde
+l’eau
+G5 CLASSIFICATION_Groupe5_ Classificationdelaqualitéde
+AquacultureWaterQuality.xlsx l’eau
+B. Régression — un jeu de données au choix
+Choisissezunseuljeudedonnéesparmilesfichiersautorisés. Lavariableàprédireestunegrandeur
+continue.
+Fichier Variable à prédire
+REGRESSION_FishPrice.csv Prixcontinu﴾Price.TL﴿
+REGRESSION_FishMarket_Weight.csv Poidscontinu﴾Weight﴿
+C. Clustering — un jeu de données sans étiquette
+Choisissezunseuljeudedonnéesparmilesfichiersautoriséspourrechercherdesprofilssimilaires.
+Fichierautorisé Naturedes données
+CLUSTERING_Pondsdata.csv Mesuresenvironnementalesde
+bassins
+CLUSTERING_IoT_Tilapia_capteurs.csv Mesuresdecapteursetprofils
+d’élevagedetilapias
+CLUSTERING_IoT_Tilapia.csv DonnéesIoTsurl’élevagedetilapias
+4 SmartStartupAquatech | 2026–2027
+
+===== PAGE 5/8 =====
+PLANDETRAVAILETCONCEPTDESTARTUP
+4. Plan de travail et jalons
+Jalon Travailattendu Preuvede réalisation
+1. Cadrage Choisirl’idéedestartup,définirle Notedecadragesynthétique
+problèmeetidentifierlesutilisateurs.
+2. Données Explorerlesjeuxdedonnées,vérifier Tableaux,figuresetprotocolede
+leurqualitéetchoisirlesprétraitements. nettoyage
+3. Modélisation Appliquerlesmodèlesprévuset Notebooksexécutableset
+comparerlesrésultats. tableauxdemétriques
+4. Synthèse Relierlesrésultatsàlasolutionet Rapport,diaporamaet
+préparerlacommunication. soutenance
+5. Concept Smart Startup Aquatech
+Concevezunconceptdestartupfictive,innovantetcrédible,enréponseàunbesoindel’aquaculture
+ou de la commercialisation des produits halieutiques. Appuyez le choix de la solution sur les con‐
+naissancesacquisesetlesrésultatsdesexpérimentations.
+5.1 Éléments attendus
+• Identité. Précisezlenomdelastartup,sonactivité,samissionetsavision.
+• Problématique. Décrivezlebesoin,ladifficultérencontréeoulapossibilitéd’amélioration.
+• Utilisateurs cibles. Identifiezlesbénéficiairesetleurcontexteprofessionnel.
+• Solution. Décrivezleproduitouleserviceetsesfonctionnalitésprincipales.
+• Innovation. Expliquezcequelasolutionapporteauxpratiquesexistantes.
+• Machine Learning. Précisez le rôle des données, les modèles mobilisés et l’intérêt de leurs ré‐
+sultatspourlaprisededécision.
+• Valeuretfaisabilité. Décrivezlesbénéficesattendus,lesressources,lescontraintesetlespossi‐
+bilitésd’évolution.
+5.2 Architecture et perspectives de déploiement
+Proposez une architecture fonctionnelle simplifiée. Décrivez l’origine des données, leur collecte et
+leurtraitement,l’intégrationdumodèleetlarestitutiondesrésultatsauxutilisateurs.
+Selon le besoin, vous pouvez envisager des capteurs IoT, des systèmes embarqués, une API de pré‐
+diction, une application web ou mobile, un tableau de bord interactif, le cloud ou le traitement en
+périphérie ﴾edge computing﴿. Justifiez les choix au regard de la faisabilité et de la valeur apportée
+auxutilisateurs.
+Ledéploiementopérationnelestfacultatif. Unemaquette,unedémonstrationouunprototypefonc‐
+tionnelpeutillustrerlepotentieldelasolution.
+5 SmartStartupAquatech | 2026–2027
+
+===== PAGE 6/8 =====
+EXIGENCESTECHNIQUES
+6. Exigences techniques en Machine Learning
+6.1 Démarche commune
+Pour chacune des trois activités, identifiez le problème et la source des données. Les étapes ci‐
+dessousfixentletravailminimalàprésenter.
+Étape Exigenceminimale
+1. Compréhension Identifierlesobservations,variablesetéventuellementlacible
+2. Analyseexploratoire Décriredistributions,valeursmanquantes,doublonsetrelations
+pertinentes
+3. Prétraitement Traiterlescatégories,valeursmanquantesetéchelleslorsque
+nécessaire
+4. Expérimentation Choisirlesmodèlesconformesauxconsignesetjustifierles
+paramètres
+5. Évaluation Calculerlesmétriquesadaptéesetinterpréterleserreursetleslimites
+6. Traçabilité PrésenteruncodePythonlisible,commentéetreproductible
+6.2 Protocole expérimental commun
+Règle Consigneobligatoire
+Séparationdesdonnées Enclassificationetenrégression,utilisez80%desdonnéespour
+l’entraînementet20%pourletest﴾test_size=0.2﴿.
+Reproductibilité Fixezrandom_state=42lorsqueleparamètreestdisponible.
+Stratification Utilisezstratify=yenclassificationsileseffectifsparclassele
+permettent.
+Standardisation AppliquezStandardScaler﴾z‐score﴿avantKNN,larégression
+logistiqueetK‐Means.
+Préventiondesfuites Ajustezl’imputation,l’encodageapprisetlastandardisationsurles
+seulesdonnéesd’entraînementpourlestâchessupervisées.
+Évaluationfinale Réservezlejeudetestàl’évaluationfinale. Excluez‐ledetout
+entraînement.
+Le clustering utilise des données non étiquetées et aucune colonne cible. La séparation 80/20 est
+facultativepourcetteactivité. Évaluezlesregroupementsàl’aidedecritèresinternes.
+6 SmartStartupAquatech | 2026–2027
+
+===== PAGE 7/8 =====
+MODÈLESETMÉTRIQUES
+6.3 Classification — modèles autorisés
+Entraînez au moins trois modèles parmi les cinq ci‐dessous. Conservez les valeurs imposées et in‐
+diquezlesautresparamètreschoisis.
+Modèle Hyperparamètre Valeur
+KNN﴾KNeighborsClassifier﴿ n_neighbors 5
+Régressionlogistique max_iter 1000
+Arbrededécision max_depth 5
+NaiveBayesgaussien﴾GaussianNB﴿ var_smoothing 1e‐9
+RandomForest n_estimators 100
+Présentez au minimum le taux de bonnes prédictions ﴾accuracy﴿, la précision, le rappel, le score F1
+macroetlamatricedeconfusion.
+6.4 Régression — trois modèles obligatoires
+Appliquez les trois modèles suivants. Cette comparaison porte sur une approche linéaire, une ap‐
+prochepararbreetuneapprocheparvoisinage.
+Modèle Hyperparamètre Valeur
+Régressionlinéaire﴾LinearRegression﴿ fit_intercept True
+Arbrederégression﴾DecisionTreeRegressor﴿ max_depth 5
+KNNrégression﴾KNeighborsRegressor﴿ n_neighbors 5
+Calculez au minimum la MAE, la RMSE et le R². Interprétez la MAE et la RMSE dans l’unité de la
+variablecible,parexempleengrammespourlepoidsoudansl’unitémonétaireutiliséepourleprix.
+6.5 Clustering — K‐Means uniquement
+Utilisez K‐Means pour regrouper les observations sans classe prédéfinie. Standardisez les variables
+numériquessélectionnéesavantl’applicationdel’algorithme.
+Algorithme Hyperparamètre Valeur
+KMeans n_clusters 3
+KMeans n_init 10
+Présentez le nombre d’observations par cluster, les profils moyens des variables et le score de sil‐
+houette lorsqu’il est calculable. La méthode du coude peut servir à l’exploration. Le modèle final
+doitconservern_clusters=3.
+7 SmartStartupAquatech | 2026–2027
+
+===== PAGE 8/8 =====
+LIVRABLESETINTÉGRITÉACADÉMIQUE
+7. Livrables et soutenance
+7.1 Dépôt des livrables
+Livrable Contenuattendu ExemplepourleG1
+RapportfinalenPDF Visez25à30pages,annexescomprises,avecun gr1_rapport.pdf
+maximumde30pages. Présentezlecontexte,la
+méthodologie,lesanalyses,lesrésultats,lesfigureset
+leurinterprétation,leconceptdestartup,seslimiteset
+lesréférences.
+Présentation Préparezundiaporamasynthétiquepourune gr1.pptx
+PowerPoint soutenancede7à10minutes. Présentezles
+principalesétapesduprojetetlesrésultatsobtenus.
+CodesourcePython Remettezlesnotebooksexécutablespourlestrois gr1_py/
+activitésetlesscriptsutilisés. Lecodedoitêtre
+structuré,lisible,commentéetreproductible.
+Remplacez le numéro 1 des exemples par celui de votre groupe. Le rapport, le diaporama et le code
+doiventprésenterlesmêmesrésultatsexpérimentaux. Unedémonstrationestfacultative. Ellepeutpren‐
+drelaformed’unprototypelocal,d’untableaudebordoud’unemaquette.
+Lesdatesderemiseetdesoutenanceserontcommuniquéesultérieurement,notammentviaClassroom.
+7.2 Consignes de rédaction
+• Présentez le rapport au format A4, avec des marges de 2,5 cm, la police Times New Roman en 11 pt,
+destitresde12ou14ptselonleniveau,uninterlignede1,5etuntextejustifié.
+• Numérotez,titrezetcommenteztouteslesfiguresettouslestableaux.
+• CitezselonlestyleIEEEtouteslesdonnées,lesimages,lesidéesempruntéesetlesréférencesexternes.
+• Présentezladémarchesuivieparvotregroupe,sesrésultatsetvotreinterprétation. Lacontributionde
+chaquemembredoitêtreidentifiable. Chaquepersonnedoitmaîtriserlespartiesprésentées.
+8. Intégrité académique et usage de l’intelligence
+artificielle
+• Ilestinterditdesoumettrecommetravailpersonneldesparagraphes,desanalyses,desinterprétations,
+desconclusionsoudesréférencesgénérésparuneintelligenceartificielle.
+• Lafabricationdedonnées,lamodificationderésultats,l’inventiond’expériencesetlaprésentationde
+figuresquineproviennentpasdutravailréalisésontinterdites.
+• Leplagiatestinterdit. Citeztoutereprisedetexte,decode,degraphiqueoudepublication.
+• Conservezlesnotebooksetlessortiesexpérimentalesquipermettentdereproduirevosrésultats.
+• Chaquemembredoitpouvoirexpliqueretdéfendreoralementleschoix,leslignesdecode,lescalculs
+etlesconclusionsprésentés.
+L’enseignant peut demander une démonstration du code ou une justification orale pour vérifier la
+maîtrise du travail. Les manquements constatés seront examinés selon les règles d’évaluation et
+d’intégritéacadémiqueapplicablesàl’établissement.
+8 SmartStartupAquatech | 2026–2027

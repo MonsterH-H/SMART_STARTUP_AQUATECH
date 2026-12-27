@@ -1,0 +1,312 @@
+===== PAGE 1/10 =====
+UniversitéAbdelmalekEssaâdi
+FacultédessciencesettechniquesdeTanger
+MODULEDIGITALSKILLS&IA
+Cycled’ingénieurIAGE·FilièreAquacultureetGestiondesExploitations
+RAPPORT DE PROJET APPLIQUÉ
+Smart Startup Aquatech
+Machine Learning appliqué à l’aquaculture
+Nomde la startup Groupen°
+N° Nometprénom Rôledanslegroupe
+1
+2
+3
+4
+5
+6
+Supervisionacadémique Pr. AbdellahAZMANI
+Animationpédagogique SaidAMGHARetHoudaLAHRACHE
+Annéeuniversitaire 2026–2027
+
+===== PAGE 2/10 =====
+PAGESLIMINAIRESETCONSIGNES
+Pages liminaires et consignes de rédaction
+Remerciements
+Mentionnez brièvement les personnes ou les organismes qui ont contribué au projet, s’il y a lieu.
+Précisezlanaturedeleuraide.
+Résumé
+Après les remerciements, présentez le problème traité, les données utilisées, la démarche, les résul‐
+tats principaux et leur intérêt pour votre startup. Le résumé est limité à 250 mots, en corps de 10
+pt.
+Listes du rapport
+Placez le sommaire après le résumé. Ajoutez ensuite la liste des figures, la liste des tableaux et, si
+nécessaire, la liste des abréviations. Donnez le numéro, le titre et la page de chaque figure et de
+chaquetableau.
+Consignes communes aux trois activités
+• Visez 25 à 30 pages, annexes comprises, avec un maximum de 30 pages. Consultez le cahier
+pédagogiquepourleformat,leslivrables,laremiseetlesrèglesd’intégritéacadémique.
+• Pourchaquejeudedonnées,indiquezlasource,décrivezlesvariablesetleurqualité,justifiezvos
+transformationsetinterprétezlesrésultats.
+• Respectez les modèles, les paramètres, les métriques et le protocole fixés dans le cahier péda‐
+gogique. Appuyez‐voussurlesatelierspourcomplétervosanalyseslorsquecelasertvotreprojet.
+2 SmartStartupAquatech | 2026–2027
+
+===== PAGE 3/10 =====
+EXEMPLEDESOMMAIREDURAPPORT
+Exemple de sommaire du rapport
+Les numéros de page sont indicatifs. Adaptez les intitulés à votre projet et mettez la pagination à
+jouravantlaremise.
+Remerciements ................................................................................. i
+Résumé ........................................................................................ ii
+Sommaire ...................................................................................... iii
+Listedesfigures ................................................................................ iv
+Listedestableaux .............................................................................. v
+Listedesabréviations .......................................................................... vi
+Introductiongénérale ......................................................................... 1
+Présentationde la startup .................................................................... 2
+Activité,acteursconcernésetpositionnement ............................................... 2
+Problématique,marchéetstratégieenvisagée ............................................... 3
+I.Classification ................................................................................ 4
+Analyseexploratoireetdistributiondesclasses .............................................. 4
+Prétraitementetdescriptiondupipeline ..................................................... 5
+Modèlesethyperparamètres ................................................................ 6
+Évaluation,matricedeconfusionetlimites .................................................. 7
+II.Régression .................................................................................. 9
+Analysedelacibleetpréparationdesdonnées .............................................. 9
+Comparaisondesmodèlesetinterprétationdeserreurs .................................... 10
+III.Clustering ................................................................................ 12
+Sélectiondesvariablesetstandardisation .................................................. 12
+K‐Means,profilsetinterprétationdesclusters .............................................. 13
+ExercicethéoriquesurK‐Means ............................................................ 14
+IV.Innovationet déploiement ............................................................... 15
+SolutionetrôleduMachineLearning ...................................................... 15
+Architecture,faisabilitéetlimites ........................................................... 16
+Conclusiongénérale ......................................................................... 18
+Référencesbibliographiques ................................................................ 19
+Annexes ...................................................................................... 20
+Codecommenté,figuresettableauxcomplémentaires ..................................... 20
+3 SmartStartupAquatech | 2026–2027
+
+===== PAGE 4/10 =====
+PARTIEI—CLASSIFICATION
+I. Classification
+I.1 Analyse exploratoire des données
+1. Quelleestlasourcedufichierattribuéàvotregroupe? Dansquelcontexteaquacoles’inscrit‐il
+etquellecatégoriecherchez‐vousàprédire?
+2. Combien d’observations et de colonnes contient le fichier ? Présentez sa structure à l’aide du
+codePythonutiliséetdessortiesobtenues.
+3. Quellessontlesvariablesexplicativesetlacible? Indiquezleurtypeetleurrôle,puisreprésen‐
+tezgraphiquementladistributiondesclasses.
+4. Les classes sont‐elles déséquilibrées ? Comment ce déséquilibre doit‐il être pris en compte
+dansl’évaluation? Pourquoil’accuracyseulepourrait‐elleêtretrompeuse?
+Classe Effectif Part ﴾%﴿ Commentaire
+5. Choisissez deux variables numériques et précisez leurs unités. Calculez les statistiques ci‐
+dessous. Querévèlentnotammentlamoyenneetl’écart‐typedanslecontexteduprojet?
+Statistique Variable 1 Variable 2 Interprétationmétier
+Moyenne
+Écart‐type
+Médiane
+Minimumet
+maximum
+QuartilesQ1etQ3
+6. Présentez une carte thermique des corrélations entre les variables numériques et interprétez
+lesrelationsremarquables.
+7. Quellesvariablessemblentliéesàlaclasse? Pouruneciblecatégorielle,comparezlesdistribu‐
+tionsparclasseouutilisezunemesured’associationadaptée. Justifiezlechoixdelaméthode.
+4 SmartStartupAquatech | 2026–2027
+
+===== PAGE 5/10 =====
+PARTIEI—PRÉTRAITEMENTETMODÉLISATION
+I.2 Qualité des données et prétraitement
+8. Quelles colonnes contiennent des valeurs manquantes ? Avez‐vous repéré des doublons ?
+Donnezleseffectifs,puisexpliquezleseffetspossiblessurl’apprentissageetletraitementchoisi.
+Colonneou Valeurs manquantes Décisionprise Justification
+problème oudoublons
+9. QuellesbibliothèquesPythonavez‐vousutiliséesetàquoiont‐ellesservi?
+10. Quelles transformations avez‐vous appliquées ? Expliquez le rôle de l’encodage et justifiez
+toutevariableretiréedeX.
+11. Pourquelsmodèleslecahierpédagogiquedemande‐t‐ilunestandardisation? Expliquezl’effet
+desdifférencesd’échellesurcesmodèles.
+12. Indiquez les dimensions de X_train, X_test, y_train et y_test. Expliquez le rôle de
+random_state = 42 et celui de stratify = y, lorsque les effectifs permettent la stratifica‐
+tion.
+I.3 Description du pipeline
+13. Complétez le tableau avec les choix de votre groupe. Précisez quelles transformations com‐
+portentunajustementetsurquellesdonnéesilaétéréalisé.
+Étape Actiondu groupe Outilou méthode
+Importationetexploration
+Séparation
+entraînement–test
+Ajustementduprétraitement
+surl’entraînement
+Transformationdesdonnées
+Entraînementetprédiction
+Évaluationetinterprétation
+Perspectivededéploiement
+I.4 Modélisation
+14. Présentez le principe de fonctionnement de chaque modèle retenu. Indiquez les hyper‐
+paramètresimposésetlesvaleurseffectivementutilisées.
+15. Distinguezlatransformationdesdonnées,l’entraînementd’unmodèleetlaprédiction. Illustrez
+cestroisopérationsàpartirdevotrepipeline.
+5 SmartStartupAquatech | 2026–2027
+
+===== PAGE 6/10 =====
+PARTIEI—ÉVALUATIONETINTERPRÉTATION
+I.5 Évaluation des modèles
+16. Présentez la matrice de confusion de chaque modèle sur le même jeu de test. Identifiez les
+classeslesmieuxreconnuesetcellesquisontleplussouventconfondues. Proposezuneexpli‐
+cationmétierlorsquelesdonnéeslepermettent.
+17. Calculez les métriques de chaque modèle en Python. Ajoutez une ligne par modèle testé et
+présentezunefigurecomparativeavecunelégendeetuneinterprétation.
+Modèle Accuracy Précision Rappelmacro F1macro
+macro
+I.6 Vérification des métriques à partir de la matrice
+18. Choisissez l’une de vos matrices de confusion. Reproduisez ses effectifs dans un tableau dont
+leslignesreprésententlesclassesréellesetlescolonneslesclassesprédites. Adaptezlenombre
+delignesetdecolonnesaunombredeclassesdevotrejeudedonnées. Letableauci‐dessous
+illustrelastructurepourtroisclasses.
+Réel/ prédit Classe1 Classe2 Classe3 Total
+Classe1
+Classe2
+Classe3
+Total
+19. Donnez les formules de l’accuracy, de la précision, du rappel et du F1. Calculez le nombre
+d’observations correctement classées, puis les métriques. Calculez la précision, le rappel et
+le F1 pour chaque classe avant d’en faire les moyennes macro. Si un dénominateur est nul,
+indiquezlaconventionretenueetutilisezlamêmepourlecalculenPython. Comparezensuite
+vosrésultatsmanuelsauxrésultatsducode.
+I.7 Interprétation et limites
+20. Quel modèle recommandez‐vous au regard des métriques et des erreurs qui comptent pour
+votre usage ? Discutez les limites observées, par exemple le manque de données, la proximité
+decertainesclasses,lesurapprentissageoul’absencedevariablesutiles.
+21. Le modèle retenu pourrait‐il être intégré à un service de votre startup ? Précisez le rôle qu’il
+joueraitetlesconditionsnécessairesàsonutilisation.
+6 SmartStartupAquatech | 2026–2027
+
+===== PAGE 7/10 =====
+PARTIEII—RÉGRESSION
+II. Régression
+Indiquezlefichierchoisiparmilesjeuxdedonnéesautorisés. Suivezleprotocolesuperviséducahier
+pédagogiqueavec80%desdonnéespourl’entraînementet20%pourletest. Fixezrandom_state
+= 42lorsqu’ilestdisponible. Lastratificationparclassenes’appliquepasàcetteciblecontinue.
+II.1 Analyse des données
+1. Quelle est votre cible, Price.TL en livres turques ou Weight en grammes ? Donnez le mini‐
+mum,lemaximum,lamoyenneetl’écart‐type.
+2. Représentez la distribution de la cible et des variables utiles. Pour les variables quantitatives,
+précisezlesclassesd’unhistogrammeetleurseffectifs. Pourlesvariablescatégorielles,présen‐
+tezleseffectifsparmodalitélorsqu’ilyena.
+3. Pourlesvariablesnumériques,calculezlacorrélationaveclacible,classez‐lesparvaleurabsolue
+du coefficient et indiquez le signe de la relation. Interprétez les valeurs les plus fortes sans
+conclureàunecausalité.
+Variable Moyenne Écart‐type Corrélationavecla
+cible
+II.2 Prétraitement et modélisation
+4. Décrivez les transformations effectuées et donnez le nombre d’observations dans les jeux
+d’entraînementetdetest.
+5. Expliquez le principe des trois modèles obligatoires. Indiquez pour chacun l’hyperparamètre
+fixéparlecahierpédagogiqueetlavaleureffectivementutilisée.
+II.3 Évaluation des trois modèles
+Modèle MAE RMSE R²
+Régressionlinéaire
+Arbrederégression
+Kplusprochesvoisins
+6. Comparezlesrésultatsdestroismodèlessurlemêmejeudetest. InterprétezlaMAEetlaRMSE
+dansl’unitédelacible.
+7. LemeilleurR²suffit‐ilàchoisirunmodèlepourvotrestartup? Justifiezvotrerecommandation
+àpartirdestroismétriquesetdescontraintesdel’usageenvisagé.
+7 SmartStartupAquatech | 2026–2027
+
+===== PAGE 8/10 =====
+PARTIEIII—CLUSTERING
+III. Clustering
+Indiquezlejeudedonnéessansétiquettechoisiparmilestroisfichiersautorisésdanslecahierpéd‐
+agogique. Pour cette partie pratique, appliquez K‐Means avec n_clusters = 3, n_init = 10 et
+random_state = 42.
+III.1 Données et prétraitement
+1. Combien d’observations et de variables contient le jeu de données ? Relevez les valeurs man‐
+quantesetlesdoublons,puisjustifiezleurtraitement.
+2. Quelles variables numériques avez‐vous retenues ? Écartez les identifiants et les étiquettes, et
+justifiezletraitementdeséventuellesvariablesdedateoud’heure.
+3. Pourquoi standardiser les variables numériques avant K‐Means ? Expliquez l’effet des dif‐
+férencesd’échellesurlecalculdesdistances.
+III.2 Modélisation
+4. Rapportezlesvaleursutiliséesetlenombredeclustersobtenus.
+Modèle Paramètresimposés Valeurs utilisées Nombrede
+clusters
+K‐Means n_clusters,n_init,
+random_state
+5. Définissez l’inertie et le score de silhouette, donnez leurs formules et expliquez ce qu’ils
+mesurent. Si vous explorez plusieurs valeurs de k, vous pouvez tracer l’inertie et comparer les
+scores de silhouette lorsqu’ils sont calculables. Interprétez les résultats et conservez k = 3
+pourlemodèlefinal.
+III.3 Évaluation et interprétation
+6. Calculez le score de silhouette du modèle à trois clusters, s’il est calculable. Expliquez ce que
+signifientunscoreprochede1,unscoreprochede0etunscorenégatif.
+7. Présentez une figure des regroupements. Indiquez les variables ou la projection représentées
+et interprétez la figure à partir des données aquacoles. Décrivez les profils en revenant aux
+unitésinitialeslorsquecelafacilitel’interprétation.
+Cluster Effectif Profilmoyendes variables Interprétationmétier
+0
+1
+2
+8. K‐Means affecte chaque observation à un cluster. Des observations paraissent‐elles atypiques
+ou mal rattachées, par exemple parce qu’elles sont éloignées de leur centroïde ? Expliquez
+commentvouslesavezrepéréesetcequ’ellespourraientreprésenter.
+8 SmartStartupAquatech | 2026–2027
+
+===== PAGE 9/10 =====
+PARTIEIII—EXERCICETHÉORIQUE
+III.4 Exercice théorique sur K‐Means
+Onconsidèresixpointsfictifsreprésentantdesmesuresdequalitédel’eau. Chaquepointestdécrit
+parlatempératureendegrésCelsiusetlaturbiditéenNTU﴾unitésnéphélométriquesdeturbidité﴿.
+Point Température﴾°C﴿ Turbidité﴾NTU﴿
+A 20 10
+B 22 12
+C 38 45
+D 40 50
+E 21 8
+F 39 47
+Pour cet exercice de calcul à la main, réalisez une seule itération avec deux clusters à partir des
+coordonnées du tableau. Les centroïdes initiaux sont C1 = ﴾20, 10﴿ et C2 = ﴾40, 50﴿. La partie
+pratiqueconservesestroisclustersetlastandardisationprévueparlecahierpédagogique.
+9. Calculez les deux distances euclidiennes pour chaque point. Affectez le point au centroïde le
+plusprocheetreportezvoscalculsdansletableau.
+Point Distanceà C1 Distanceà C2 Clusteraffecté
+A
+B
+C
+D
+E
+F
+10. Aprèscetteaffectation,recalculezlescoordonnéesdechaquecentroïdeenprenantlamoyenne,
+variableparvariable,despointsdesoncluster.
+11. Décrivezcequidistinguelesdeuxgroupesdupointdevuedelatempératureetdelaturbidité.
+9 SmartStartupAquatech | 2026–2027
+
+===== PAGE 10/10 =====
+PARTIEIV—INNOVATIONETDÉPLOIEMENT
+IV. Innovation et déploiement
+IV.1 Choix de la solution
+1. Parmilesmodèlestestés,lequelpourraitservirdansvotrestartupetpourquellefonctionnalité?
+Appuyezvotrechoixsurlesrésultatsexpérimentaux.
+2. Comparez une approche à règles explicites, une approche fondée sur les données et une ap‐
+proche hybride. Laquelle convient le mieux à votre service ? Justifiez votre réponse selon le
+besoinetlescontraintesduprojet.
+3. Quelleslimitespratiquesouéthiquesidentifiez‐vous? Examinez,selonlecas,lesbiaisdesdon‐
+nées,laqualitédescapteurs,laconfidentialitéetlesconséquencesd’uneerreurdeprédiction.
+IV.2 Architecture de déploiement
+4. Dessinez le schéma fonctionnel de votre solution. Montrez le trajet des données depuis la
+source ou les capteurs, en passant par le traitement, le modèle et le service, jusqu’à l’interface
+utilisateur. Précisezlestechnologiesenvisagées,leurjustificationetleurslimites.
+Composant Technologie Justification Limite
+Capteursousource
+dedonnées
+Prétraitement
+ModèleML
+APIouservice
+Interfaceutilisateur
+5. Comparezaumoinsdeuxoptionsdedéploiement,parexempleunsystèmeembarqué,uneAPI,
+untableaudebord,unservicecloudouuneintégrationàunoutilmétier. Laquelleretenez‐vous
+etpourquoi?
+6. Quellescontraintestechniques,financièresetdemaintenanceanticipez‐vous?
+7. Si vous avez réalisé une démonstration, expliquez ce qu’elle permet de vérifier. Une API lo‐
+cale,untableaudebord,parexempleavecStreamlit,ouunprototypesimulésontdesoptions
+possibles. Ladémonstrationestfacultative.
+Conclusion générale
+Résumez l’apport du projet pour la startup, les principaux résultats des trois activités et les amélio‐
+rationsenvisageables.
+Références et annexes
+Citez selon le style IEEE les sources des jeux de données, les ouvrages et les supports consultés.
+Placezenannexelesextraitsdecodecommentésouleurscaptures,lesgraphiquessupplémentaires
+etlestableauxdétaillésutilesàlalecture.
+10 SmartStartupAquatech | 2026–2027

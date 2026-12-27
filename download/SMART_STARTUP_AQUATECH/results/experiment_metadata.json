@@ -1,0 +1,116 @@
+{
+  "projet": "Smart Startup Aquatech - Partie I : Classification de la qualité de l'eau (Groupe 5)",
+  "date_execution": "2026-12-27",
+  "notebook": "classification_aquaculture.ipynb (exécuté intégralement, 58 cellules de code, 0 erreur)",
+  "reproductibilite": {
+    "graine_aleatoire": 42,
+    "separation": "train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)",
+    "validation_croisee": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+    "cv_sur_train_uniquement": true,
+    "test_reserve_a_evaluation_finale": true,
+    "n_jobs": -1
+  },
+  "environnement": {
+    "os": "Linux (sandbox)",
+    "python": "3.12.16",
+    "bibliotheques": {
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.5.2",
+      "scipy": "1.14.1",
+      "matplotlib": "3.9.2",
+      "seaborn": "0.13.2",
+      "statsmodels": "0.14.5",
+      "openpyxl": "3.1.5",
+      "nbformat": "5.10.4",
+      "jupyter/nbconvert": "8.x"
+    },
+    "non_installe_volontairement": ["SHAP", "Optuna", "MLflow", "pandera", "plotly", "pytest",
+      "imbalanced-learn (installé mais non requis : classes équilibrées, SMOTE non justifié)"]
+  },
+  "donnees": {
+    "fichier_attribue": "CLASSIFICATION_Groupe5_AquacultureWaterQuality (2).xlsx (feuille 'in', 4301 lignes x 1 colonne textuelle)",
+    "probleme_format_detecte": "Les 15 colonnes sont fusionnées dans une colonne unique séparée par des virgules ; reconstruction par scission sur ',' et validation croisée CSV (0 cellule différente sur 64 500)",
+    "csv": "CLASSIFICATION_Groupe5_AquacultureWaterQuality (2).csv",
+    "sha256_16_csv": "b814e2479cdc0800",
+    "sha256_16_xlsx": "c7abb09d53017cac",
+    "source_documentee": "V. Veeramsetty, R. Arabelli et T. Bernatin, 'Aquaculture - Water Quality Dataset', Mendeley Data, V1, 2024. DOI: 10.17632/y78ty2g293.1 (licence CC BY 4.0)",
+    "nature": "Jeu synthétique : généré à partir des plages seuils (acceptable / souhaitable / stress) des variables pour la croissance des poissons en bassin, selon la description officielle du dépôt",
+    "signification_classes_documentee": {"0": "qualité excellente", "1": "qualité bonne", "2": "qualité mauvaise"},
+    "dimensions": [4300, 15],
+    "observations": 4300, "variables_explicatives": 14, "cible": "Water Quality (0, 1, 2)",
+    "manquants": 0, "doublons": 0, "colonnes_constantes": 0,
+    "distribution_classes": {"0": 1400, "1": 1400, "2": 1500}
+  },
+  "protocole": {
+    "baseline_V0": {
+      "modeles_imposes": {
+        "KNN": "KNeighborsClassifier(n_neighbors=5) + StandardScaler",
+        "Regression_logistique": "LogisticRegression(max_iter=1000, random_state=42) + StandardScaler",
+        "Arbre_decision": "DecisionTreeClassifier(max_depth=5, random_state=42)",
+        "GaussianNB": "GaussianNB(var_smoothing=1e-9)",
+        "RandomForest": "RandomForestClassifier(n_estimators=100, random_state=42)"
+      },
+      "resultats_test": {
+        "KNN": {"accuracy": 0.8558, "f1_macro": 0.8477},
+        "Regression_logistique": {"accuracy": 0.8140, "f1_macro": 0.8080},
+        "Arbre_decision": {"accuracy": 0.9233, "f1_macro": 0.9241},
+        "GaussianNB": {"accuracy": 0.8698, "f1_macro": 0.8640},
+        "RandomForest": {"accuracy": 0.9872, "f1_macro": 0.9873}
+      }
+    },
+    "experiences": {
+      "V1": "Qualité des données : RobustScaler, log1p (6 variantes)",
+      "V2": "Valeurs extrêmes : winsorisation k=3/k=1.5, suppression pH impossibles (5 variantes)",
+      "V3": "Feature engineering : ratios Ca/dureté, Ca/alcalinité, interaction DO×DBO, poly2 pour LogReg (3 variantes)",
+      "V4": "Sélection de variables : SelectKBest MI k=6/k=8, RFE(8), stabilité (4 variantes)",
+      "V5": "GridSearchCV des 5 modèles (72+25+48+40+18 combinaisons, scoring f1_macro)",
+      "V6": "ExtraTrees(300), GradientBoosting, HistGradientBoosting, Voting soft",
+      "V7": "Sélection finale : classement, test de Wilcoxon apparié, CV imbriquée, évaluation test unique"
+    },
+    "tableau_experiences": ["results/experiments_v1_v4.csv", "results/experiments_v5_v7.csv"],
+    "decisions_retenues": {
+      "V1": "RobustScaler retenu pour la grille KNN (gain +0,004) ; log1p retenu pour NB et LogReg uniquement",
+      "V2": "Aucun traitement d'outiers retenu : la winsorisation agressive dégrade KNN (-0,017) ; la suppression des pH>14 est quasi neutre",
+      "V3": "Variables dérivées rejetées (aucun gain sur le meilleur modèle) ; poly2 documenté comme preuve de non-linéarité (+0,11 pour LogReg)",
+      "V4": "Sélection rejetée : retire du signal réel (RF -0,085 à -0,026)",
+      "V5": "Améliorations modérées conservées comme candidates (RF optimisé 0,9928)",
+      "V6": "HistGradBoosting 0,9960 en tête mais gain non significatif face à la baseline",
+      "V7": "Baseline RandomForest(100) conservée : Wilcoxon apparié p=0,0625 (non significatif, gain +0,004), parcimonie et interprétabilité retenues"
+    },
+    "cv_imbriquee_f1_macro": {"moyenne": 0.9928, "ecart_type": 0.0044},
+    "tests_statistiques": {
+      "wilcoxon_apparie_HGB_vs_RF": {"p": 0.0625, "conclusion": "non significatif à 5 %"},
+      "t_apparie_HGB_vs_RF": {"p": 0.1138},
+      "mcnemar_RF_vs_arbre_test": {"rf_seul_correct": 58, "arbre_seul_correct": 3, "p": 4.71e-12},
+      "bootstrap_test_B1000_F1_macro_RF": {"moyenne": 0.9873, "ic95": [0.982, 0.992]}
+    },
+    "modele_final": {
+      "nom": "RandomForest(100) — baseline officielle",
+      "hyperparametres": {"n_estimators": 100, "random_state": 42, "criterion": "gini", "bootstrap": true},
+      "performance_test": {"accuracy": 0.987209, "precision_macro": 0.987296, "recall_macro": 0.987381, "f1_macro": 0.987336},
+      "matrice_confusion_test": [[277, 0, 3], [0, 278, 2], [3, 3, 294]],
+      "calibration": {"log_loss": 0.0528, "brier_ovr": 0.0080, "part_confiance>=0.99": 0.614, "exactitude_si_confiance>=0.99": 1.0},
+      "robustesse_bruit": {"0%": 0.9873, "1%": 0.9667, "2%": 0.9338, "5%": 0.8255, "10%": 0.6660}
+    }
+  },
+  "verifications": {
+    "manuelle_vs_scikitlearn": {"ecart_max": 0.0, "fichier": "results/verification_manuelle_globale.csv"},
+    "convention_denominateur_nul": "valeur 0, identique à zero_division=0 de scikit-learn",
+    "quasi_doublons_train_test": "distance minimale standardisée = 0,208 ; aucun point de test à distance < 0,1",
+    "notes_figures": "16 figures en français, 300 DPI, dans figures/ et affichées dans le notebook"
+  },
+  "livrables": {
+    "notebook": "classification_aquaculture.ipynb",
+    "rapport": "rapport_classification.md",
+    "figures": ["01_boxplots_outliers.png", "02_distributions_histogrammes.png", "03_distribution_classes.png",
+      "04_correlation_heatmap.png", "05_boxplots_par_classe.png", "06_profils_moyens_classes.png",
+      "07_comparaison_modeles.png", "08_matrices_confusion_tous.png", "09_feature_importance_rf.png",
+      "10_arbre_decision_visuel.png", "11_courbes_apprentissage.png", "12_courbes_validation.png",
+      "13_analyse_erreurs.png", "14_intervalles_confiance_bootstrap.png", "15_stabilite_importances.png",
+      "16_synthese_experimentations.png"],
+    "resultats": "results/ (24 fichiers CSV/JSON + confusion_matrices/)",
+    "bibliographie": "references/bibliographie.md",
+    "lisezmoi": "README.md"
+  }
+}

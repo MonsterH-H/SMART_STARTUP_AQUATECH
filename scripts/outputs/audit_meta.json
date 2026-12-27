@@ -1,0 +1,131 @@
+{
+  "n_rows": 4300,
+  "n_cols": 15,
+  "n_features": 14,
+  "rename_map": {
+    "Temp": "Temp",
+    "Turbidity (cm)": "Turbidity_cm",
+    "DO(mg/L)": "DO_mgL",
+    "BOD (mg/L)": "BOD_mgL",
+    "CO2": "CO2",
+    "pH`": "pH",
+    "Alkalinity (mg L-1 )": "Alkalinity_mgL",
+    "Hardness (mg L-1 )": "Hardness_mgL",
+    "Calcium (mg L-1 )": "Calcium_mgL",
+    "Ammonia (mg L-1 )": "Ammonia_mgL",
+    "Nitrite (mg L-1 )": "Nitrite_mgL",
+    "Phosphorus (mg L-1 )": "Phosphorus_mgL",
+    "H2S (mg L-1 )": "H2S_mgL",
+    "Plankton (No. L-1)": "Plankton_noL",
+    "Water Quality": "Water_Quality"
+  },
+  "missing_total": 0,
+  "duplicates_exact": 0,
+  "duplicates_X_only": 0,
+  "conflict_groups": 0,
+  "class_distribution": {
+    "0": 1400,
+    "1": 1400,
+    "2": 1500
+  },
+  "iqr_summary": {
+    "Temp": {
+      "Q1": 19.7775,
+      "Q3": 30.275,
+      "borne_inf": 4.031250000000002,
+      "borne_sup": 46.021249999999995,
+      "n_outliers": 142.0
+    },
+    "Turbidity_cm": {
+      "Q1": 22.22,
+      "Q3": 55.942499999999995,
+      "borne_inf": -28.363749999999996,
+      "borne_sup": 106.52624999999999,
+      "n_outliers": 0.0
+    },
+    "DO_mgL": {
+      "Q1": 3.98,
+      "Q3": 6.52105,
+      "borne_inf": 0.1684250000000005,
+      "borne_sup": 10.332625,
+      "n_outliers": 80.0
+    },
+    "BOD_mgL": {
+      "Q1": 1.52,
+      "Q3": 4.3246,
+      "borne_inf": -2.6869,
+      "borne_sup": 8.531500000000001,
+      "n_outliers": 144.0
+    },
+    "CO2": {
+      "Q1": 5.05,
+      "Q3": 8.241625,
+      "borne_inf": 0.2625624999999987,
+      "borne_sup": 13.029062500000002,
+      "n_outliers": 133.0
+    },
+    "pH": {
+      "Q1": 6.443,
+      "Q3": 9.035175,
+      "borne_inf": 2.554737499999998,
+      "borne_sup": 12.923437500000002,
+      "n_outliers": 80.0
+    },
+    "Alkalinity_mgL": {
+      "Q1": 40.4223,
+      "Q3": 132.8341,
+      "borne_inf": -98.1954,
+      "borne_sup": 271.45180000000005,
+      "n_outliers": 116.0
+    },
+    "Hardness_mgL": {
+      "Q1": 69.479275,
+      "Q3": 162.675625,
+      "borne_inf": -70.31524999999999,
+      "borne_sup": 302.47015,
+      "n_outliers": 94.0
+    },
+    "Calcium_mgL": {
+      "Q1": 23.7451,
+      "Q3": 115.59685,
+      "borne_inf": -114.03252499999999,
+      "borne_sup": 253.37447500000002,
+      "n_outliers": 100.0
+    },
+    "Ammonia_mgL": {
+      "Q1": 0.013,
+      "Q3": 0.039,
+      "borne_inf": -0.02600000000000001,
+      "borne_sup": 0.07800000000000001,
+      "n_outliers": 194.0
+    },
+    "Nitrite_mgL": {
+      "Q1": 0.011,
+      "Q3": 1.16675,
+      "borne_inf": -1.722625,
+      "borne_sup": 2.900375,
+      "n_outliers": 132.0
+    },
+    "Phosphorus_mgL": {
+      "Q1": 0.028274999999999998,
+      "Q3": 2.101325,
+      "borne_inf": -3.0813000000000006,
+      "borne_sup": 5.2109000000000005,
+      "n_outliers": 0.0
+    },
+    "H2S_mgL": {
+      "Q1": 0.01,
+      "Q3": 0.0196,
+      "borne_inf": -0.004399999999999999,
+      "borne_sup": 0.034,
+      "n_outliers": 166.0
+    },
+    "Plankton_noL": {
+      "Q1": 2956.0,
+      "Q3": 4555.0,
+      "borne_inf": 557.5,
+      "borne_sup": 6953.5,
+      "n_outliers": 66.0
+    }
+  }
+}
