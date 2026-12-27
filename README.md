@@ -258,7 +258,7 @@ Python 3.12 — versions réellement testées (consignées dans
 `results/experiment_metadata.json`) : `numpy` 2.1.3, `pandas` 2.2.3,
 `scikit-learn` 1.5.2, `scipy` 1.14.1, `matplotlib` 3.9.2, `seaborn` 0.13.2,
 `statsmodels` 0.14.5, `openpyxl` 3.1.5, `fastapi` 0.169.0, `uvicorn` 0.58.0,
-`pydantic` 2.12.5, `joblib` 1.5.3, `pytest` 9.0.2 — voir `requirements.txt`.
+`pydantic` 2.12.5, `joblib` 1.5.3, `pytest` 9.2.0 — voir `requirements.txt`.
 
 ## Limites scientifiques
 

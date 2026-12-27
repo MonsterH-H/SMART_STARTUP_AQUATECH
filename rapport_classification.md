@@ -1237,7 +1237,7 @@ présentent séparément.
 | Data Scientist (PhD-level) | github.com/magnus919/agent-skills (MIT), cloné, audité, installé | Rigueur statistique (tests appariés, bootstrap, puissance limitée des tests sur 5 folds) |
 | Scientific writing | idem itallstartedwithaidea (MIT), installé | Normes de rédaction et de citation IEEE |
 | Environnement Python 3.12 | pandas 2.2.3, numpy 2.1.3, scikit-learn 1.5.2, scipy 1.14.1, matplotlib 3.9.2, seaborn 0.13.2, statsmodels 0.14.5, openpyxl 3.1.5, nbformat 5.10.4 | Versions consignées dans `results/experiment_metadata.json` |
-| Outils d'exploitation (finalisation) | fastapi 0.169.0 (starlette 1.11.2 — correctifs sécurité GHSA appliqués), uvicorn 0.58.0, pydantic 2.12.5, joblib 1.5.3, pytest 9.0.2 | API prototype (`api/`), export et rechargement des artefacts (`models/`), suite de 33 tests automatisés (`tests/`) — section E de l'annexe E |
+| Outils d'exploitation (finalisation) | fastapi 0.169.0 (starlette 1.11.2 — correctifs sécurité GHSA appliqués), uvicorn 0.58.0, pydantic 2.12.5, joblib 1.5.3, pytest 9.2.0 | API prototype (`api/`), export et rechargement des artefacts (`models/`), suite de 33 tests automatisés (`tests/`) — section E de l'annexe E |
 | Non installés (décision documentée) | SHAP, Optuna, MLflow, pandera, plotly, pymdown | Soit hors besoin démontré, soit redondants avec scikit-learn/scipy ; imbalanced-learn installé mais non requis (classes équilibrées) |
 
 **Reproductibilité** : graine 42 unique ; `train_test_split(test_size=0.2, random_state=42,
