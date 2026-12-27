@@ -165,7 +165,7 @@ SMART_STARTUP_AQUATECH/
 │   └── experiment_metadata.json            # protocole, environnement, SHA-256
 ├── references/bibliographie.md             # 23 références IEEE vérifiables
 ├── rapport_classification.md               # rapport source : 21 questions + annexes A-E
-├── rapport_classification.docx / .pdf      # édition complète (53 p., 16 figures) + compacte (30 p., 8 figures)
+├── rapport_classification.docx / .pdf      # rapport final : 30 pages (21 questions, recommandations, annexes A et E)
 ├── requirements.txt
 ├── README.md                               # ce fichier
 └── LICENSE                                  # MIT (code) — données sources CC BY 4.0
@@ -257,7 +257,7 @@ endpoints de l'API — badge de statut en tête de ce README.
 Python 3.12 — versions réellement testées (consignées dans
 `results/experiment_metadata.json`) : `numpy` 2.1.3, `pandas` 2.2.3,
 `scikit-learn` 1.5.2, `scipy` 1.14.1, `matplotlib` 3.9.2, `seaborn` 0.13.2,
-`statsmodels` 0.14.5, `openpyxl` 3.1.5, `fastapi` 0.128.0, `uvicorn` 0.44.0,
+`statsmodels` 0.14.5, `openpyxl` 3.1.5, `fastapi` 0.169.0, `uvicorn` 0.58.0,
 `pydantic` 2.12.5, `joblib` 1.5.3, `pytest` 9.0.2 — voir `requirements.txt`.
 
 ## Limites scientifiques

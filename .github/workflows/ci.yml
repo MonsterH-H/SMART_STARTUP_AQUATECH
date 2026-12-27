@@ -82,4 +82,4 @@ jobs:
 
       - name: Résumé
         if: always()
-        run: echo "CI terminée : deps, syntaxe, non-régression, pytest, artefacts, API."
+        run: echo "CI terminée (deps, syntaxe, non-régression, pytest, artefacts, API)"

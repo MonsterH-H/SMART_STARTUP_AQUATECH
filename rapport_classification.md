@@ -1165,11 +1165,11 @@ pédagogique exige « au moins trois modèles parmi les cinq », tandis que la c
 demandait les cinq. Les **cinq** modèles ont été entraînés : l'exigence minimale est satisfaite
 avec excédent documenté. Autre point d'attention : le cahier pédagogique demande un rapport final
 PDF de 25-30 pages pour le projet **complet** (trois parties) ; le présent document est le rapport
-**détaillé de la Partie I**. Il est livré en deux éditions cohérentes : l'édition complète
-(source `rapport_classification.md`, `rapport_classification.docx` et `rapport_classification.pdf`,
-53 pages avec les 16 figures et les cinq annexes) et une **édition compacte de 30 pages**
-(`rapport_classification_compact.docx` / `.pdf` : mêmes 21 questions et résultats, 8 figures clés,
-annexes A et E), conforme au format 25-30 pages demandé par le cahier pédagogique.
+**détaillé de la Partie I**. Conformément à ce format, le PDF livré (`rapport_classification.pdf`)
+compte **30 pages** : les 21 questions et leurs résultats, les 8 recommandations opérationnelles
+(question 21), 8 figures clés et les annexes A et E. La présente source (`rapport_classification.md`)
+conserve l'intégralité du travail — 16 figures et annexes A-E — pour la rédaction du rapport final
+d'équipe.
 
 ### Annexe B — Tableau complet des expérimentations (V0 à V7)
 
@@ -1237,7 +1237,7 @@ présentent séparément.
 | Data Scientist (PhD-level) | github.com/magnus919/agent-skills (MIT), cloné, audité, installé | Rigueur statistique (tests appariés, bootstrap, puissance limitée des tests sur 5 folds) |
 | Scientific writing | idem itallstartedwithaidea (MIT), installé | Normes de rédaction et de citation IEEE |
 | Environnement Python 3.12 | pandas 2.2.3, numpy 2.1.3, scikit-learn 1.5.2, scipy 1.14.1, matplotlib 3.9.2, seaborn 0.13.2, statsmodels 0.14.5, openpyxl 3.1.5, nbformat 5.10.4 | Versions consignées dans `results/experiment_metadata.json` |
-| Outils d'exploitation (finalisation) | fastapi 0.128.0, uvicorn 0.44.0, pydantic 2.12.5, joblib 1.5.3, pytest 9.0.2 | API prototype (`api/`), export et rechargement des artefacts (`models/`), suite de 33 tests automatisés (`tests/`) — section E de l'annexe E |
+| Outils d'exploitation (finalisation) | fastapi 0.169.0 (starlette 1.11.2 — correctifs sécurité GHSA appliqués), uvicorn 0.58.0, pydantic 2.12.5, joblib 1.5.3, pytest 9.0.2 | API prototype (`api/`), export et rechargement des artefacts (`models/`), suite de 33 tests automatisés (`tests/`) — section E de l'annexe E |
 | Non installés (décision documentée) | SHAP, Optuna, MLflow, pandera, plotly, pymdown | Soit hors besoin démontré, soit redondants avec scikit-learn/scipy ; imbalanced-learn installé mais non requis (classes équilibrées) |
 
 **Reproductibilité** : graine 42 unique ; `train_test_split(test_size=0.2, random_state=42,
