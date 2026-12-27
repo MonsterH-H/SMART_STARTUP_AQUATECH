@@ -2,48 +2,65 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5.2-F7931E?logo=scikitlearn&logoColor=white)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-31%2F31%20passed-brightgreen)
 ![Licence](https://img.shields.io/badge/Licence-MIT-green)
-![Statut](https://img.shields.io/badge/Statut-Termin%C3%A9%20%26%20v%C3%A9rifi%C3%A9-brightgreen)
 
 **Groupe 5 — Module Digital Skills & IA — Cycle d'ingénieur IAGE — 2026-2027**
 Startup fictive : **AquaSentinel**
 
-Ce dépôt contient la réalisation intégrale de la **Partie I — Classification** du projet :
-audit du jeu de données attribué, analyse exploratoire, préparation sans fuite de données,
-cinq modèles imposés par le cahier pédagogique, validation croisée, recherche expérimentale
-organisée (V0 → V7), vérification mathématique manuelle, explicabilité, interprétation
-aquacole et analyse des limites. **Aucun résultat de ce dépôt n'est inventé** : chaque chiffre
-provient de l'exécution du notebook (graine aléatoire 42) et est consigné dans `results/`.
+Projet de Machine Learning mené de bout en bout : audit d'un jeu de données attribué,
+analyse exploratoire, préparation sans fuite d'information, cinq modèles imposés par le
+cahier pédagogique, recherche expérimentale organisée (V0 → V7), vérification
+mathématique manuelle des métriques, explicabilité, interprétation aquacole, **modèles
+entraînés exportés sur disque, script d'inférence autonome, API FastAPI fonctionnelle et
+31 tests automatisés**. Aucun résultat de ce dépôt n'est inventé : chaque chiffre provient
+de l'exécution réelle du notebook (graine 42) et reste vérifiable dans `results/`.
+
+> **Avertissement scientifique** — le jeu de données est **synthétique** (Mendeley Data,
+> DOI 10.17632/y78ty2g293.1, CC BY 4.0) : les excellentes métriques (accuracy test
+> 0,9872) mesurent la reconstruction d'une règle de génération par plages de seuils et
+> **ne prouvent aucune performance terrain**. L'API est un **prototype expérimental**,
+> pas un système validé pour des décisions d'exploitation aquacole (détails dans le
+> rapport, question 21, et l'annexe E).
 
 ## Démarrage rapide
 
 ```bash
-# 1. Cloner
+# 1. Cloner et installer
 git clone https://github.com/MonsterH-H/SMART_STARTUP_AQUATECH.git
 cd SMART_STARTUP_AQUATECH
-
-# 2. Environnement
 python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
 
-# 3. Exécuter le notebook (Run All) — environ 11 minutes
-jupyter notebook classification_aquaculture.ipynb
+# 2. Exécuter le notebook complet (Run All, ≈ 11 min) — régénère figures/ et results/
+jupyter notebook notebooks/classification_aquaculture.ipynb
 #    ou en lot :
-jupyter nbconvert --to notebook --execute --inplace classification_aquaculture.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/classification_aquaculture.ipynb
+
+# 3. Les artefacts sont déjà exportés dans models/ ; pour les régénérer :
+python scripts/export_models.py
+
+# 4. Prédiction autonome (sans notebook)
+python scripts/predict.py                 # 4 observations réelles du jeu (classes 0/1/2)
+python scripts/predict.py --Temp 26.0 --DO_mgL 5.5 --pH 7.9 ...   # une observation
+
+# 5. Démarrer l'API
+uvicorn api.main:app --reload             # documentation : http://127.0.0.1:8000/docs
+
+# 6. Lancer les tests
+pytest tests/ -v                          # 31 tests : données, modèles, inférence, API
 ```
 
-Le notebook est **auto-contenu et reproductible** : il lit `data/`, régénère les 16 figures
-dans `figures/` (300 DPI, affichées dans le notebook) et réécrit les fichiers de `results/`.
-Toutes les sources d'aléatoire sont fixées à 42 ; l'exécution complète depuis un clone neuf
-reproduit les résultats à l'identique.
+## Problématique et données
 
-## Le jeu de données
+Peut-on prédire la **classe de qualité de l'eau** (0, 1, 2) d'un bassin d'élevage à partir
+de 14 paramètres physico-chimiques ? Le fichier attribué au Groupe 5 est un export Excel
+défectueux (15 colonnes fusionnées en une colonne textuelle) : il a été reconstruit et
+**validé cellule par cellule** (0 différence sur 64 500) — voir le rapport, questions 1-2.
 
-4 300 observations, 15 colonnes (14 variables explicatives numériques + 1 cible).
-Le fichier attribué étant un export Excel à colonne unique, il a été **reconstruit et
-validé cellule à cellule** (0 différence sur 64 500 cellules) — voir le rapport, questions 1-2.
-La source est documentée : jeu **synthétique** (Mendeley Data, DOI 10.17632/y78ty2g293.1,
-CC BY 4.0).
+4 300 observations, 15 colonnes (14 variables explicatives + 1 cible), 0 valeur manquante,
+0 doublon, classes quasi équilibrées (1 400 / 1 400 / 1 500).
 
 | Variable | Signification | Unité |
 |---|---|---|
@@ -61,98 +78,185 @@ CC BY 4.0).
 | `Phosphorus_mgL` | Phosphore | mg/L |
 | `H2S_mgL` | Sulfure d'hydrogène | mg/L |
 | `Plankton_noL` | Plancton | nombre/L |
-| `Water_Quality` | **Cible** : classe de qualité | 0 / 1 / 2 |
+| `Water_Quality` | **Cible** : classe de qualité (0/1/2) | — |
 
-## Résumé des résultats
+## Méthodologie (résumé)
+
+1. **Audit et reconstruction des données** : lecture brute du XLSX (openpyxl), diagnostic
+   du défaut de format, reconstruction par scission, validation contre le CSV.
+2. **Analyse exploratoire** : distributions, corrélations (Pearson/Spearman/VIF), test de
+   Kruskal-Wallis, information mutuelle, profils moyens par classe.
+3. **Préparation sans fuite** : `train_test_split(test_size=0.2, random_state=42,
+   stratify=y)` ; le `StandardScaler` (imposé pour KNN et régression logistique) vit
+   **dans les pipelines**, ajusté sur chaque pli d'entraînement uniquement.
+4. **Baseline officielle V0** : les cinq modèles imposés (KNN k=5, régression logistique
+   max_iter=1000, arbre profondeur 5, GaussianNB, Random Forest 100 arbres).
+5. **Recherche expérimentale V1-V7** : scalers et transformations (V1), traitement des
+   extrêmes (V2), feature engineering (V3), sélection de variables (V4), GridSearchCV
+   (V5), modèles complémentaires (V6), sélection finale argumentée avec test de Wilcoxon
+   apparié et CV imbriquée (V7).
+6. **Évaluation rigoureuse** : métriques par classe, matrices de confusion, CV 5 plis
+   stratifiés, courbes d'apprentissage et de validation, bootstrap, McNemar, robustesse au
+   bruit, vérification manuelle des formules (écart exactement nul avec scikit-learn).
+7. **Exploitation** : export joblib des pipelines complets, script d'inférence autonome,
+   API FastAPI, suite de tests.
+
+## Résultats principaux
 
 | Indicateur | Valeur mesurée |
 |---|---|
-| Modèle retenu | Random Forest baseline (100 arbres, `random_state=42`) |
+| Modèle retenu | **Random Forest baseline (100 arbres, `random_state=42`)** |
 | Accuracy test (n = 860) | **0,9872** |
 | F1 macro test | 0,9873 |
 | Rappel par classe | 0,989 / 0,993 / 0,980 |
 | CV 5 folds (F1 macro) | 0,9922 ± 0,0052 |
 | CV imbriquée (F1 macro) | 0,9928 ± 0,0044 |
 | Erreurs de test | 11, toutes à confiance < 0,99 |
+| Vérification manuelle vs scikit-learn | écart **exactement nul** |
 
-Le modèle retenu est celui qu'impose le cahier pédagogique — décision argumentée : le meilleur
-candidat alternatif (HistGradientBoosting) n'apporte aucun gain statistiquement significatif
-(Wilcoxon apparié p = 0,0625), et la baseline est plus parcimonieuse et interprétable.
-La vérification manuelle des métriques (calculs One-vs-Rest à la main, questions 18-19) donne
-un écart **exactement nul** avec scikit-learn.
+Le modèle retenu est celui qu'impose le cahier pédagogique — décision argumentée : le
+meilleur candidat alternatif (HistGradientBoosting, CV 0,9960) n'apporte aucun gain
+statistiquement significatif (Wilcoxon apparié p = 0,0625), et la baseline est plus
+parcimonieuse et interprétable. Les six variables les plus influentes : H2S, DBO, oxygène
+dissous, turbidité, nitrite, ammoniac.
 
-**Avertissement scientifique** : le jeu de données étant synthétique, les excellentes métriques
-mesurent la reconstruction d'une règle de génération par plages et **ne prouvent aucune
-performance terrain**. Les conditions de déploiement réel sont détaillées dans le rapport
-(question 21).
-
-## Contenu du dépôt
+## Organisation du dépôt
 
 ```
 SMART_STARTUP_AQUATECH/
-├── classification_aquaculture.ipynb   # Notebook exécuté de haut en bas (58 cellules de code, 0 erreur)
-├── rapport_classification.md          # Rapport académique : les 21 questions dans l'ordre + annexes
-├── README.md                          # Ce fichier
-├── requirements.txt                   # Dépendances épinglées (versions réellement utilisées)
-├── LICENSE                            # MIT (code) — données sources CC BY 4.0
-├── data/                              # Fichiers attribués (non modifiés) + jeu audité reconstruit
-│   ├── CLASSIFICATION_Groupe5_AquacultureWaterQuality (2).xlsx
-│   ├── CLASSIFICATION_Groupe5_AquacultureWaterQuality (2).csv
-│   └── dataset_nettoyé_audit.csv      # Reconstruction validée (4 300 × 15, 0 cellule différente)
-├── figures/                           # 16 figures en français, 300 DPI
-│   ├── 01_boxplots_outliers.png            ├── 09_feature_importance_rf.png
-│   ├── 02_distributions_histogrammes.png   ├── 10_arbre_decision_visuel.png
-│   ├── 03_distribution_classes.png         ├── 11_courbes_apprentissage.png
-│   ├── 04_correlation_heatmap.png          ├── 12_courbes_validation.png
-│   ├── 05_boxplots_par_classe.png          ├── 13_analyse_erreurs.png
-│   ├── 06_profils_moyens_classes.png        ├── 14_intervalles_confiance_bootstrap.png
-│   ├── 07_comparaison_modeles.png          ├── 15_stabilite_importances.png
-│   ├── 08_matrices_confusion_tous.png      └── 16_synthese_experimentations.png
-├── results/                           # Résultats numériques et métadonnées
-│   ├── model_metrics.csv                    # Métriques des 5 modèles (train/test)
-│   ├── cross_validation.csv                 # CV 5 folds (moyenne, écart-type, plis)
-│   ├── confusion_matrices/                  # Matrices de confusion (CSV par modèle)
-│   ├── experiments_v1_v4.csv / experiments_v5_v7.csv   # Journal des expérimentations V0-V7
-│   ├── gridsearch_best_params.json          # Meilleurs hyperparamètres par modèle
-│   ├── final_model_evaluation.json          # Évaluation finale du pipeline retenu
-│   ├── verification_manuelle_{par_classe,globale}.csv # Calculs manuels (questions 18-19)
-│   ├── bootstrap_intervalles.csv, robustesse_bruit.csv, erreurs_modele_final.csv,
-│   │   feature_importances_rf.csv, permutation_importance_stabilite.csv,
-│   │   association_variables_cible.csv, statistiques_descriptives.csv, outliers_iqr.csv,
-│   │   correlations_{pearson,spearman}.csv, profils_moyens_par_classe.csv,
-│   │   representation_classes_split.csv, correspondance_variables.csv,
-│   │   eda_summary.json, diagnostics_summary.json
-│   └── experiment_metadata.json            # Environnement, SHA-256, protocole
-└── references/
-    └── bibliographie.md               # Références IEEE vérifiables + provenance des skills
+├── data/
+│   ├── raw/                                 # fichiers attribués (non modifiés)
+│   │   ├── CLASSIFICATION_Groupe5_AquacultureWaterQuality (2).xlsx
+│   │   └── CLASSIFICATION_Groupe5_AquacultureWaterQuality (2).csv
+│   └── processed/
+│       └── dataset_nettoyé_audit.csv        # reconstruction validée (0 cellule différente)
+├── notebooks/
+│   └── classification_aquaculture.ipynb    # 61 cellules de code, exécutable de haut en bas
+├── src/aqua_ml/                            # paquet Python (source de vérité unique)
+│   ├── config.py                           #   variables, graine, hyperparamètres V0
+│   ├── data.py                             #   chargement + invariants bloquants
+│   ├── preprocessing.py                    #   validation des entrées (API/script)
+│   ├── training.py                         #   entraînement baseline
+│   ├── evaluation.py                       #   métriques + contrôle vs référence
+│   ├── export.py                           #   joblib + model_metadata.json
+│   └── inference.py                        #   prédiction structurée
+├── models/
+│   ├── baseline/                           # 5 pipelines V0 (référence pédagogique)
+│   ├── optimized/                          # (réservé : candidats V5 non retenus)
+│   ├── production/random_forest_final.joblib   # pipeline final (prototype)
+│   └── model_metadata.json                 # documentation de chaque artefact
+├── api/                                    # API FastAPI (voir api/README.md)
+│   ├── main.py, schemas.py, predictor.py, dependencies.py
+│   └── README.md
+├── scripts/
+│   ├── train.py                            # entraîne les 5 modèles (vérif. métriques)
+│   ├── evaluate.py                          # évalue + contrôle non-régression (exit 1 si écart)
+│   ├── export_models.py                    # export joblib + rechargement vérifié
+│   └── predict.py                          # prédiction autonome (CLI, JSON, démos)
+├── tests/                                  # 31 tests pytest (tous réussis)
+│   ├── test_data.py, test_models.py, test_inference.py, test_api.py
+│   └── conftest.py
+├── figures/                                # 16 figures en français, 300 DPI
+├── results/
+│   ├── metrics/                            # model_metrics, cross_validation, matrices…
+│   ├── experiments/                        # journal V0–V7, gridsearch_best_params…
+│   ├── confusion_matrices/
+│   └── experiment_metadata.json            # protocole, environnement, SHA-256
+├── references/bibliographie.md             # 23 références IEEE vérifiables
+├── rapport_classification.md               # rapport : les 21 questions + annexes A-E
+├── requirements.txt
+├── README.md                               # ce fichier
+└── LICENSE                                  # MIT (code) — données sources CC BY 4.0
 ```
 
-## Environnement et dépendances
+## Utilisation des modèles exportés
 
-- **Python 3.12** — versions réellement utilisées pendant l'exécution (consignées aussi dans
-  `results/experiment_metadata.json`) : `pandas` 2.2.3, `numpy` 2.1.3, `scikit-learn` 1.5.2,
-  `scipy` 1.14.1, `matplotlib` 3.9.2, `seaborn` 0.13.2, `statsmodels` 0.14.5, `openpyxl` 3.1.5,
-  `jupyter`/`nbformat` 5.10.4 — voir `requirements.txt`.
-- Dépendances volontairement **non installées** (décision documentée dans le rapport) : SHAP,
-  Optuna, MLflow, plotly, pandera, pytest ; `imbalanced-learn` installé mais non requis
-  (classes équilibrées, rapport 1,07 : 1 — SMOTE non justifié).
+```python
+import sys; sys.path.insert(0, "src")
+from aqua_ml.export import load_production_model
+from aqua_ml.inference import predict_record
 
-## Intégrité et reproductibilité
+model = load_production_model()   # models/production/random_forest_final.joblib
+resultat = predict_record(model, {
+    "Temp": 20.08, "Turbidity_cm": 42.19, "DO_mgL": 3.51, "BOD_mgL": 1.73,
+    "CO2": 7.92, "pH": 8.46, "Alkalinity_mgL": 87.23, "Hardness_mgL": 147.96,
+    "Calcium_mgL": 26.49, "Ammonia_mgL": 0.012, "Nitrite_mgL": 0.006,
+    "Phosphorus_mgL": 0.359, "H2S_mgL": 0.0192, "Plankton_noL": 3115,
+})
+print(resultat["classe_predite"], resultat["libelle"], resultat["confiance"])
+```
 
-- Toutes les sources d'aléatoire sont fixées à 42 ; les fichiers sources sont consignés par
-  empreintes SHA-256 dans `results/experiment_metadata.json`.
-- Les 21 questions du cahier des charges technique sont traitées dans le rapport dans leur
-  formulation et leur ordre (matrice de conformité en annexe A du rapport).
-- La baseline officielle V0 est conservée intacte ; les résultats optimisés sont présentés
-  séparément (tableaux 12-13 du rapport ; journal V0-V7 en annexe B).
-- Protocole anti-fuite appliqué : toutes les transformations (standardisation, imputation)
-  sont intégrées dans des pipelines ajustés **sur les seuls plis d'entraînement** ; le jeu de
-  test n'a participé à aucune décision d'optimisation (validation croisée imbriquée).
-- Compétences (Agent Skills) mobilisées : audit et provenance documentés dans
-  `references/bibliographie.md` et l'annexe C du rapport.
+Chaque artefact est documenté dans `models/model_metadata.json` : algorithme,
+hyperparamètres, ordre exact des 14 variables d'entrée, version scikit-learn,
+performances mesurées, version expérimentale d'origine et statut. Le pipeline exporté
+inclut le prétraitement (scaler) lorsque le modèle en dépend — rien à recalculer.
+
+## L'API
+
+```bash
+uvicorn api.main:app --host 0.0.0.0 --port 8000
+```
+
+| Endpoint | Méthode | Réponse |
+|---|---|---|
+| `/health` | GET | `{"status": "ok", "modele_charge": true, ...}` |
+| `/model-info` | GET | algorithme, hyperparamètres, performances, limites |
+| `/predict` | POST | classe prédite, libellé, probabilités, confiance, avertissements |
+| `/predict-batch` | POST | prédictions par lot (≤ 1 000) |
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" \
+  -d '{"Temp":20.08,"Turbidity_cm":42.19,"DO_mgL":3.51,"BOD_mgL":1.73,"CO2":7.92,"pH":8.46,
+       "Alkalinity_mgL":87.23,"Hardness_mgL":147.96,"Calcium_mgL":26.49,"Ammonia_mgL":0.012,
+       "Nitrite_mgL":0.006,"Phosphorus_mgL":0.359,"H2S_mgL":0.0192,"Plankton_noL":3115}'
+# → {"classe_predite":0, "libelle":"Qualité excellente", "confiance":1.0, ...}
+```
+
+Documentation interactive : http://127.0.0.1:8000/docs — détails et exemples dans
+[`api/README.md`](api/README.md).
+
+## Reproducibilité et contrôle qualité
+
+- **Graine unique 42** partout (`random_state`, `StratifiedKFold(shuffle=True)`) ;
+  fichiers sources consignés par SHA-256 dans `results/experiment_metadata.json`.
+- **Le notebook s'exécute intégralement** de haut en bas (61 cellules de code, 0 erreur) ;
+  les chemins sont résolus relativement à la racine du dépôt (racine ou `notebooks/`).
+- **Cohérence vérifiée entre tous les composants** : `python scripts/evaluate.py`
+  compare chaque métrique à `results/metrics/` (échoue si écart > 1e-6) ; la ligne 2900
+  du jeu donne classe 0 dans le notebook, le script et l'API ; l'artefact rechargé dans
+  un processus neuf reproduit exactement le modèle en mémoire.
+- **31 tests pytest** : invariants des données, reproduction des métriques de référence,
+  rechargement des artefacts, rejet propre des entrées invalides (422), signalement des
+  extrapolations, endpoints de l'API.
+- **Anti-fuite** : toutes les transformations « apprenantes » vivent dans les pipelines,
+  ajustées sur le seul entraînement de chaque pli ; le test n'a participé à aucune
+  décision (CV imbriquée) ; audit de quasi-doublons train/test (distance min 0,21).
+
+## Environnement
+
+Python 3.12 — versions réellement testées (consignées dans
+`results/experiment_metadata.json`) : `numpy` 2.1.3, `pandas` 2.2.3,
+`scikit-learn` 1.5.2, `scipy` 1.14.1, `matplotlib` 3.9.2, `seaborn` 0.13.2,
+`statsmodels` 0.14.5, `openpyxl` 3.1.5, `fastapi` 0.128.0, `uvicorn` 0.44.0,
+`pydantic` 2.12.5, `joblib` 1.5.3, `pytest` 9.0.2 — voir `requirements.txt`.
+
+## Limites scientifiques
+
+- **Jeu synthétique** : les plages de valeurs sont construites par seuils (source [1]) ;
+  bornes « rondes » et valeurs impossibles (pH 14,85 ; 84,25 °C) l'attestent. Les
+  métriques mesurent la reconstruction de la règle de génération, pas une performance
+  terrain.
+- **Absence de contexte** : ni espèce, ni site, ni saison — l'interprétation biologique
+  reste générique et prudente.
+- **Robustesse limitée au bruit** : F1 macro chute à 0,93 dès 2 % de bruit relatif —
+  une métrologie de qualité est indispensable avant tout pilote.
+- **Conditions de déploiement** (rapport, question 21) : validation terrain multi-sites
+  et multi-saisons, capteurs calibrés, surveillance de dérive, réentraînement planifié,
+  traçabilité des prédictions, supervision humaine. Aucune action létale ne doit être
+  déléguée au modèle seul.
 
 ## Licence
 
-Code du projet : **MIT** (voir `LICENSE`). Le jeu de données source est distribué sous
-**CC BY 4.0** (Mendeley Data, DOI 10.17632/y78ty2g293.1) ; l'attribution est détaillée dans
+Code du projet : **MIT** (voir `LICENSE`). Jeu de données source : **CC BY 4.0**
+(Mendeley Data, DOI 10.17632/y78ty2g293.1) ; attribution détaillée dans
 `references/bibliographie.md`.

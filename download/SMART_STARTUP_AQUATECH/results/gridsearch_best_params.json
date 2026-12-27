@@ -45,7 +45,7 @@
     "best_cv_f1_macro": 0.9928034294647535,
     "std_cv_f1_macro": 0.004366969614881936,
     "n_combinaisons": 18,
-    "duree_s": 120.7,
+    "duree_s": 123.3,
     "best_params": {
       "max_features": "sqrt",
       "min_samples_leaf": "1",

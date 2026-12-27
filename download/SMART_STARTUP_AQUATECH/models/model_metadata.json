@@ -1,0 +1,236 @@
+{
+  "projet": "Smart Startup Aquatech — Partie I : Classification de la qualité de l'eau",
+  "genere_le": "2026-12-27 19:36 UTC",
+  "graine_aleatoire": 42,
+  "sklearn_version": "1.5.2",
+  "joblib_version": "1.5.3",
+  "variables_entree": [
+    "Temp",
+    "Turbidity_cm",
+    "DO_mgL",
+    "BOD_mgL",
+    "CO2",
+    "pH",
+    "Alkalinity_mgL",
+    "Hardness_mgL",
+    "Calcium_mgL",
+    "Ammonia_mgL",
+    "Nitrite_mgL",
+    "Phosphorus_mgL",
+    "H2S_mgL",
+    "Plankton_noL"
+  ],
+  "ordre_variables": "strict — les 14 variables doivent être fournies dans cet ordre",
+  "cible": {
+    "nom": "Water_Quality",
+    "modalites": [
+      0,
+      1,
+      2
+    ]
+  },
+  "libelles_documentes": {
+    "0": "Qualité excellente",
+    "1": "Qualité bonne",
+    "2": "Qualité mauvaise"
+  },
+  "avertissement_scientifique": "Modèle entraîné sur un jeu de données synthétique (Mendeley Data, DOI 10.17632/y78ty2g293.1, CC BY 4.0) : les métriques mesurent la reconstruction d'une règle de génération par plages et ne prouvent aucune performance terrain. Validation sur données réelles requise avant tout usage opérationnel (cf. rapport, question 21).",
+  "statuts": {
+    "baseline": "Les cinq modèles officiels V0, entraînés sur (X_train, y_train) ; évaluation officielle sur le test (cf. results/metrics/model_metrics.csv).",
+    "optimized": "Candidats issus du GridSearchCV V5 (résultats CV sur le train uniquement, cf. results/experiments/gridsearch_best_params.json) ; aucun n'a remplacé la baseline (décision V7).",
+    "production": "Pipeline final retenu : RandomForest(100, random_state=42) — baseline officielle V0 (décision argumentée V7 : gain des candidats non significatif, parcimonie et interprétabilité)."
+  },
+  "modeles": {
+    "baseline": {
+      "KNN (k=5)": {
+        "fichier": "baseline/knn_k_5.joblib",
+        "algorithme": "Pipeline",
+        "configuration": "Pipeline(steps=[('scaler', StandardScaler()), ('knn', KNeighborsClassifier())])",
+        "hyperparametres": {
+          "scaler": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          },
+          "knn": {
+            "algorithm": "auto",
+            "leaf_size": 30,
+            "metric": "minkowski",
+            "metric_params": null,
+            "n_jobs": null,
+            "n_neighbors": 5,
+            "p": 2,
+            "weights": "uniform"
+          }
+        },
+        "statut": "Référence pédagogique V0 — évaluation officielle sur test",
+        "performance_test": {
+          "accuracy": null,
+          "f1_macro": null
+        }
+      },
+      "Régression logistique": {
+        "fichier": "baseline/regression_logistique.joblib",
+        "algorithme": "Pipeline",
+        "configuration": "Pipeline(steps=[('scaler', StandardScaler()),\n                ('lr', LogisticRegression(max_iter=1000, random_state=42))])",
+        "hyperparametres": {
+          "scaler": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          },
+          "lr": {
+            "C": 1.0,
+            "class_weight": null,
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": null,
+            "max_iter": 1000,
+            "multi_class": "deprecated",
+            "n_jobs": null,
+            "penalty": "l2",
+            "random_state": 42,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+          }
+        },
+        "statut": "Référence pédagogique V0 — évaluation officielle sur test",
+        "performance_test": {
+          "accuracy": null,
+          "f1_macro": null
+        }
+      },
+      "Arbre de décision (prof=5)": {
+        "fichier": "baseline/arbre_de_decision_prof_5.joblib",
+        "algorithme": "DecisionTreeClassifier",
+        "configuration": "DecisionTreeClassifier(max_depth=5, random_state=42)",
+        "hyperparametres": {
+          "ccp_alpha": 0.0,
+          "class_weight": null,
+          "criterion": "gini",
+          "max_depth": 5,
+          "max_features": null,
+          "max_leaf_nodes": null,
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 1,
+          "min_samples_split": 2,
+          "min_weight_fraction_leaf": 0.0,
+          "monotonic_cst": null,
+          "random_state": 42,
+          "splitter": "best"
+        },
+        "statut": "Référence pédagogique V0 — évaluation officielle sur test",
+        "performance_test": {
+          "accuracy": null,
+          "f1_macro": null
+        }
+      },
+      "GaussianNB": {
+        "fichier": "baseline/gaussiannb.joblib",
+        "algorithme": "GaussianNB",
+        "configuration": "GaussianNB()",
+        "hyperparametres": {
+          "priors": null,
+          "var_smoothing": 1e-09
+        },
+        "statut": "Référence pédagogique V0 — évaluation officielle sur test",
+        "performance_test": {
+          "accuracy": null,
+          "f1_macro": null
+        }
+      },
+      "Random Forest (100 arbres)": {
+        "fichier": "baseline/random_forest_100_arbres.joblib",
+        "algorithme": "RandomForestClassifier",
+        "configuration": "RandomForestClassifier(random_state=42)",
+        "hyperparametres": {
+          "bootstrap": true,
+          "ccp_alpha": 0.0,
+          "class_weight": null,
+          "criterion": "gini",
+          "max_depth": null,
+          "max_features": "sqrt",
+          "max_leaf_nodes": null,
+          "max_samples": null,
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 1,
+          "min_samples_split": 2,
+          "min_weight_fraction_leaf": 0.0,
+          "monotonic_cst": null,
+          "n_estimators": 100,
+          "n_jobs": null,
+          "oob_score": false,
+          "random_state": 42,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "statut": "Référence pédagogique V0 — évaluation officielle sur test",
+        "performance_test": {
+          "accuracy": null,
+          "f1_macro": null
+        }
+      }
+    },
+    "production": {
+      "fichier": "production/random_forest_final.joblib",
+      "algorithme": "RandomForestClassifier",
+      "hyperparametres": {
+        "n_estimators": 100,
+        "criterion": "gini",
+        "bootstrap": true,
+        "random_state": 42
+      },
+      "variables_entree": [
+        "Temp",
+        "Turbidity_cm",
+        "DO_mgL",
+        "BOD_mgL",
+        "CO2",
+        "pH",
+        "Alkalinity_mgL",
+        "Hardness_mgL",
+        "Calcium_mgL",
+        "Ammonia_mgL",
+        "Nitrite_mgL",
+        "Phosphorus_mgL",
+        "H2S_mgL",
+        "Plankton_noL"
+      ],
+      "version_experimentale": "V7-final (identique à la baseline V0)",
+      "date_entrainement": "2026-12-27 19:36 UTC",
+      "performances_mesurees": {
+        "accuracy_test": 0.9872093023255814,
+        "precision_macro_test": 0.987295716558443,
+        "recall_macro_test": 0.9873809523809524,
+        "f1_macro_test": 0.9873363728048007,
+        "matrice_confusion_test": [
+          [
+            277,
+            0,
+            3
+          ],
+          [
+            0,
+            278,
+            2
+          ],
+          [
+            3,
+            3,
+            294
+          ]
+        ],
+        "cv_5_folds_f1_macro": {
+          "moyenne": 0.9922,
+          "ecart_type": 0.0052
+        },
+        "source": "results/metrics/final_model_evaluation.json"
+      },
+      "statut": "Pipeline final retenu, évalué une seule fois sur le test intact ; usage limité au prototype — validation terrain requise."
+    }
+  },
+  "emplacement_des_metadonnees": "models/model_metadata.json"
+}

@@ -1,6 +1,8 @@
 # Dépendances du projet SMART_STARTUP_AQUATECH — Partie I : Classification
-# Versions réellement utilisées lors de l'exécution du notebook (consignées dans
-# results/experiment_metadata.json) — l'environnement d'exécution était Python 3.12.
+# Versions réellement utilisées et testées (consignées dans
+# results/experiment_metadata.json) — Python 3.12.
+
+# Analyse et modélisation (notebook)
 numpy==2.1.3
 pandas==2.2.3
 scikit-learn==1.5.2
@@ -9,5 +11,15 @@ matplotlib==3.9.2
 seaborn==0.13.2
 statsmodels==0.14.5
 openpyxl==3.1.5
-nbformat==5.10.4
+
+# Notebook
 jupyter
+nbformat==5.10.4
+
+# Exploitation : export, inférence, API, tests (finalisation du projet)
+joblib==1.5.3
+fastapi==0.128.0
+uvicorn==0.44.0
+pydantic==2.12.5
+httpx==0.28.1          # TestClient FastAPI
+pytest==9.0.2
