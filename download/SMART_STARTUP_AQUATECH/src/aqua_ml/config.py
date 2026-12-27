@@ -134,7 +134,7 @@ from sklearn.linear_model import LogisticRegression  # noqa: E402
 from sklearn.naive_bayes import GaussianNB  # noqa: E402
 from sklearn.neighbors import KNeighborsClassifier  # noqa: E402
 from sklearn.pipeline import Pipeline  # noqa: E402
-from sklearn.preprocessing import StandardScaler  # noqa: E402
+from sklearn.preprocessing import RobustScaler, StandardScaler  # noqa: E402
 from sklearn.tree import DecisionTreeClassifier  # noqa: E402
 
 
@@ -174,6 +174,35 @@ def build_final_model():
     officielle n'en comporte pas (cf. rapport, question 13).
     """
     return RandomForestClassifier(n_estimators=100, random_state=RANDOM_STATE)
+
+
+def build_optimized_models() -> dict:
+    """Construit les cinq pipelines optimisés V5 (meilleurs hyperparamètres du
+    GridSearchCV — notebook section 8.5, résultats consignés dans
+    results/experiments/gridsearch_best_params.json).
+
+    Fidélité vérifiée : ces pipelines reproduisent exactement les scores CV
+    documentés (écart 0,00e+00 sur les cinq, mêmes données, SKF graine 42).
+    Statut : candidats expérimentaux V5 — aucun n'a remplacé la baseline
+    (décision argumentée V7 : gain non significatif, parcimonie).
+    """
+    return {
+        "KNN optimisé (V5)": Pipeline([
+            ("scaler", RobustScaler()),
+            ("knn", KNeighborsClassifier(n_neighbors=3, weights="uniform", metric="euclidean")),
+        ]),
+        "Régression logistique optimisée (V5)": Pipeline([
+            ("scaler", StandardScaler()),
+            ("lr", LogisticRegression(max_iter=1000, C=100, penalty="l2", random_state=RANDOM_STATE)),
+        ]),
+        "Arbre de décision optimisé (V5)": DecisionTreeClassifier(
+            criterion="entropy", max_depth=None, min_samples_leaf=1, random_state=RANDOM_STATE
+        ),
+        "GaussianNB optimisé (V5)": GaussianNB(var_smoothing=1e-8),
+        "Random Forest optimisée (V5)": RandomForestClassifier(
+            n_estimators=250, max_features="sqrt", min_samples_leaf=1, random_state=RANDOM_STATE
+        ),
+    }
 
 
 def load_reference_metrics() -> dict:

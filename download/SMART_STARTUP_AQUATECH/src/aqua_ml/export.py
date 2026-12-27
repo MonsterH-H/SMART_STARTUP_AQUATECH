@@ -38,8 +38,29 @@ def _artifact_filename(model_name: str) -> str:
     return f"{clean}.joblib"
 
 
-def export_models(models: dict, X_test, y_test, summary_final: dict) -> list[Path]:
-    """Exporte les 5 modèles baseline + le modèle final, avec métadonnées.
+def export_models(models: dict, X_test, y_test, summary_final: dict,
+                  optimized: dict | None = None,
+                  optimized_cv: dict | None = None) -> list[Path]:
+    """Exporte les 5 modèles baseline, les 5 candidats optimisés V5 et le
+    modèle final, avec métadonnées complètes.
+
+    Parameters
+    ----------
+    models:
+        Les cinq pipelines de la baseline officielle V0 (entraînés).
+    X_test, y_test:
+        Jeu de test réservé (utilisé uniquement pour documenter le modèle
+        final — jamais pour les candidats optimisés).
+    summary_final:
+        Évaluation du modèle final (summaryze_final_model).
+    optimized:
+        Dictionnaire optionnel nommée → pipeline optimisé V5 entraîné
+        (config.build_optimized_models + train_baseline_models). Si fourni,
+        les artefacts sont écrits dans models/optimized/.
+    optimized_cv:
+        Dictionnaire optionnel nommée → {"moyenne": float, "ecart_type": float}
+        des scores CV (train uniquement) des candidats optimisés, consignés
+        dans les métadonnées à des fins de traçabilité.
 
     Returns
     -------
@@ -54,6 +75,33 @@ def export_models(models: dict, X_test, y_test, summary_final: dict) -> list[Pat
         path.parent.mkdir(parents=True, exist_ok=True)
         joblib.dump(estimator, path)
         written.append(path)
+
+    optimized_entries: dict = {}
+    if optimized:
+        for name, estimator in optimized.items():
+            path = config.MODELS_DIR / "optimized" / _artifact_filename(name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            joblib.dump(estimator, path)
+            written.append(path)
+            cv_stats = (optimized_cv or {}).get(name, {})
+            optimized_entries[name] = {
+                "fichier": f"optimized/{_artifact_filename(name)}",
+                "algorithme": type(estimator).__name__,
+                "configuration": repr(estimator),
+                "hyperparametres": (
+                    estimator.get_params()
+                    if not hasattr(estimator, "named_steps")
+                    else {f"{step}": est.get_params() for step, est in estimator.named_steps.items()}
+                ),
+                "version_experimentale": "V5 (GridSearchCV, train uniquement)",
+                "cv_5_folds_f1_macro": cv_stats,
+                "source_scores": "results/experiments/gridsearch_best_params.json",
+                "statut": (
+                    "Candidat expérimental V5 — score CV sur le train uniquement ; "
+                    "non retenu (décision V7 : gain non significatif vs baseline, "
+                    "parcimonie et interprétabilité). Ne pas utiliser en production."
+                ),
+            }
 
     final_path = config.MODELS_DIR / "production" / "random_forest_final.joblib"
     final_path.parent.mkdir(parents=True, exist_ok=True)
@@ -112,6 +160,7 @@ def export_models(models: dict, X_test, y_test, summary_final: dict) -> list[Pat
                 }
                 for name, estimator in models.items()
             },
+            "optimized": optimized_entries,
             "production": {
                 "fichier": "production/random_forest_final.joblib",
                 "algorithme": "RandomForestClassifier",
@@ -159,6 +208,6 @@ def load_production_model(path: Path | None = None):
     if not path.exists():
         raise FileNotFoundError(
             f"Artefact introuvable : {path}. Lancez d'abord "
-            "`python scripts/export_models.py` ou le notebook (section 16)."
+            "`python scripts/export_models.py` ou le notebook (section 15)."
         )
     return joblib.load(path)

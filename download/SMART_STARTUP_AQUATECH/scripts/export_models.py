@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from aqua_ml import config  # noqa: E402
 from aqua_ml.data import load_dataset, make_split  # noqa: E402
-from aqua_ml.evaluation import summarize_final_model  # noqa: E402
+from aqua_ml.evaluation import cross_validate_models, summarize_final_model  # noqa: E402
 from aqua_ml.export import export_models, load_production_model  # noqa: E402
 from aqua_ml.inference import predict_record  # noqa: E402
 from aqua_ml.training import train_baseline_models  # noqa: E402
@@ -59,8 +59,39 @@ def main() -> int:
     summary_final = summarize_final_model(models, X_test, y_test)
     print(json.dumps(summary_final, ensure_ascii=False, indent=2))
 
+    print("\nEntraînement des 5 candidats optimisés V5 (meilleurs hyperparamètres GridSearchCV)…")
+    optimized = config.build_optimized_models()
+    train_baseline_models(X_train, y_train, optimized)
+    cv_opt = cross_validate_models(optimized, X_train, y_train)
+    optimized_cv = {
+        r["modele"]: {"moyenne": float(r["cv_f1_macro_moyenne"]),
+                      "ecart_type": float(r["cv_f1_macro_ecart_type"])}
+        for _, r in cv_opt.iterrows()
+    }
+    # Contrôle de fidélité : les scores CV reconstruits doivent coïncider avec
+    # les valeurs documentées du GridSearchCV (tolérance 1e-6).
+    gs_doc = json.loads(
+        (config.EXPERIMENTS_DIR / "gridsearch_best_params.json").read_text(encoding="utf-8")
+    )
+    couples = [
+        ("KNN optimisé (V5)", "KNN"),
+        ("Régression logistique optimisée (V5)", "LogReg"),
+        ("Arbre de décision optimisé (V5)", "DecisionTree"),
+        ("GaussianNB optimisé (V5)", "GaussianNB"),
+        ("Random Forest optimisée (V5)", "RandomForest"),
+    ]
+    for name_v5, key in couples:
+        mes = optimized_cv[name_v5]["moyenne"]
+        doc = float(gs_doc[key]["best_cv_f1_macro"])
+        if abs(mes - doc) > 1e-6:
+            print(f"  ✗ {name_v5} : CV reconstruit {mes:.6f} ≠ documenté {doc:.6f}")
+            return 1
+    print("  fidélité V5 vérifiée : les 5 scores CV coïncident avec "
+          "results/experiments/gridsearch_best_params.json (écart < 1e-6).")
+
     print("\nExport des artefacts joblib + métadonnées…")
-    written = export_models(models, X_test, y_test, summary_final)
+    written = export_models(models, X_test, y_test, summary_final,
+                             optimized=optimized, optimized_cv=optimized_cv)
     for p in written:
         print(f"  écrit : {p.relative_to(config.ROOT)}")
 

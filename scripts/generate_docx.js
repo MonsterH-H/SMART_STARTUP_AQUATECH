@@ -31,7 +31,11 @@ const noBorders = { top: NB, bottom: NB, left: NB, right: NB };
 const allNoBorders = { top: NB, bottom: NB, left: NB, right: NB, insideHorizontal: NB, insideVertical: NB };
 
 const ROOT = "/home/z/my-project/download/SMART_STARTUP_AQUATECH";
-const data = JSON.parse(fs.readFileSync("/home/z/my-project/scripts/rapport_blocks.json", "utf-8"));
+// Mode compact : rapport condensé (≤ 30 pages) au lieu de la version complète (53 p.)
+const COMPACT = process.env.COMPACT === "1";
+const data = JSON.parse(fs.readFileSync(
+  COMPACT ? "/home/z/my-project/scripts/rapport_blocks_compact.json"
+          : "/home/z/my-project/scripts/rapport_blocks.json", "utf-8"));
 const blocks = data.blocks;
 const FIG_TITLES = data.fig_titles;
 
@@ -191,13 +195,18 @@ function buildCoverR1(config) {
 const FONT = { ascii: "Times New Roman", eastAsia: "Times New Roman" };
 const HFONT = { ascii: "Arial", eastAsia: "Arial" };
 
+const BODY_SIZE = COMPACT ? 20 : 24;        // 10 pt en compact, 12 pt sinon
+const BODY_LINE = COMPACT ? 240 : 312;     // 1,1 vs 1,3 interligne
+const BODY_AFTER = COMPACT ? 56 : 120;
+const FIG_W = COMPACT ? 360 : 560;
+
 function heading(text, level) {
   const map = { 2: HeadingLevel.HEADING_1, 3: HeadingLevel.HEADING_2, 4: HeadingLevel.HEADING_3 };
-  const sizes = { 2: 32, 3: 28, 4: 24 };
+  const sizes = COMPACT ? { 2: 26, 3: 22, 4: 20 } : { 2: 32, 3: 28, 4: 24 };
   const lv = map[level] || HeadingLevel.HEADING_3;
   return new Paragraph({
     heading: lv,
-    spacing: { before: level === 2 ? 360 : 240, after: 140, line: 312 },
+    spacing: { before: COMPACT ? (level === 2 ? 220 : 140) : (level === 2 ? 360 : 240), after: COMPACT ? 90 : 140, line: 312 },
     keepNext: true,
     children: [new TextRun({ text, bold: true, size: sizes[level] || 24, color: P.primary, font: HFONT })],
   });
@@ -206,16 +215,16 @@ function heading(text, level) {
 function body(text, opts = {}) {
   return new Paragraph({
     alignment: AlignmentType.JUSTIFIED,
-    spacing: { line: 312, after: 120 },
+    spacing: { line: BODY_LINE, after: BODY_AFTER },
     ...(opts.keepNext ? { keepNext: true } : {}),
-    children: [new TextRun({ text, size: 24, color: "000000", font: FONT })],
+    children: [new TextRun({ text, size: BODY_SIZE, color: "000000", font: FONT })],
   });
 }
 
 function quoteBlock(text) {
   return new Paragraph({
     alignment: AlignmentType.JUSTIFIED,
-    spacing: { line: 312, before: 120, after: 160 },
+    spacing: { line: BODY_LINE, before: COMPACT ? 80 : 120, after: COMPACT ? 100 : 160 },
     indent: { left: 340, right: 340 },
     border: { left: { style: BorderStyle.SINGLE, size: 12, color: P.table.accentLine, space: 10 } },
     shading: { type: ShadingType.CLEAR, fill: P.table.surface },
@@ -226,18 +235,18 @@ function quoteBlock(text) {
 function listItem(text) {
   return new Paragraph({
     alignment: AlignmentType.LEFT,
-    spacing: { line: 312, after: 60 },
+    spacing: { line: BODY_LINE, after: COMPACT ? 40 : 60 },
     bullet: { level: 0 },
-    children: [new TextRun({ text, size: 24, color: "000000", font: FONT })],
+    children: [new TextRun({ text, size: BODY_SIZE, color: "000000", font: FONT })],
   });
 }
 
 function olistItem(text, ref) {
   return new Paragraph({
     alignment: AlignmentType.LEFT,
-    spacing: { line: 312, after: 60 },
+    spacing: { line: BODY_LINE, after: COMPACT ? 40 : 60 },
     numbering: { reference: ref, level: 0 },
-    children: [new TextRun({ text, size: 24, color: "000000", font: FONT })],
+    children: [new TextRun({ text, size: BODY_SIZE, color: "000000", font: FONT })],
   });
 }
 
@@ -295,7 +304,7 @@ function figureBlock(num, file) {
   const imgPath = path.join(ROOT, "figures", file);
   const buf = fs.readFileSync(imgPath);
   const dims = sizeOf.imageSize ? sizeOf.imageSize(buf) : sizeOf(buf);
-  const displayWidth = 560;
+  const displayWidth = FIG_W;
   const displayHeight = Math.round(displayWidth * (dims.height / dims.width));
   return [
     new Paragraph({
@@ -358,7 +367,7 @@ frontChildren.push(new Paragraph({
   spacing: { before: 480, after: 360, line: Math.ceil(18 * 23), lineRule: "atLeast" },
   children: [new TextRun({ text: "Sommaire", bold: true, size: 32, color: P.primary, font: HFONT })],
 }));
-frontChildren.push(new TableOfContents("Table des matières", { hyperlink: true, headingStyleRange: "1-3" }));
+frontChildren.push(new TableOfContents("Table des matières", { hyperlink: true, headingStyleRange: COMPACT ? "1-2" : "1-3" }));
 frontChildren.push(new Paragraph({
   spacing: { before: 200 },
   children: [new TextRun({
@@ -373,7 +382,9 @@ frontChildren.push(new Paragraph({
 // Document : 3 sections (couverture / liminaires romains / corps arabes)
 // --------------------------------------------------------------------------
 const pgSize = { width: 11906, height: 16838 };
-const pgMargin = { top: 1440, bottom: 1440, left: 1701, right: 1417 };
+const pgMargin = COMPACT
+  ? { top: 1008, bottom: 1008, left: 1300, right: 1080 }
+  : { top: 1440, bottom: 1440, left: 1701, right: 1417 };
 
 function pageFooter() {
   return new Footer({
@@ -449,6 +460,9 @@ const doc = new Document({
 });
 
 Packer.toBuffer(doc).then((buf) => {
-  fs.writeFileSync(path.join(ROOT, "rapport_classification.docx"), buf);
-  console.log(`DOCX écrit : rapport_classification.docx (${Math.round(buf.length / 1024)} Ko) — ${tableCount} tableaux`);
+  // Le rapport livré EST l'édition 30 pages (cahier : 25-30 pages) ; le mode
+  // non-compact (rendu intégral de la source MD) reste disponible sous un nom distinct.
+  const outName = COMPACT ? "rapport_classification.docx" : "rapport_classification_complet.docx";
+  fs.writeFileSync(path.join(ROOT, outName), buf);
+  console.log(`DOCX écrit : ${outName} (${Math.round(buf.length / 1024)} Ko) — ${tableCount} tableaux`);
 });
