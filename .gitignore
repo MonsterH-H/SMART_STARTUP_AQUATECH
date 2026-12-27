@@ -1,0 +1,11 @@
+# Fichiers générés localement / environnement
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+# Métadonnées OS
+.DS_Store
+Thumbs.db

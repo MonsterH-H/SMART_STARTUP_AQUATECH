@@ -1,0 +1,5 @@
+,Classe 0 (prédit),Classe 1 (prédit),Classe 2 (prédit),Total
+Classe 0 (réel),277,0,3,280
+Classe 1 (réel),0,278,2,280
+Classe 2 (réel),3,3,294,300
+Total,280,281,299,860

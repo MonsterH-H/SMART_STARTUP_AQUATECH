@@ -1,0 +1,298 @@
+{
+  "class_counts": {
+    "0": 1400,
+    "1": 1400,
+    "2": 1500
+  },
+  "class_pcts": {
+    "0": 32.55813953488372,
+    "1": 32.55813953488372,
+    "2": 34.883720930232556
+  },
+  "top_correlations": [
+    {
+      "var1": "Nitrite_mgL",
+      "var2": "BOD_mgL",
+      "pearson": 0.4716130855696133,
+      "spearman": 0.5783306506825832,
+      "abs_p": 0.4716130855696133
+    },
+    {
+      "var1": "DO_mgL",
+      "var2": "Turbidity_cm",
+      "pearson": -0.3524452854098838,
+      "spearman": -0.48402102936967606,
+      "abs_p": 0.3524452854098838
+    },
+    {
+      "var1": "Ammonia_mgL",
+      "var2": "BOD_mgL",
+      "pearson": 0.33984214936158086,
+      "spearman": 0.5682136537169005,
+      "abs_p": 0.33984214936158086
+    },
+    {
+      "var1": "Nitrite_mgL",
+      "var2": "Ammonia_mgL",
+      "pearson": 0.31845164546110705,
+      "spearman": 0.5721531596482853,
+      "abs_p": 0.31845164546110705
+    },
+    {
+      "var1": "Nitrite_mgL",
+      "var2": "DO_mgL",
+      "pearson": 0.31438738040943387,
+      "spearman": 0.48695516979557685,
+      "abs_p": 0.31438738040943387
+    },
+    {
+      "var1": "H2S_mgL",
+      "var2": "CO2",
+      "pearson": 0.30453307348153114,
+      "spearman": 0.12082278325624397,
+      "abs_p": 0.30453307348153114
+    },
+    {
+      "var1": "BOD_mgL",
+      "var2": "DO_mgL",
+      "pearson": 0.29166997559259583,
+      "spearman": 0.4759125247958164,
+      "abs_p": 0.29166997559259583
+    },
+    {
+      "var1": "H2S_mgL",
+      "var2": "Turbidity_cm",
+      "pearson": 0.2809614299093654,
+      "spearman": 0.5085735946011877,
+      "abs_p": 0.2809614299093654
+    },
+    {
+      "var1": "BOD_mgL",
+      "var2": "Turbidity_cm",
+      "pearson": -0.27559098480492966,
+      "spearman": -0.5093146480028454,
+      "abs_p": 0.27559098480492966
+    },
+    {
+      "var1": "Nitrite_mgL",
+      "var2": "Alkalinity_mgL",
+      "pearson": 0.27287859388142227,
+      "spearman": 0.12941882812551744,
+      "abs_p": 0.27287859388142227
+    },
+    {
+      "var1": "Nitrite_mgL",
+      "var2": "Turbidity_cm",
+      "pearson": -0.2669870485335501,
+      "spearman": -0.5003953994055835,
+      "abs_p": 0.2669870485335501
+    },
+    {
+      "var1": "H2S_mgL",
+      "var2": "Ammonia_mgL",
+      "pearson": 0.26496313237255503,
+      "spearman": -0.46416244175379784,
+      "abs_p": 0.26496313237255503
+    }
+  ],
+  "target_corr": [
+    {
+      "var1": "Water_Quality",
+      "var2": "BOD_mgL",
+      "pearson": 0.40854724055305436,
+      "spearman": 0.4193491188606454,
+      "abs_p": 0.40854724055305436
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "Nitrite_mgL",
+      "pearson": 0.3932617927249741,
+      "spearman": 0.40391982338039106,
+      "abs_p": 0.3932617927249741
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "Alkalinity_mgL",
+      "pearson": 0.35619706838670395,
+      "spearman": 0.19071294627789867,
+      "abs_p": 0.35619706838670395
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "DO_mgL",
+      "pearson": 0.3097070864174376,
+      "spearman": 0.3267016008513346,
+      "abs_p": 0.3097070864174376
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "Turbidity_cm",
+      "pearson": -0.2709729128330311,
+      "spearman": -0.31824202391366846,
+      "abs_p": 0.2709729128330311
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "Ammonia_mgL",
+      "pearson": 0.2665895385829787,
+      "spearman": 0.4188546136558488,
+      "abs_p": 0.2665895385829787
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "Calcium_mgL",
+      "pearson": 0.16921464214700094,
+      "spearman": 0.00527197469385076,
+      "abs_p": 0.16921464214700094
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "Hardness_mgL",
+      "pearson": 0.10132190915252991,
+      "spearman": -0.011786323207339392,
+      "abs_p": 0.10132190915252991
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "Phosphorus_mgL",
+      "pearson": 0.09473280211191122,
+      "spearman": -0.0013666238817783742,
+      "abs_p": 0.09473280211191122
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "Temp",
+      "pearson": 0.09086409497874684,
+      "spearman": 0.01250077857165524,
+      "abs_p": 0.09086409497874684
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "CO2",
+      "pearson": 0.06424629638464119,
+      "spearman": 0.08837049424161735,
+      "abs_p": 0.06424629638464119
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "pH",
+      "pearson": -0.048110864349756734,
+      "spearman": -0.03972867631467235,
+      "abs_p": 0.048110864349756734
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "H2S_mgL",
+      "pearson": 0.03042208550482417,
+      "spearman": -0.2317677967320871,
+      "abs_p": 0.03042208550482417
+    },
+    {
+      "var1": "Water_Quality",
+      "var2": "Plankton_noL",
+      "pearson": 0.022970500513478074,
+      "spearman": -0.005871642576654282,
+      "abs_p": 0.022970500513478074
+    }
+  ],
+  "association": [
+    {
+      "variable": "BOD_mgL",
+      "H_KW": 1967.437193,
+      "p_value": 0.0,
+      "epsilon2": 0.457398,
+      "mutual_info": 0.623861
+    },
+    {
+      "variable": "Ammonia_mgL",
+      "H_KW": 1961.817969,
+      "p_value": 0.0,
+      "epsilon2": 0.45609,
+      "mutual_info": 0.703278
+    },
+    {
+      "variable": "H2S_mgL",
+      "H_KW": 1961.049551,
+      "p_value": 0.0,
+      "epsilon2": 0.455911,
+      "mutual_info": 0.923688
+    },
+    {
+      "variable": "DO_mgL",
+      "H_KW": 1932.13926,
+      "p_value": 0.0,
+      "epsilon2": 0.449183,
+      "mutual_info": 0.588325
+    },
+    {
+      "variable": "Nitrite_mgL",
+      "H_KW": 1928.906693,
+      "p_value": 0.0,
+      "epsilon2": 0.448431,
+      "mutual_info": 0.482079
+    },
+    {
+      "variable": "Turbidity_cm",
+      "H_KW": 1917.08945,
+      "p_value": 0.0,
+      "epsilon2": 0.445681,
+      "mutual_info": 0.472353
+    },
+    {
+      "variable": "Alkalinity_mgL",
+      "H_KW": 156.547909,
+      "p_value": 0.0,
+      "epsilon2": 0.035966,
+      "mutual_info": 0.369098
+    },
+    {
+      "variable": "CO2",
+      "H_KW": 45.014505,
+      "p_value": 0.0,
+      "epsilon2": 0.01001,
+      "mutual_info": 0.553583
+    },
+    {
+      "variable": "pH",
+      "H_KW": 7.046801,
+      "p_value": 0.029499,
+      "epsilon2": 0.001174,
+      "mutual_info": 0.574605
+    },
+    {
+      "variable": "Temp",
+      "H_KW": 0.672581,
+      "p_value": 0.714415,
+      "epsilon2": -0.000309,
+      "mutual_info": 0.475856
+    },
+    {
+      "variable": "Hardness_mgL",
+      "H_KW": 0.600408,
+      "p_value": 0.740667,
+      "epsilon2": -0.000326,
+      "mutual_info": 0.466959
+    },
+    {
+      "variable": "Plankton_noL",
+      "H_KW": 0.326732,
+      "p_value": 0.84928,
+      "epsilon2": -0.000389,
+      "mutual_info": 0.46968
+    },
+    {
+      "variable": "Calcium_mgL",
+      "H_KW": 0.179038,
+      "p_value": 0.914371,
+      "epsilon2": -0.000424,
+      "mutual_info": 0.456226
+    },
+    {
+      "variable": "Phosphorus_mgL",
+      "H_KW": 0.008857,
+      "p_value": 0.995581,
+      "epsilon2": -0.000463,
+      "mutual_info": 0.585094
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+nom_original,nom_nettoye,signification
+Temp,Temp,Température de l'eau (unité non précisée dans le fichier ; °C présumés d'après la source)
+Turbidity (cm),Turbidity_cm,Turbidité / transparence mesurée en cm (l'unité cm suggère une lecture au disque de Secchi)
+DO(mg/L),DO_mgL,Oxygène dissous (mg/L)
+BOD (mg/L),BOD_mgL,Demande biochimique en oxygène (mg/L)
+CO2,CO2,Dioxyde de carbone dissous (unité non précisée ; mg/L présumés)
+pH`,pH,Potentiel hydrogène (sans unité)
+Alkalinity (mg L-1 ),Alkalinity_mgL,Alcalinité totale (mg/L)
+Hardness (mg L-1 ),Hardness_mgL,Dureté totale (mg/L)
+Calcium (mg L-1 ),Calcium_mgL,Calcium (mg/L)
+Ammonia (mg L-1 ),Ammonia_mgL,Ammoniac (mg/L)
+Nitrite (mg L-1 ),Nitrite_mgL,Nitrite (mg/L)
+Phosphorus (mg L-1 ),Phosphorus_mgL,Phosphore (mg/L)
+H2S (mg L-1 ),H2S_mgL,Sulfure d'hydrogène (mg/L)
+Plankton (No. L-1),Plankton_noL,Plancton (nombre d'organismes par litre)
+Water Quality,Water_Quality,"Cible : classe de qualité de l'eau (0, 1, 2)"

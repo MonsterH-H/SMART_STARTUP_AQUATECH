@@ -1,0 +1,36 @@
+{
+  "log_loss": 0.05282064275503084,
+  "brier_multiclass_ovr": 0.00803046511627907,
+  "part_confiance_099": 0.6139534883720931,
+  "exactitude_si_confiance_099": 1.0,
+  "n_erreurs_test": 11,
+  "distances_test_train_min": 0.208314725026345,
+  "part_test_proche_train_d0_1": 0.0,
+  "mcnemar_rf_vs_dt": {
+    "rf_seul_correct": 58,
+    "dt_seul_correct": 3,
+    "p_value": 4.712033661496825e-12
+  },
+  "robustesse_bruit": [
+    {
+      "bruit_relatif": 0.0,
+      "f1_macro_test": 0.9873363728048007
+    },
+    {
+      "bruit_relatif": 0.01,
+      "f1_macro_test": 0.9667090435383452
+    },
+    {
+      "bruit_relatif": 0.02,
+      "f1_macro_test": 0.9338375010151592
+    },
+    {
+      "bruit_relatif": 0.05,
+      "f1_macro_test": 0.8254690980326956
+    },
+    {
+      "bruit_relatif": 0.1,
+      "f1_macro_test": 0.6659966296002081
+    }
+  ]
+}
