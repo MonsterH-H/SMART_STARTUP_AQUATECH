@@ -90,7 +90,7 @@ def summarize_final_model(models: dict, X_test, y_test, key: str | None = None) 
 
 
 def save_metrics(metrics: pd.DataFrame, name: str) -> None:
-    """Écrit un tableau de métriques dans results/metrics/ (CSV + JSON)."""
+    """Écrit un tableau de métriques dans results/regression/ (CSV + JSON)."""
     config.METRICS_DIR.mkdir(parents=True, exist_ok=True)
     metrics.to_csv(config.METRICS_DIR / f"{name}.csv")
     with open(config.METRICS_DIR / f"{name}.json", "w", encoding="utf-8") as f:

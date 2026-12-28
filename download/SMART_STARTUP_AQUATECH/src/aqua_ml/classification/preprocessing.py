@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from aqua_ml import config
+from aqua_ml.classification import config
 
 
 def prepare_features(record: dict[str, Any]) -> dict[str, float]:

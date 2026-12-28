@@ -1,6 +1,6 @@
 {
   "projet": "Smart Startup Aquatech — Partie I : Classification de la qualité de l'eau",
-  "genere_le": "2026-12-27 20:11 UTC",
+  "genere_le": "2026-12-28 01:23 UTC",
   "graine_aleatoire": 42,
   "sklearn_version": "1.5.2",
   "joblib_version": "1.5.3",
@@ -36,7 +36,7 @@
   },
   "avertissement_scientifique": "Modèle entraîné sur un jeu de données synthétique (Mendeley Data, DOI 10.17632/y78ty2g293.1, CC BY 4.0) : les métriques mesurent la reconstruction d'une règle de génération par plages et ne prouvent aucune performance terrain. Validation sur données réelles requise avant tout usage opérationnel (cf. rapport, question 21).",
   "statuts": {
-    "baseline": "Les cinq modèles officiels V0, entraînés sur (X_train, y_train) ; évaluation officielle sur le test (cf. results/metrics/model_metrics.csv).",
+    "baseline": "Les cinq modèles officiels V0, entraînés sur (X_train, y_train) ; évaluation officielle sur le test (cf. results/classification/model_metrics.csv).",
     "optimized": "Candidats issus du GridSearchCV V5 (résultats CV sur le train uniquement, cf. results/experiments/gridsearch_best_params.json) ; aucun n'a remplacé la baseline (décision V7).",
     "production": "Pipeline final retenu : RandomForest(100, random_state=42) — baseline officielle V0 (décision argumentée V7 : gain des candidats non significatif, parcimonie et interprétabilité)."
   },
@@ -348,7 +348,7 @@
         "Plankton_noL"
       ],
       "version_experimentale": "V7-final (identique à la baseline V0)",
-      "date_entrainement": "2026-12-27 20:11 UTC",
+      "date_entrainement": "2026-12-28 01:23 UTC",
       "performances_mesurees": {
         "accuracy_test": 0.9872093023255814,
         "precision_macro_test": 0.987295716558443,
@@ -375,7 +375,7 @@
           "moyenne": 0.9922,
           "ecart_type": 0.0052
         },
-        "source": "results/metrics/final_model_evaluation.json"
+        "source": "results/classification/final_model_evaluation.json"
       },
       "statut": "Pipeline final retenu, évalué une seule fois sur le test intact ; usage limité au prototype — validation terrain requise."
     }

@@ -3,7 +3,7 @@
 Reproduit le protocole du notebook (section 7.6 / 8.1) : métriques sur le jeu
 de test pour la baseline, validation croisée stratifiée à 5 plis sur le seul
 entraînement, et comparaison automatique aux métriques de référence
-consignées dans results/metrics/final_model_evaluation.json.
+consignées dans results/classification/final_model_evaluation.json.
 """
 
 from __future__ import annotations
@@ -21,13 +21,13 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 
-from aqua_ml import config
+from aqua_ml.classification import config
 
 
 def evaluate_on_test(models: dict, X_test, y_test) -> pd.DataFrame:
     """Métriques officielles de la baseline sur le jeu de test (n = 860).
 
-    Reprend exactement les colonnes de results/metrics/model_metrics.csv :
+    Reprend exactement les colonnes de results/classification/model_metrics.csv :
     accuracy_train, f1_macro_train, accuracy_test, precision_macro,
     recall_macro, f1_macro_test, ecart_acc_train_test.
     """
@@ -74,7 +74,7 @@ def confusion_of(estimator, X_test, y_test) -> np.ndarray:
 def check_against_reference(test_metrics: pd.DataFrame, tol: float = 1e-6) -> list[str]:
     """Compare les métriques calculées aux valeurs de référence du notebook.
 
-    Les valeurs de référence sont celles de results/metrics/model_metrics.csv
+    Les valeurs de référence sont celles de results/classification/model_metrics.csv
     (générées par le notebook, graine 42). Toute dérive > tol est signalée :
     elle signifie que le paquet s'écarte du protocole validé.
     """

@@ -8,7 +8,7 @@ Usage :
 Charge le jeu audité, applique la séparation imposée (test_size=0.2,
 random_state=42, stratify=y), entraîne les cinq modèles et calcule les
 métriques du test. Sert de validation croisée du notebook : les métriques
-doivent coïncider avec results/metrics/model_metrics.csv (tolérance 1e-6).
+doivent coïncider avec results/classification/model_metrics.csv (tolérance 1e-6).
 """
 
 from __future__ import annotations
