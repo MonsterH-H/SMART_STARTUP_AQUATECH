@@ -14,11 +14,11 @@ Projet de Machine Learning mené de bout en bout sur **trois activités indépen
 chacune avec son jeu de données, son notebook exécuté, son rapport PDF et ses tests :
 
 - **Partie I — Classification** (qualité de l'eau, 4 300 obs.) : cinq modèles imposés,
-  Random Forest retenue (F1 macro test 0,9873), API FastAPI et artefacts joblib ;
+  Random Forest retenue (F1 macro test 98,73 %), API FastAPI et artefacts joblib ;
 - **Partie II — Régression** (prix du poisson FishPrice, 2 281 obs.) : trois modèles
-  imposés, régression linéaire retenue (MAE 42,12 TL, R² 0,7007) ;
+  imposés, régression linéaire retenue (MAE 42,12 TL, R² 70,07 %) ;
 - **Partie III — Clustering** (bassins Pondsdata, 18 102 obs.) : K-Means k=3 imposé,
-  typologie sain/intermédiaire/dégradé (silhouette 0,4044), exercice théorique résolu.
+  typologie sain/intermédiaire/dégradé (coefficient de silhouette 0,404), exercice théorique résolu.
 
 Un **rapport final unique** (`rapport_final/rapport_final_aquatech.pdf`, 30 pages, conforme au
 template institutionnel de l'école : couverture UEA, sommaire à champs Word,
@@ -29,7 +29,7 @@ l'exécution réelle des notebooks (graine 42) et reste vérifiable dans
 
 > **Avertissement scientifique** — le jeu de données est **synthétique** (Mendeley Data,
 > DOI 10.17632/y78ty2g293.1, CC BY 4.0) : les excellentes métriques (accuracy test
-> 0,9872) mesurent la reconstruction d'une règle de génération par plages de seuils et
+> 98,72 %) mesurent la reconstruction d'une règle de génération par plages de seuils et
 > **ne prouvent aucune performance terrain**. L'API est un **prototype expérimental**,
 > pas un système validé pour des décisions d'exploitation aquacole (détails dans le
 > rapport, question 21, et l'annexe E).
@@ -118,38 +118,38 @@ défectueux (15 colonnes fusionnées en une colonne textuelle) : il a été reco
 Les trois activités sont **strictement séparées** : jeu de données, notebook, rapport,
 résultats et tests distincts.
 
-**Partie I — Classification de la qualité de l'eau** (jeu de 4 300 obs., rapport
-`rapport_final/classification.pdf`, 30 p.) :
+**Partie I — Classification de la qualité de l'eau** (jeu de 4 300 obs., documentation
+`docs/classification.md`, synthèse dans le rapport officiel) :
 
 | Indicateur | Valeur mesurée |
 |---|---|
 | Modèle retenu | **Random Forest baseline (100 arbres, `random_state=42`)** |
-| Accuracy test (n = 860) | **0,9872** |
-| F1 macro test | 0,9873 |
-| Rappel par classe | 0,989 / 0,993 / 0,980 |
-| CV 5 folds (F1 macro) | 0,9922 ± 0,0052 |
-| CV imbriquée (F1 macro) | 0,9928 ± 0,0044 |
-| Erreurs de test | 11, toutes à confiance < 0,99 |
+| Taux de bonnes prédictions (test, 860 obs.) | **98,72 %** |
+| Score F1 macro (test) | 98,73 % |
+| Rappel par classe | 98,90 % / 99,30 % / 98,00 % |
+| Validation croisée 5 plis (F1 macro) | 99,22 % ± 0,52 point |
+| Validation croisée imbriquée (F1 macro) | 99,28 % ± 0,44 point |
+| Erreurs de test | 11, toutes à confiance < 99 % |
 
-**Partie II — Régression du prix du poisson** (FishPrice, 2 281 obs., rapport
-`rapport_final/regression.pdf`, 17 p.) :
+**Partie II — Régression du prix du poisson** (FishPrice, 2 281 obs., documentation
+`docs/regression.md`, synthèse dans le rapport officiel) :
 
 | Indicateur | Valeur mesurée |
 |---|---|
 | Modèle retenu | **Régression linéaire (`fit_intercept=True`)** |
 | MAE test (n = 457) | **42,12 TL** (erreur médiane 35,6 TL ≈ 8,6 % du prix) |
 | RMSE test | 52,16 TL (p95 des erreurs : 102,4 TL) |
-| R² test | 0,7007 (CV 5 folds : 0,710 ± 0,023) |
+| Part de variance expliquée (R² test) | 70,07 % (validation croisée 5 plis : 70,97 % ± 2,31 points) |
 | Lecture métier | Prix ≈ **494 TL/kg** de poids + 1,95 TL/cm de longueur |
-| Verdict | Linéaire > arbre (0,6233) > KNN (0,5691) sur les trois métriques |
+| Verdict | Linéaire > arbre (62,33 %) > KNN (56,91 %) sur les trois métriques |
 
 **Partie III — Clustering des bassins** (Pondsdata, 18 102 obs. → 18 053 après audit,
-rapport `rapport_final/clustering.pdf`, 17 p.) :
+documentation `docs/clustering.md`, synthèse dans le rapport officiel) :
 
 | Indicateur | Valeur mesurée |
 |---|---|
 | Modèle | **K-Means (k=3, n_init=10, graine 42)**, 7 mesures standardisées |
-| Silhouette | **0,404** (structure réelle, frontières progressives ; k=2 : 0,565) |
+| Coefficient de silhouette | **0,404** (structure réelle, frontières progressives ; k=2 : 0,565) |
 | Inertie | 38 889,6 (espace standardisé) |
 | Profils | C1 sain 42,0 % (17,4 °C, OD 7,7) ; C2 intermédiaire 36,5 % ; C0 dégradé 21,5 % (34 °C, OD 3,1) |
 | Atypiques | 181 relevés (99ᵉ centile de distance, tous cluster 0) — des transitions à surveiller |
@@ -160,7 +160,7 @@ de déploiement et les limites communes.
 | Vérification manuelle vs scikit-learn | écart **exactement nul** |
 
 Le modèle retenu est celui qu'impose le cahier pédagogique — décision argumentée : le
-meilleur candidat alternatif (HistGradientBoosting, CV 0,9960) n'apporte aucun gain
+meilleur candidat alternatif (HistGradientBoosting, CV 99,60 %) n'apporte aucun gain
 statistiquement significatif (Wilcoxon apparié p = 0,0625), et la baseline est plus
 parcimonieuse et interprétable. Les six variables les plus influentes : H2S, DBO, oxygène
 dissous, turbidité, nitrite, ammoniac.
@@ -215,12 +215,14 @@ SMART_STARTUP_AQUATECH/
 │   └── experiments/                        # journaux d'expérimentation V0–V7, gridsearch (I),
 │                                           # exploration k (III)
 ├── references/bibliographie.md             # références IEEE vérifiables
+├── docs/                                   # documentation interne du projet
+│   ├── classification.md / regression.md / clustering.md    # dossiers par activité
 ├── rapport_final/                          # dossier unique du rapport académique
 │   ├── rapport_final_aquatech.pdf          # LIVRABLE OFFICIEL — template école, 3 activités
 │   ├── rapport_final_aquatech.docx         # version modifiable du livrable officiel
+│   ├── rapport_final_aquatech.md           # source éditable du rapport
 │   ├── matrice_conformite.csv              # consigne × activité × preuve × statut
-│   ├── classification.md / regression.md / clustering.md    # sources de travail (21+7+11 questions)
-│   └── consolide.md                        # synthèse de travail (source interne)
+│   └── controle_scientifique.json          # journal des vérifications chiffre par chiffre
 ├── requirements.txt
 ├── README.md                               # ce fichier
 └── LICENSE                                  # MIT (code) — données sources CC BY 4.0

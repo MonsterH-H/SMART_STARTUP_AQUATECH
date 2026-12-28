@@ -1,0 +1,512 @@
+# DIRECTIVE FINALE — REPRISE INTÉGRALE ET FINALISATION PROFESSIONNELLE DU RAPPORT SMART_STARTUP_AQUATECH
+
+Je demande une véritable reprise éditoriale, scientifique et documentaire du rapport académique SMART_STARTUP_AQUATECH. Le travail actuellement produit présente trop de défauts pour être considéré comme un rapport final de niveau ingénieur. Je ne souhaite plus une succession de petites corrections ponctuelles : je veux que tu prennes en charge une révision globale et approfondie, jusqu'à obtenir un document réellement abouti.
+
+## 1. Tu dois raisonner comme une équipe éditoriale et scientifique, pas comme un exécutant mécanique
+
+Tu disposes d'une marge de décision pour organiser, restructurer, reformuler, compléter et améliorer le rapport.
+
+Ne te contente pas de suivre littéralement les exemples ou les intitulés du template. Le template institutionnel constitue une référence pour l'identité visuelle, la présentation et la structure générale. Il ne représente pas une limite à la qualité académique du document.
+
+Un rapport scientifique digne de ce nom doit respecter les bonnes pratiques de rédaction, même lorsque certains éléments ne sont pas explicitement prévus dans le template : titres et numérotation des tableaux et figures, légendes, unités, sources, renvois dans le texte, transitions, justification des choix, interprétation des résultats, bibliographie cohérente, etc.
+
+Tu dois donc combiner :
+- Les exigences pédagogiques et méthodologiques de l'établissement.
+- L'identité visuelle et les règles de présentation du template officiel.
+- Les bonnes pratiques de rédaction scientifique et technique.
+- Les compétences apportées par les skills de recherche, de rédaction académique, de révision et de conception documentaire déjà sélectionnés.
+- Ton propre jugement critique pour identifier et corriger les insuffisances.
+
+## 2. Le rapport doit être rédigé du point de vue du groupe d'étudiants
+
+C'est un travail académique collectif réalisé par un groupe d'étudiants. Le document doit donc adopter naturellement la posture de ses auteurs.
+
+Utilise une rédaction institutionnelle, fluide et cohérente :
+- « Nous avons réalisé… »
+- « Notre démarche consiste à… »
+- « Les résultats obtenus montrent… »
+- « Nous avons retenu cette approche en raison de… »
+
+Évite les formulations qui donnent l'impression qu'un consultant externe présente une solution à un client, qu'un agent IA décrit son propre travail ou qu'un document est artificiellement valorisé pour son destinataire.
+
+Ne parle jamais du rapport comme d'un produit que tu aurais conçu pour quelqu'un. Ne t'adresse pas au lecteur comme à un client. Le document doit être directement rédigé comme le travail des étudiants qui présentent et défendent leur propre démarche.
+
+Cette posture ne doit toutefois conduire à inventer aucune expérience, action, décision ou compétence qui ne soit pas attestée par les sources du projet.
+
+## 3. Reprendre le fond avant de corriger la forme
+
+Avant toute mise en page définitive, réévalue le contenu scientifique dans son ensemble.
+
+Vérifie notamment :
+- La cohérence entre les objectifs, les données, les méthodes, les expérimentations et les résultats.
+- La conformité de chacune des trois activités : classification, régression et clustering.
+- La présence des éléments pédagogiques obligatoires.
+- La justification des choix méthodologiques et techniques.
+- La pertinence des indicateurs d'évaluation et leur interprétation.
+- La cohérence entre les résultats chiffrés, les tableaux, les figures et les conclusions.
+- La pertinence des comparaisons entre modèles.
+- Les limites réelles des expérimentations et la portée des conclusions.
+- La cohérence entre les différentes parties et la discussion générale.
+
+Toute affirmation importante doit être justifiée par une donnée, une expérience, une référence vérifiable ou un raisonnement explicite.
+
+Si une explication manque, complète-la à partir des éléments réellement disponibles. Si une information ne peut pas être vérifiée, signale la limite au lieu de l'inventer.
+
+## 4. Améliorer réellement la rédaction
+
+La rédaction doit être naturelle, précise, pédagogique et digne d'un rapport d'ingénierie.
+
+Élimine :
+- Les phrases artificielles et les formulations génériques.
+- Les paragraphes qui répètent les mêmes informations.
+- Les explications qui ressemblent à des commentaires de notebook.
+- Les tableaux bruts sans contextualisation.
+- Les listes techniques placées sans justification.
+- Les conclusions qui se contentent de répéter les métriques.
+- Les questions pédagogiques recopiées mécaniquement comme titres de sections.
+- Les passages qui donnent l'impression d'un assemblage automatique de documents indépendants.
+
+Chaque section doit avoir une fonction claire, développer une idée et contribuer à la démonstration générale.
+
+Les résultats doivent être expliqués : ce qu'ils signifient, pourquoi ils sont pertinents, ce qu'ils permettent de conclure et quelles limites ils présentent.
+
+Les indicateurs exprimés en proportions doivent être présentés en pourcentages lorsque cela est mathématiquement pertinent, avec une précision homogène. Les autres grandeurs conservent leurs unités et leur nature statistique.
+
+## 5. Reprendre intégralement les tableaux et les figures
+
+C'est une exigence non négociable.
+
+Chaque tableau doit disposer :
+- D'un numéro unique et cohérent.
+- D'un titre précis et informatif.
+- D'en-têtes compréhensibles.
+- D'unités explicites lorsque nécessaire.
+- D'une source lorsque le contenu provient d'une source externe ou d'un traitement identifiable.
+- D'un renvoi et d'une explication dans le texte.
+
+Chaque figure doit disposer :
+- D'un numéro unique et cohérent.
+- D'une légende ou d'un titre descriptif.
+- D'une présentation lisible et professionnelle.
+- De noms d'axes, d'unités et de catégories compréhensibles.
+- D'une source ou d'une indication de provenance lorsque nécessaire.
+- D'un renvoi dans le texte et d'une interprétation.
+
+Ne considère pas qu'une figure est correctement présentée simplement parce qu'elle apparaît dans le document. Le lecteur doit comprendre immédiatement ce qu'elle représente et pourquoi elle est présentée.
+
+Les tableaux et figures doivent être numérotés de manière cohérente dans tout le document, selon une convention adaptée au template et aux bonnes pratiques académiques. Les légendes doivent rester cohérentes avec les renvois du texte et les listes automatiques.
+
+Ne crée pas de figures décoratives. Ne conserve que les éléments qui apportent une véritable valeur scientifique ou pédagogique.
+
+## 6. Respecter intelligemment le template institutionnel
+
+Reprends le template officiel et examine concrètement son identité visuelle : couverture, polices, couleurs, marges, styles de titres, hiérarchie des sections, pagination, en-têtes, pieds de page, tableaux et sommaire.
+
+Respecte cette identité sans reproduire aveuglément ses éventuelles omissions.
+
+Le template est un guide institutionnel, pas une excuse pour négliger les bonnes pratiques. Si les titres de figures, les légendes, les numérotations ou les renvois ne sont pas explicitement illustrés dans le modèle, tu dois tout de même les intégrer correctement.
+
+N'invente pas une nouvelle identité graphique. Améliore la qualité du document dans le cadre visuel existant.
+
+## 7. Assurer une cohérence éditoriale sur tout le document
+
+Le rapport doit être pensé comme un seul travail académique collectif, et non comme trois rapports indépendants assemblés.
+
+Assure une continuité entre :
+- La couverture et les informations institutionnelles.
+- Le résumé et les mots-clés.
+- Le sommaire.
+- L'introduction générale.
+- Les trois activités.
+- La discussion générale.
+- La conclusion générale.
+- Les références bibliographiques.
+- Les annexes.
+
+Évite les répétitions entre les résumés, introductions, conclusions et discussions. Les transitions doivent être naturelles et expliquer la progression du travail.
+
+Vérifie également les titres, les niveaux de sections, les numéros de pages, les renvois internes et les champs automatiques Word.
+
+## 8. Contrôle scientifique, documentaire et visuel indépendant
+
+Ne valide jamais ton propre travail uniquement parce que la génération du document s'est terminée sans erreur.
+
+Effectue une véritable relecture critique en adoptant successivement les perspectives suivantes :
+
+1. **Enseignant évaluateur :** les exigences pédagogiques sont-elles satisfaites ? Le travail est-il suffisamment justifié ?
+2. **Spécialiste Data Science :** les méthodes, résultats et interprétations sont-ils scientifiquement corrects ?
+3. **Lecteur non technique :** comprend-on les objectifs, les démarches et les résultats sans devoir déchiffrer du jargon ?
+4. **Correcteur académique :** le texte est-il naturel, cohérent, précis et correctement structuré ?
+5. **Responsable éditorial :** le document est-il élégant, homogène et conforme au template ?
+6. **Jury d'ingénierie :** les choix sont-ils défendables et les limites reconnues ?
+
+Rends ensuite les fichiers Word et PDF en pages images pour examiner visuellement le document. Contrôle notamment :
+- Les tableaux coupés ou mal alignés.
+- Les figures sans titre ou mal positionnées.
+- Les pages presque vides.
+- Les titres isolés en bas de page.
+- Les sauts de page incohérents.
+- Les problèmes de pagination.
+- Les tableaux trop denses.
+- Les polices et tailles incohérentes.
+- Les erreurs dans le sommaire et les listes de figures et tableaux.
+
+Corrige les défauts détectés et recommence le contrôle.
+
+## 9. Liberté d'exécution, mais aucune liberté sur la qualité
+
+Ne me demande pas de valider chaque petite décision éditoriale. Tu es chargé de prendre les décisions raisonnables et professionnelles nécessaires à la finalisation.
+
+Ne passe pas ton temps à produire des diagnostics successifs, des propositions de corrections ou des listes de problèmes sans les résoudre. Travaille directement sur les fichiers et les sources concernés.
+
+Préserve les données, scripts, notebooks, expériences, résultats et preuves scientifiques. Ne modifie jamais les résultats pour rendre le document plus convaincant. Respecte la stratégie Git et les règles de sauvegarde déjà établies. Ne réalise aucune opération destructive sans vérification préalable.
+
+Si une information essentielle manque, identifie précisément le blocage et poursuis les autres travaux possibles.
+
+## 10. Critère de livraison
+
+Le travail ne sera considéré comme terminé que lorsque :
+
+- Le fond scientifique est cohérent et défendable.
+- Les trois activités répondent aux exigences pédagogiques.
+- La rédaction est naturelle et correspond à la posture d'un groupe d'étudiants.
+- Les tableaux et figures sont tous correctement numérotés, titrés, référencés et interprétés.
+- Les pourcentages, unités et valeurs sont correctement présentés.
+- Le document respecte l'identité visuelle du template.
+- Le sommaire, les listes de figures et tableaux et les renvois sont corrects.
+- Le Word est entièrement éditable.
+- Le PDF correspond fidèlement au Word.
+- Le rendu de toutes les pages a été contrôlé visuellement.
+- Les fichiers obsolètes et les anciennes versions inutiles ont été traités conformément aux consignes de nettoyage du dépôt.
+- Les modifications et livrables sont sauvegardés et poussés sur la branche de travail conformément à la stratégie Git établie.
+
+**Je ne veux pas recevoir un document simplement généré, ni une nouvelle liste de recommandations. Je veux un véritable travail de finalisation, avec une exigence de qualité élevée, une réflexion éditoriale autonome et une vérification effective de chaque élément.**
+
+Prends les initiatives nécessaires, corrige ce qui doit l'être, restructure ce qui manque de cohérence et ne t'arrête pas à une conformité superficielle. Le résultat doit être un rapport académique sérieux, harmonieux, professionnel et digne d'une soutenance de fin d'études.
+
+# ORDRE FINAL D'EXÉCUTION — LIVRAISON D'UN RAPPORT ACADÉMIQUE DÉFINITIF | SMART_STARTUP_AQUATECH
+
+Je veux maintenant que tu réalises le travail de finalisation jusqu'à son terme. Il ne s'agit plus de proposer des améliorations, de produire un diagnostic ou de générer un document provisoire. Il faut livrer un véritable rapport académique, prêt à être remis à l'établissement.
+
+**Mon objectif est simple : je dois uniquement avoir à ajouter les noms des membres du groupe et les éventuelles informations administratives manquantes. Tout le reste doit être terminé, vérifié et professionnel.**
+
+## 1. Mobilise les compétences spécialisées avant de travailler
+
+Charge et exploite effectivement les skills pertinents disponibles pour :
+- La rédaction scientifique et académique.
+- La structuration de rapports universitaires et techniques.
+- L'analyse statistique et la présentation des résultats.
+- La révision éditoriale et l'amélioration de la qualité rédactionnelle.
+- La conception et la mise en page de documents Word et PDF.
+- La vérification bibliographique et la critique scientifique.
+
+Examine les skills déjà installés et les ressources spécialisées identifiées précédemment. Lis leurs instructions et leurs références utiles. Réutilise les compétences disponibles au lieu de multiplier inutilement les installations.
+
+Ne consomme pas des crédits à répétition pour des recherches qui n'apportent rien au résultat. Privilégie les outils gratuits, locaux et déjà disponibles. N'utilise aucun service payant, abonnement ou crédit externe sans autorisation.
+
+Il ne suffit pas de déclarer que ces compétences sont mobilisées : applique concrètement leurs méthodes au document.
+
+## 2. Le template et les documents pédagogiques constituent le cadre directeur
+
+Examine intégralement le template officiel ainsi que les documents pédagogiques et méthodologiques.
+
+Le template doit guider :
+- La structure générale du rapport.
+- L'organisation et la progression des différentes parties.
+- Les contenus attendus dans chaque section.
+- La hiérarchie des titres.
+- L'identité visuelle institutionnelle.
+- La couverture, les polices, les couleurs, les marges et les styles.
+
+Les documents pédagogiques déterminent les objectifs, les étapes méthodologiques, les exercices, les questions et les résultats attendus.
+
+Tu dois respecter ces exigences sans les interpréter superficiellement.
+
+Cependant, le template est un guide institutionnel, pas une liste exhaustive des bonnes pratiques scientifiques. Complète ce qui est nécessaire à la qualité académique : numérotation des tableaux et figures, légendes, sources, renvois, listes automatiques, bibliographie structurée, transitions et justifications.
+
+**Ne transforme pas le rapport en document différent de celui demandé par l'établissement. Ne supprime aucune exigence pédagogique sous prétexte d'améliorer la présentation.**
+
+## 3. Rédige comme les véritables auteurs du travail
+
+Le rapport est celui d'un groupe d'étudiants en ingénierie.
+
+Adopte une voix académique collective, naturelle et cohérente, comme si les étudiants présentaient leur propre travail devant leur jury.
+
+Utilise une rédaction fluide et précise, avec « nous » lorsque cela est approprié.
+
+Évite absolument :
+- Les formulations d'assistant virtuel.
+- Les commentaires sur la génération du document.
+- Les formulations commerciales ou promotionnelles.
+- Les expressions artificielles et excessivement emphatiques.
+- Les répétitions et les paragraphes de remplissage.
+- Les traces de prompts, instructions internes et notes de travail.
+- Les formulations qui présentent le document comme un travail réalisé par une intelligence artificielle.
+
+Le rapport ne doit contenir aucune mention éditoriale inutile relative à l'utilisation d'une IA. Respecte toutefois toute obligation institutionnelle explicite de déclaration, sans inventer de déclaration ni falsifier les conditions de réalisation du travail.
+
+Ne fabrique aucune expérience, compétence, référence ou intervention humaine.
+
+## 4. Exige une véritable qualité scientifique
+
+Chaque partie doit être suffisamment développée, justifiée et cohérente.
+
+Pour les trois activités — classification, régression et clustering — assure-toi que le lecteur comprend :
+- Le problème étudié et son intérêt.
+- Les données et les variables utilisées.
+- Les étapes de préparation des données.
+- Les choix méthodologiques et leur justification.
+- Les modèles et paramètres réellement expérimentés.
+- Les méthodes d'évaluation.
+- Les résultats obtenus et leur interprétation.
+- Les limites des approches.
+- Les conclusions que les résultats permettent réellement de tirer.
+
+Ne présente pas des métriques sans les expliquer. Ne confonds pas performance expérimentale et performance en situation réelle. Vérifie les résultats dans les sources du projet avant de les utiliser.
+
+La discussion générale doit mettre en relation les trois activités, sans répéter simplement leurs conclusions.
+
+## 5. Produis un document éditorialement abouti
+
+Je ne veux plus de sommaire approximatif, de tableaux sans titres, de figures sans légendes ou de pages assemblées sans cohérence.
+
+Vérifie et finalise notamment :
+
+- Une couverture institutionnelle soignée, avec des emplacements propres pour les noms manquants.
+- Un résumé et un abstract réellement représentatifs du travail.
+- Des mots-clés pertinents.
+- Un sommaire automatique, hiérarchisé et correctement paginé.
+- Une structure de titres cohérente et uniforme.
+- Une numérotation continue et correcte des tableaux et figures.
+- Des titres descriptifs pour tous les tableaux et figures.
+- Une liste des tableaux et une liste des figures lorsque pertinentes.
+- Des renvois corrects dans le corps du texte.
+- Des unités, pourcentages et valeurs correctement présentés.
+- Des références bibliographiques vérifiables et homogènes.
+- Des annexes utiles, correctement annoncées et référencées.
+- Des en-têtes, pieds de page et numéros de pages cohérents.
+
+Chaque tableau et chaque figure doit avoir une fonction précise dans la démonstration. Aucun élément ne doit être laissé sans explication.
+
+Le sommaire et les autres champs Word doivent être actualisés. Ne laisse pas dans le document des instructions destinées à l'utilisateur, comme « clic droit pour mettre à jour le sommaire ».
+
+## 6. Fais preuve d'autonomie éditoriale
+
+Tu peux décider de la meilleure manière de reformuler, réorganiser et améliorer les sections, tant que tu respectes les exigences pédagogiques et l'identité institutionnelle.
+
+Ne me demande pas de valider chaque choix de rédaction ou de mise en page.
+
+Ne t'arrête pas à la première version générée. Relis, compare, corrige et améliore jusqu'à obtenir un résultat satisfaisant.
+
+Ne m'envoie pas une succession de diagnostics et de propositions. Les problèmes identifiés doivent être corrigés directement lorsque les sources permettent de le faire.
+
+## 7. Vérification finale obligatoire
+
+Avant la livraison :
+
+1. Vérifie le contenu scientifique et pédagogique de toutes les parties.
+2. Vérifie la cohérence entre les textes, les chiffres, les tableaux et les figures.
+3. Vérifie l'ensemble des titres, légendes, numérotations et renvois.
+4. Actualise le sommaire et les listes automatiques.
+5. Génère le Word définitif.
+6. Génère le PDF correspondant.
+7. Convertis les pages en images et inspecte visuellement l'intégralité des deux documents.
+8. Corrige les problèmes de pagination, de mise en page, de tableaux, de figures et de typographie.
+9. Vérifie que le PDF correspond au Word et que le Word reste éditable.
+10. Vérifie que les fichiers livrés sont bien les dernières versions.
+
+Préserve les sources scientifiques, les scripts, les notebooks, les données et les preuves expérimentales. Respecte les règles Git et de sauvegarde déjà établies.
+
+## 8. Définition de la livraison
+
+Le travail est terminé lorsque je dispose de :
+
+- Un rapport Word définitif et modifiable.
+- Un PDF définitif correspondant exactement au Word.
+- Un document cohérent, correctement structuré, paginé et présenté.
+- Un rapport conforme au template et à toutes les exigences pédagogiques.
+- Une rédaction académique naturelle, collective, rigoureuse et défendable devant un jury.
+- Des tableaux et figures correctement titrés, numérotés et interprétés.
+- Aucun brouillon, commentaire interne, placeholder rédactionnel ou ancienne version présenté comme livrable final.
+
+Les seuls éléments qui peuvent rester à compléter sont les informations personnelles ou administratives que tu ne peux pas connaître, notamment les noms des membres du groupe.
+
+À la fin, indique uniquement les livrables effectivement produits, leurs chemins exacts, la branche et le commit de sauvegarde, les contrôles réellement effectués et les éventuels blocages qui empêchent une finalisation complète.
+
+**Je ne veux plus devoir revenir pour corriger les mêmes défauts. Prends la responsabilité de la qualité finale. Travaille avec discernement, exploite les compétences spécialisées disponibles et livre un document qui puisse réellement être remis à l'établissement.**
+
+# EXIGENCE ABSOLUE — REVUE CRITIQUE MULTI-AGENTS, CONTRE-EXPERTISE ET VALIDATION AVANT LIVRAISON
+
+La génération du rapport ne constitue pas une finalisation. Un document ne peut être considéré comme terminé que lorsqu'il a été relu, critiqué, confronté à plusieurs expertises indépendantes, corrigé et soumis à une nouvelle vérification.
+
+Je ne veux pas recevoir une première version que je devrai moi-même auditer et améliorer. Je veux recevoir directement une version ayant déjà subi un véritable processus de contrôle qualité.
+
+## 1. Constituer une équipe de revue indépendante
+
+Mobilise plusieurs agents ou rôles spécialisés, en fonction des outils et des compétences réellement disponibles. Ils ne doivent pas tous adopter le même point de vue.
+
+Organise au minimum les expertises suivantes :
+
+**Agent 1 — Expert scientifique et pédagogique**
+- Vérifie la conformité aux consignes de l'établissement.
+- Examine la pertinence des démarches suivies pour les trois activités.
+- Vérifie que les exercices, objectifs et résultats attendus sont correctement traités.
+- Identifie les omissions et les explications insuffisantes.
+
+**Agent 2 — Expert Data Science et statistiques**
+- Contrôle les méthodes, les données, les métriques et les résultats.
+- Vérifie la cohérence entre les expérimentations et les conclusions.
+- Recherche les erreurs de raisonnement, les biais, les risques de fuite de données et les interprétations abusives.
+- Évalue si les choix techniques sont correctement justifiés.
+
+**Agent 3 — Enseignant-chercheur et membre de jury**
+- Évalue le document avec l'exigence d'un professeur qui découvre le travail.
+- Vérifie la profondeur des analyses et la qualité de l'argumentation.
+- Repère les affirmations non démontrées, les transitions faibles et les contradictions.
+- Identifie les questions difficiles qu'un jury pourrait poser.
+
+**Agent 4 — Expert en rédaction scientifique**
+- Évalue la qualité du français, la fluidité et la précision.
+- Vérifie la cohérence des termes scientifiques.
+- Détecte les répétitions, les formulations artificielles et les paragraphes sans valeur ajoutée.
+- Vérifie que le rapport est rédigé comme un véritable travail collectif d'étudiants.
+
+**Agent 5 — Expert éditorial et documentaire**
+- Vérifie le respect du template institutionnel.
+- Contrôle le sommaire, les titres, les niveaux de sections, les tableaux, les figures, les légendes, les listes et la pagination.
+- Examine la bibliographie, les citations, les renvois et les annexes.
+- Évalue la qualité visuelle et la cohérence de l'ensemble.
+
+**Agent 6 — Auditeur indépendant final**
+- Ne participe pas à la rédaction initiale.
+- Examine la version corrigée avec un regard critique.
+- Recherche les défauts qui auraient échappé aux autres agents.
+- Vérifie que les corrections ont réellement résolu les problèmes identifiés.
+
+Si l'environnement ne permet pas d'exécuter plusieurs agents simultanément, organise ces expertises en interventions distinctes et successives. Ne prétends jamais avoir mobilisé des agents indépendants si tu as simplement effectué une seule relecture.
+
+## 2. Organiser une véritable confrontation critique
+
+Chaque expert doit examiner le même document et produire ses propres observations avant la synthèse finale.
+
+Les critiques doivent être concrètes et argumentées, et non se limiter à des appréciations comme « bon travail », « document satisfaisant » ou « rédaction correcte ».
+
+Pour chaque problème identifié, préciser :
+- La partie, la page ou l'élément concerné.
+- Le défaut constaté.
+- Pourquoi ce défaut nuit à la qualité scientifique, pédagogique ou éditoriale.
+- Son niveau de gravité.
+- La correction attendue.
+
+Les agents doivent pouvoir contredire les choix du rédacteur initial. Ils ne doivent pas chercher à justifier systématiquement le travail déjà produit.
+
+## 3. Contrôler particulièrement la cohérence globale
+
+La revue doit aller au-delà de la correction orthographique.
+
+Vérifie notamment :
+
+- Les objectifs annoncés correspondent-ils réellement au travail réalisé ?
+- Chaque méthode est-elle justifiée par le problème étudié ?
+- Les données utilisées permettent-elles de répondre aux objectifs ?
+- Les résultats annoncés sont-ils retrouvables dans les sources ?
+- Les tableaux et figures soutiennent-ils réellement les interprétations ?
+- Les interprétations conduisent-elles logiquement aux conclusions ?
+- Les limites sont-elles reconnues ?
+- Les trois activités s'intègrent-elles naturellement dans un même rapport ?
+- Les transitions entre les parties sont-elles cohérentes ?
+- Les références bibliographiques soutiennent-elles réellement les affirmations auxquelles elles sont associées ?
+- Existe-t-il des contradictions entre le résumé, les résultats, la discussion et la conclusion ?
+- Le document est-il compréhensible pour un lecteur qui n'a pas participé aux expérimentations ?
+
+Vérifie également les liens logiques entre les sections : une conclusion ne doit pas introduire un résultat jamais présenté, une figure ne doit pas apparaître sans être annoncée et un choix méthodologique important ne doit pas rester sans justification.
+
+## 4. Imposer une boucle de correction et de contre-expertise
+
+Le processus doit obligatoirement suivre cette séquence :
+
+1. Produire une version de travail complète.
+2. Soumettre cette version aux différents experts.
+3. Consolider les critiques dans un registre de problèmes.
+4. Classer les problèmes selon leur gravité.
+5. Corriger directement les défauts identifiés.
+6. Vérifier que les corrections n'ont pas introduit de nouvelles incohérences.
+7. Soumettre la nouvelle version aux agents critiques.
+8. Faire intervenir l'auditeur indépendant sur la version corrigée.
+9. Recommencer si des défauts importants subsistent.
+10. Effectuer le contrôle final du Word et du PDF.
+
+Ne considère pas qu'un problème est résolu simplement parce qu'un paragraphe a été reformulé. Vérifie que le raisonnement est maintenant juste, que les preuves sont présentes et que les autres parties du document restent cohérentes.
+
+## 5. Définir des critères de validation exigeants
+
+Aucune livraison définitive si l'un des points suivants subsiste :
+
+- Erreur scientifique ou statistique importante.
+- Résultat non vérifiable ou contradictoire.
+- Exigence pédagogique obligatoire non satisfaite.
+- Choix méthodologique important non justifié.
+- Conclusion disproportionnée par rapport aux résultats.
+- Référence bibliographique douteuse ou inventée.
+- Tableau ou figure sans identification correcte.
+- Sommaire ou pagination défectueux.
+- Incohérence majeure entre les différentes parties.
+- Défaut visuel compromettant la lecture.
+- Trace de brouillon, commentaire interne ou formulation artificielle.
+
+Les problèmes mineurs doivent également être corrigés lorsqu'ils peuvent l'être. Les limites impossibles à résoudre faute de données ou de documents doivent être clairement identifiées, sans être dissimulées.
+
+## 6. Ne pas confondre validation interne et perfection absolue
+
+L'objectif est d'obtenir un travail rigoureux, cohérent et défendable, pas de fabriquer artificiellement une perfection.
+
+Si une faiblesse provient des données ou des expérimentations elles-mêmes, ne la masque pas par une belle rédaction. Présente-la correctement, explique ses conséquences et adapte les conclusions.
+
+Les agents doivent privilégier la vérité scientifique à la valorisation artificielle du projet.
+
+## 7. Livrer uniquement après validation
+
+Le rapport final doit avoir subi :
+- Une revue pédagogique.
+- Une revue scientifique et statistique.
+- Une revue critique de type jury.
+- Une révision rédactionnelle.
+- Une revue éditoriale et documentaire.
+- Une contre-expertise finale indépendante.
+- Une inspection visuelle complète des fichiers Word et PDF.
+
+À la fin, conserve un compte rendu interne de la revue : critiques formulées, corrections apportées, problèmes résolus et éventuelles limites restantes.
+
+Je ne demande pas de recevoir toutes les versions intermédiaires ni les longues discussions entre agents. Je demande que ce travail soit réellement effectué avant de me transmettre le résultat.
+
+**RÈGLE FINALE : tu ne dois jamais me renvoyer un document simplement parce qu'il a été généré. Tu dois me le renvoyer parce qu'il a été examiné, contesté, corrigé, vérifié et jugé suffisamment solide pour être présenté à un jury académique.**
+
+Prends en charge l'ensemble du processus de manière autonome. Ne me transfère pas ton travail de contrôle qualité.
+
+## 8. SAUVEGARDE GIT ET PUSH OBLIGATOIRE — NE PAS S'ARRÊTER AU TRAVAIL LOCAL
+
+Le travail doit être sauvegardé sur le dépôt GitHub distant. Une réalisation conservée uniquement dans le sandbox ou dans l'environnement local n'est pas considérée comme livrée.
+
+- Vérifie le dépôt, la branche active, le HEAD, le statut Git et le dépôt distant avant toute modification.
+- Travaille sur une branche dédiée à la finalisation du rapport, en préservant l'historique existant.
+- Effectue des commits cohérents après les étapes importantes et vérifiées.
+- Ne pousse jamais des documents incomplets en les présentant comme définitifs.
+- Une fois le rapport, les contrôles et les corrections terminés, effectue le commit final et pousse les modifications sur la branche de travail.
+- Vérifie explicitement que le commit final est bien présent sur GitHub.
+- Ne fais aucun push forcé, ne réinitialise pas l'historique et ne supprime pas de travail existant.
+- Si le push échoue, diagnostique et résous le problème sans perdre les modifications locales.
+
+**Livraison finale obligatoire :**
+1. Rapport Word définitif.
+2. Rapport PDF définitif.
+3. Documentation interne utile et sources nécessaires à la reproductibilité.
+4. Branche Git utilisée.
+5. Hash du commit final.
+6. Confirmation vérifiée de la présence du commit sur le dépôt distant.
+7. Chemins exacts des fichiers livrés.
+
+Ne déclare jamais le travail terminé tant que le push distant n'a pas été vérifié. Si un blocage technique empêche le push, indique-le explicitement et conserve toutes les modifications localement.
+
+corrigeles pb des acces et autres vraimen haute gamme readme avec les image celle les scha et autre le template est là
+
+et tu push

@@ -161,7 +161,7 @@ function heading(text, level, opts = {}) {
 
 function renderBlocks(liste) {
   const out = [];
-  let inBiblio = false;
+  let inBiblio = false, inAnnexes = false;
   const titresPartie = {
     "I. Classification": ["I", "CLASSIFICATION"],
     "I. Classification (suite)": null,
@@ -183,11 +183,12 @@ function renderBlocks(liste) {
       continue;
     }
     if (b.type === "h1") {
-      inBiblio = b.text === "Références bibliographiques";
+      inAnnexes = b.text === "Annexes" || (inAnnexes && b.text !== "Références bibliographiques");
+      inBiblio = b.text === "Références bibliographiques" || inAnnexes;
       out.push(heading(b.text, 1, { para: b.text === "Introduction générale" ? { pageBreakBefore: true } : {} }));
       continue;
     }
-    if (b.type === "h2") { out.push(heading(b.text, 2)); continue; }
+    if (b.type === "h2") { out.push(heading(b.text, 2, { para: (inBiblio || inAnnexes) ? { keepNext: true, keepLines: true, spacing: { before: 60, after: 32, line: 240 } } : {} })); continue; }
     if (b.type === "h3") { out.push(heading(b.text, 3)); continue; }
     if (b.type === "note") {
       out.push(new Paragraph({
@@ -204,7 +205,7 @@ function renderBlocks(liste) {
           if (k < arr.length - 1) runs.push(new TextRun({ break: 1 }));
           return runs;
         }),
-        spacing: { before: 60, after: 120, line: 220 },
+        spacing: { before: 40, after: 80, line: 200 },
         border: {
           left: { style: BorderStyle.SINGLE, size: 10, color: VIOLET, space: 8 },
           top: { style: BorderStyle.SINGLE, size: 2, color: "CCCCCC", space: 4 },
@@ -231,7 +232,7 @@ function renderBlocks(liste) {
         out.push(new Paragraph({ children: [new TextRun({ text: "[figure manquante : " + b.src + "]", font: CFONT, size: 18, color: "AA0000" })], alignment: AlignmentType.CENTER }));
       }
       out.push(new Paragraph({
-        alignment: AlignmentType.CENTER, spacing: { after: 100 },
+        alignment: AlignmentType.CENTER, spacing: { after: 80 },
         children: [new TextRun({ text: `Figure ${rel} — ${b.caption}`, font: HFONT, size: 18, italics: true, color: GRIS })],
       }));
       continue;
@@ -240,14 +241,14 @@ function renderBlocks(liste) {
       const rel = tabCounter++;
       out.push(mdTable(b.rows));
       out.push(new Paragraph({
-        alignment: AlignmentType.CENTER, spacing: { after: 160 },
+        alignment: AlignmentType.CENTER, spacing: { after: 120 },
         children: [new TextRun({ text: `Tableau ${rel}`, font: HFONT, size: 18, italics: true, color: GRIS })],
       }));
       continue;
     }
     out.push(new Paragraph({
       children: inline(b.text).map((r) => new TextRun({ font: BFONT, size: inBiblio ? 20 : BODY, color: NOIR, ...r })),
-      spacing: inBiblio ? { line: 280, after: 30 } : { line: LIGNE15, after: 60 },
+      spacing: inBiblio ? { line: 240, after: 20 } : { line: LIGNE15, after: 60 },
       alignment: inBiblio ? AlignmentType.LEFT : AlignmentType.JUSTIFIED,
     }));
   }

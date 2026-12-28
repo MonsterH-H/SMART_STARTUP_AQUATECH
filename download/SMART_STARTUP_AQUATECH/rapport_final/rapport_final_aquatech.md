@@ -1,25 +1,26 @@
 # Remerciements
 
-Les auteurs remercient le Pr. Abdellah Azmani (supervision académique), ainsi que
+Nous remercions le Pr. Abdellah Azmani (supervision académique), ainsi que
 Said Amghar et Houda Lahrache (animation pédagogique), pour le cadre de travail,
 les ateliers pratiques et les conseils méthodologiques dispensés tout au long du
-module Digital Skills & IA. Leurs retours sur la démarche expérimentale ont
+module Digital Skills & IA. Leurs retours sur notre démarche expérimentale ont
 directement orienté la rigueur du protocole présenté dans ce rapport.
 
 # Résumé
 
-AquaSentinel, startup fictive du Groupe 5, propose un service intelligent de
-suivi de la qualité de l'eau et d'aide à la valorisation des poissons d'élevage.
-Trois activités de Machine Learning fondent la preuve de concept. (1) La
+Dans le cadre du projet Smart Startup Aquatech, notre groupe (Groupe 5) a créé
+AquaSentinel, startup fictive proposant un service intelligent de suivi de la
+qualité de l'eau et d'aide à la valorisation des poissons d'élevage. Trois
+activités de Machine Learning fondent notre preuve de concept. (1) La
 classification, sur 4 300 mesures de 14 paramètres physico-chimiques de bassins,
 prédit la classe de qualité de l'eau (excellente, bonne, mauvaise) : cinq modèles
 imposés sont comparés et la Random Forest atteint 98,72 % d'accuracy sur le jeu de
-test, confirmée par validation croisée (99,22 % ± 0,52 point de F1 macro). (2) La
+test, confirmée par validation croisée (score F1 moyen de 99,22 %, écart-type 0,52 point de pourcentage entre les plis). (2) La
 régression, sur 2 281 poissons, estime le prix en livres turques à partir de huit
 caractéristiques : parmi les trois modèles obligatoires, la régression linéaire
 est retenue (MAE 42,12 TL, R² 70,07 %), le poids expliquant l'essentiel de la variance du prix. (3) Le clustering, sur
 18 053 mesures de bassins sans étiquette, identifie
-par K-Means trois régimes de qualité (silhouette 40,44 %) : sain, intermédiaire,
+par K-Means trois régimes de qualité (coefficient de silhouette 0,40) : sain, intermédiaire,
 dégradé. Les résultats alimentent une architecture de déploiement à base de
 capteurs IoT et d'API de prédiction, dont une démonstration fonctionnelle est
 réalisée. Les limites sont discutées : données synthétiques ou pédagogiques,
@@ -29,30 +30,30 @@ généralisation non démontrée, dépendance à la qualité métrologique des c
 
 # Liste des figures
 
-Figure 1 — Distribution des classes de qualité de l'eau (Partie I, question 3).
-Figure 2 — Carte thermique des corrélations de Pearson entre les 14 variables (I, question 6).
-Figure 3 — Boîtes à moustaches des variables discriminantes par classe (I, question 7).
-Figure 4 — Comparaison des métriques des cinq modèles (I, question 17).
-Figure 5 — Distribution de la cible Price.TL et des variables (II, question 2).
-Figure 6 — Prix prédits en fonction des prix réels, trois modèles (II, question 6).
-Figure 7 — Résidus du modèle linéaire retenu (II, question 6).
-Figure 8 — Méthode du coude et silhouettes, k = 2 à 8 (III, question 5).
-Figure 9 — Regroupements K-Means projetés sur ACP (III, question 7).
+Figure 1 — Distribution des classes de qualité de l'eau (Partie I.1).
+Figure 2 — Carte thermique des corrélations de Pearson entre les 14 variables (Partie I.1).
+Figure 3 — Boîtes à moustaches des variables discriminantes par classe (Partie I.1).
+Figure 4 — Comparaison des métriques des cinq modèles (Partie I.5).
+Figure 5 — Distribution de la cible Price.TL et des variables (Partie II.1).
+Figure 6 — Prix prédits en fonction des prix réels, trois modèles (Partie II.3).
+Figure 7 — Résidus du modèle linéaire retenu (Partie II.3).
+Figure 8 — Méthode du coude et coefficients de silhouette, k = 2 à 8 (Partie III.2).
+Figure 9 — Regroupements K-Means projetés sur ACP (Partie III.3).
 
 # Liste des tableaux
 
-Tableau 1 — Effectifs et parts des classes (I, question 4).
-Tableau 2 — Statistiques de deux variables numériques (I, question 5).
-Tableau 3 — Audit des valeurs manquantes et doublons (I, question 8).
-Tableau 4 — Étapes du pipeline (I, question 13).
-Tableau 5 — Métriques des cinq modèles sur le test (I, question 17).
-Tableau 6 — Matrice de confusion de la forêt aléatoire avec totaux (I, question 18).
-Tableau 7 — Corrélations des huit variables avec la cible (II, question 3).
-Tableau 8 — MAE, RMSE, R² des trois modèles (II, question 6).
-Tableau 9 — Paramètres K-Means et clusters obtenus (III, question 4).
-Tableau 10 — Profils moyens des trois clusters (III, question 7).
-Tableau 11 — Exercice théorique : distances et affectations (III, question 9).
-Tableau 12 — Composants et technologies de l'architecture (IV, question 4).
+Tableau 1 — Effectifs et parts des classes (Partie I.1).
+Tableau 2 — Statistiques de deux variables numériques (Partie I.1).
+Tableau 3 — Audit des valeurs manquantes et doublons (Partie I.2).
+Tableau 4 — Étapes du pipeline (Partie I.3).
+Tableau 5 — Taux de bonnes prédictions et scores des cinq modèles sur le jeu de test (Partie I.5).
+Tableau 6 — Matrice de confusion de la forêt aléatoire avec totaux (Partie I.5).
+Tableau 7 — Corrélations des huit variables avec le prix (Partie II.1).
+Tableau 8 — Erreurs de prédiction et qualité d'ajustement des trois modèles (Partie II.3).
+Tableau 9 — Paramètres K-Means et nombre de groupes obtenus (Partie III.2).
+Tableau 10 — Profils moyens des trois groupes de bassins (Partie III.3).
+Tableau 11 — Exercice théorique : distances et affectations (Partie III.4).
+Tableau 12 — Composants et technologies de l'architecture (Partie IV.2).
 
 # Liste des abréviations
 
@@ -80,28 +81,28 @@ VIF — Variance Inflation Factor (facteur d'inflation de la variance).
 L'aquaculture intensive repose sur un équilibre fragile : la qualité de l'eau
 détermine la survie, la croissance et la valeur marchande des poissons, tandis que
 la valorisation des lots dépend de caractéristiques mesurables au moment de la
-vente. Or, dans la majorité des exploitations, ces décisions — intervene sur un
+vente. Or, dans la majorité des exploitations, ces décisions — intervenir sur un
 bassin, retirer un lot, fixer un prix — reposent encore sur l'expérience de
-l'éleveur plutôt que sur des données consolidées. Le projet Smart Startup Aquatech
-demande d'endosser le rôle de fondateurs d'une startup pour répondre à ce besoin
-avec le Machine Learning.
+l'éleveur plutôt que sur des données consolidées. Le projet Smart Startup Aquatech nous a demandé d'endosser le rôle de
+fondateurs d'une startup pour répondre à ce besoin avec le Machine Learning.
 
-Ce rapport présente le travail du Groupe 5 autour de trois activités distinctes :
+Nous présentons dans ce rapport le travail que notre groupe (Groupe 5) a mené
+autour de trois activités distinctes :
 la **classification** de la qualité de l'eau (prédiction d'une catégorie),
 la **régression** du prix du poisson (estimation d'une grandeur continue) et le
-**clustering** de bassins (découverte de profils sans étiquette). Chaque activité
-suit la démarche imposée par le cahier des charges : identification de la source,
-analyse exploratoire, prétraitement justifié, modèles et paramètres fixés,
-évaluation honnête et interprétation métier. Les trois expérimentations sont
+**clustering** de bassins (découverte de profils sans étiquette). Nous avons suivi pour chaque activité la démarche imposée par le cahier des
+charges : identification de la source, analyse exploratoire, prétraitement
+justifié, modèles et paramètres fixés, évaluation honnête et interprétation
+métier. Nous avons veillé à ce que nos trois expérimentations soient
 reproductibles — notebooks exécutables de bout en bout, graine fixée à 42, tests
-automatisés — et leurs chiffres proviennent exclusivement des exécutions réelles.
+automatisés — et leurs chiffres proviennent exclusivement de nos exécutions.
 
-La suite du document présente d'abord la startup AquaSentinel et son
-positionnement (section suivante), puis traite les trois activités en respectant
-la structure du template institutionnel : Partie I pour la classification, Partie
-II pour la régression, Partie III pour le clustering et son exercice théorique,
-Partie IV pour l'innovation et le déploiement. Une conclusion générale relie les
-résultats au concept de startup, avant les références et les annexes.
+Nous présentons d'abord la startup AquaSentinel et son positionnement, puis
+nous traitons les trois activités en respectant la structure du template
+institutionnel : Partie I pour la classification, Partie II pour la régression,
+Partie III pour le clustering et son exercice théorique, Partie IV pour
+l'innovation et le déploiement. Notre conclusion générale relie les résultats au
+concept de startup, avant les références et les annexes.
 
 # Présentation de la startup
 
@@ -139,11 +140,13 @@ en cohérence avec les capacités de la démonstration présentée en Partie IV.
 
 # I. Classification
 
-*Cette partie traite les 21 questions du cahier technique (pages 4 à 7).*
+*Notre protocole suit les exigences du cahier technique (pages 4 à 7) : partage
+80/20 stratifié, random_state = 42, cinq modèles imposés, métriques minimales
+accuracy, précision, rappel, F1 macro et matrice de confusion.*
 
 ## I.1 Analyse exploratoire des données
 
-### Question 1 — Source du fichier et contexte aquacole
+### Provenance du jeu de données et contexte aquacole
 
 Le fichier attribué au Groupe 5 est `CLASSIFICATION_Groupe5_AquacultureWaterQuality`
 (excel et CSV), un jeu de mesures de qualité d'eau pour bassins d'élevage publié
@@ -156,7 +159,7 @@ correspondant respectivement à une qualité excellente, bonne et mauvaise. Pour
 startup, cette cible est le cœur du service : elle déclenche l'alerte envoyée à
 l'éleveur.
 
-### Question 2 — Observations, colonnes et structure
+### Structure du jeu de données
 
 Le jeu contient **4 300 observations et 15 colonnes** (14 variables explicatives
 numériques + 1 cible entière). Le fichier Excel attribué présentait un défaut de
@@ -166,7 +169,7 @@ cellule par cellule** contre le CSV officiel : 0 différence sur les 64 500
 valeurs. Le code d'audit (lecture brute via openpyxl, scission, comparaison) et
 ses sorties figurent dans le notebook et l'annexe A.
 
-### Question 3 — Variables explicatives, cible et distribution des classes
+### Variables explicatives, cible et distribution des classes
 
 Les 14 variables explicatives sont toutes quantitatives continues ; la cible
 `Water_Quality` est catégorielle ordinale (0, 1, 2). Les rôles sont classiques :
@@ -176,7 +179,7 @@ y. La distribution des classes est quasi équilibrée : 1 400 (32,6 %), 1 400
 
 [[FIGURE:figures/classification/03_distribution_classes.png|Distribution des classes de qualité de l'eau (1 400 / 1 400 / 1 500 observations).]]
 
-### Question 4 — Déséquilibre des classes et piège de l'accuracy
+### Équilibre des classes et choix des métriques
 
 | Classe | Effectif | Part ( %) | Commentaire |
 |---|---|---|---|
@@ -184,7 +187,7 @@ y. La distribution des classes est quasi équilibrée : 1 400 (32,6 %), 1 400
 | 1 — bonne | 1 400 | 32,56 | classes 0 et 1 équilibrées |
 | 2 — mauvaise | 1 500 | 34,88 | légèrement majoritaire |
 
-Les classes sont quasi équilibrées : la stratification du partage (Question 12)
+Les classes sont quasi équilibrées : la stratification du partage (section I.2)
 suffit à garantir des effectifs comparables dans les jeux. L'accuracy seule
 resterait trompeuse malgré tout : un modèle qui prédit systématiquement la
 classe 2 atteindrait 34,9 % d'accuracy sans aucune valeur opérationnelle, et une
@@ -192,7 +195,7 @@ accuracy globale élevée peut masquer une classe systématiquement mal reconnue
 C'est pourquoi l'évaluation mobilise la précision, le rappel et le F1 **par
 classe**, puis leurs moyennes macro, en plus de la matrice de confusion.
 
-### Question 5 — Statistiques de deux variables numériques
+### Statistiques descriptives de deux variables clés
 
 | Statistique | Temp (unité non précisée) | DO (mg/L) | Interprétation métier |
 |---|---|---|---|
@@ -209,7 +212,7 @@ tropicale ou des incidents — tandis qu'un quart des bassins vit sous
 3,98 mg/L d'oxygène, à la limite du stress : ce sont précisément les situations
 où l'alerte automatique a le plus de valeur.
 
-### Question 6 — Carte thermique des corrélations
+### Carte thermique des corrélations
 
 La carte thermique (figure 2) des 14 variables révèle des blocs structurés :
 température et oxygène dissous corrélés négativement (l'eau chaude retient
@@ -220,7 +223,7 @@ annoncent aussi la multicolinéarité prise en compte lors de l'analyse.
 
 [[FIGURE:figures/classification/04_correlation_heatmap.png|Carte thermique des corrélations de Pearson entre les 14 variables physico-chimiques.]]
 
-### Question 7 — Variables liées à la classe
+### Variables les plus liées à la classe
 
 Pour une cible catégorielle face à des explicatives continues, la comparaison
 des distributions par classe (boxplots, figure 3) et un test non paramétrique
@@ -235,7 +238,7 @@ ce sont les indicateurs classiques de la charge organique et de l'eutrophisation
 
 ## I.2 Qualité des données et prétraitement
 
-### Question 8 — Valeurs manquantes et doublons
+### Valeurs manquantes et doublons
 
 | Colonne / problème | Manquantes / doublons | Décision | Justification |
 |---|---|---|---|
@@ -246,7 +249,7 @@ L'audit a confirmé l'absence totale de valeurs manquantes et de doublons. Si de
 manquantes étaient apparues, l'imputation aurait été ajustée sur le seul
 entraînement (prévention des fuites) ; ici le gain eût été nul.
 
-### Question 9 — Bibliothèques utilisées
+### Bibliothèques mobilisées
 
 `pandas` et `numpy` (manipulation, calcul), `openpyxl` (lecture brute du XLSX),
 `matplotlib` et `seaborn` (visualisation), `scipy` (tests statistiques),
@@ -254,17 +257,17 @@ entraînement (prévention des fuites) ; ici le gain eût été nul.
 `joblib` (persistance des artefacts). Chaque bibliothèque sert une étape
 clairement délimitée du protocole.
 
-### Question 10 — Transformations et encodage
+### Transformations et encodage
 
 Toutes les explicatives étant numériques, aucun encodage de catégories n'était
 requis. Le jeu validé servant directement d'entrée, aucune variable n'a été
 retirée de X : les 14 variables sont conservées, y compris celles liées entre
 elles, car les modèles retenus (arbres, forêts) sont insensibles à la
 multicolinéarité et les modèles linéaires servent de comparaison. La seule
-transformation « apprenante » est la standardisation (Question 11), intégrée
+transformation « apprenante » est la standardisation (section I.2), intégrée
 dans les pipelines.
 
-### Question 11 — Standardisation exigée et effet des échelles
+### Standardisation et effet des différences d'échelle
 
 Le cahier pédagogique impose `StandardScaler` (score z) avant KNN et régression
 logistique, et avant K-Means pour la Partie III. KNN et la régression logistique
@@ -273,7 +276,7 @@ d'unités) écraserait le pH (unités) dans le calcul des distances ou des
 coefficients. Les modèles à arbres, eux, fondent leurs décisions sur des seuils
 par variable et sont insensibles aux échelles.
 
-### Question 12 — Dimensions et rôles des paramètres de partage
+### Dimensions des jeux et rôle des paramètres de partage
 
 Le partage stratifié 80/20 donne **X_train : 3 440 lignes**, **X_test : 860**,
 y_train et y_test de dimensions correspondantes. `random_state = 42` fixe
@@ -284,7 +287,7 @@ découpe). `stratify = y` maintient la répartition des classes (32,6 / 32,6 /
 
 ## I.3 Description du pipeline
 
-### Question 13 — Tableau du pipeline
+### Pipeline de traitement de bout en bout
 
 | Étape | Action du groupe | Outil / méthode |
 |---|---|---|
@@ -302,7 +305,7 @@ aucune information du test ne peut fuiter dans le prétraitement.
 
 ## I.4 Modélisation
 
-### Question 14 — Principe des modèles et hyperparamètres
+### Principes des cinq modèles et hyperparamètres imposés
 
 - **KNN (k=5)** : classe un poisson d'eau selon la majorité des 5 mesures les plus
   proches ; impose la standardisation ; k=5 imposé.
@@ -317,7 +320,7 @@ aucune information du test ne peut fuiter dans le prétraitement.
   sous-ensembles de variables, vote majoritaire ; réduit la variance de l'arbre
   seul ; graine 42.
 
-### Question 15 — Transformation, entraînement, prédiction
+### Application du pipeline et entraînement
 
 Trois opérations distinctes dans le pipeline : la **transformation**
 (StandardScaler apprend moyenne et écart-type sur l'entraînement, puis recentre
@@ -332,7 +335,7 @@ renvoie classe 0 avec confiance > 0,99 — reproductible par script et par API.
 
 ## I.5 Évaluation des modèles
 
-### Question 16 — Matrices de confusion
+### Matrices de confusion des cinq modèles
 
 La matrice du modèle retenu (Random Forest) sur le test (860 observations)
 montre 11 erreurs seulement : la classe 1 (bonne) est la mieux reconnue
@@ -344,15 +347,21 @@ charge organique. Aucun schéma d'erreur systématique n'apparaît : la forêt n
 confond jamais massivement excellente et mauvaise. Les matrices des cinq
 modèles figurent en annexe B.
 
-### Question 17 — Métriques et figure comparative
+### Métriques de performance et comparaison des modèles
 
-| Modèle | Accuracy | Précision macro | Rappel macro | F1 macro |
+| Modèle | Taux de bonnes prédictions | Précision moyenne par classe | Rappel moyen par classe | Score F1 moyen |
 |---|---|---|---|---|
-| KNN (k=5) | 0,8558 | 0,8821 | 0,8622 | 0,8477 |
-| Régression logistique | 0,8140 | 0,8137 | 0,8190 | 0,8080 |
-| Arbre de décision (prof. 5) | 0,9233 | 0,9280 | 0,9248 | 0,9241 |
-| GaussianNB | 0,8698 | 0,8922 | 0,8756 | 0,8640 |
-| **Random Forest (100)** | **0,9872** | **0,9873** | **0,9874** | **0,9873** |
+| KNN (k=5) | 85,58 % | 88,21 % | 86,22 % | 84,77 % |
+| Régression logistique | 81,40 % | 81,37 % | 81,90 % | 80,80 % |
+| Arbre de décision (prof. 5) | 92,33 % | 92,80 % | 92,48 % | 92,41 % |
+| GaussianNB | 86,98 % | 89,22 % | 87,56 % | 86,40 % |
+| **Random Forest (100)** | **98,72 %** | **98,73 %** | **98,74 %** | **98,73 %** |
+
+Les quatre indicateurs s'élisent de concert : un taux de bonnes prédictions de
+98,72 % signifie que la forêt aléatoire classe correctement environ 99 relevés
+sur 100 du jeu de test ; le score F1 moyen, qui équilibre précision et rappel
+sur les trois classes, confirme que cette performance ne repose pas sur une
+catégorie favorisée.
 
 La figure comparative (figure 4) représente ces quatre métriques par modèle
 avec légende complète : la forêt domine sur toutes, l'arbre forme un bon second
@@ -362,7 +371,7 @@ les classes de qualité.
 
 [[FIGURE:figures/classification/07_comparaison_modeles.png|Comparaison des quatre métriques (accuracy, précision, rappel, F1 macro) pour les cinq modèles.]]
 
-### Question 18 — Matrice reproduite avec totaux
+### Matrice de confusion détaillée du modèle retenu
 
 | Réel \ Prédit | Classe 0 | Classe 1 | Classe 2 | Total |
 |---|---|---|---|---|
@@ -374,7 +383,7 @@ les classes de qualité.
 *(matrice Random Forest, jeu de test stratifié ; reproduite depuis
 results/classification/confusion_matrices/cm_random.csv)*
 
-### Question 19 — Formules et calcul manuel
+### Vérification manuelle des métriques
 
 Formules : accuracy = (VP de toutes classes) / total ; précision_classe =
 VP / (VP + FP) ; rappel_classe = VP / (VP + FN) ; F1_classe =
@@ -389,15 +398,15 @@ les conventions de division.
 
 ## I.6 Interprétation et recommandation
 
-### Question 20 — Modèle recommandé et limites
+### Robustesse du modèle retenu et recommandation
 
 La **Random Forest baseline (100 arbres)** est recommandée : elle domine sur
 toutes les métriques (F1 macro 98,73 %), reste stable par validation croisée
-(99,22 % ± 0,52) et résiste à une recherche d'optimisation poussée — les
+(99,22 % ± 0,52 point) et résiste à une recherche d'optimisation poussée — les
 variantes V1-V7 (scalers, sélection de variables, GridSearchCV, modèles
 complémentaires) n'ont pas dépassé la baseline de façon statistiquement
-significative (test de Wilcoxon apparié, CV imbriquée : 99,28 % ± 0,44), si
-bien que la version la plus simple a été retenue. Limites : (i) le jeu est
+significative (test de Wilcoxon apparié, validation croisée imbriquée : 99,28 % ± 0,44 point), si
+bien que nous ayons retenu la version la plus simple. Limites : (i) le jeu est
 synthétique — les excellentes métriques mesurent la reconstruction des seuils
 de génération, pas une performance terrain ; (ii) la proximité des classes 1
 et 2 laisse quelques confusions inévitables ; (iii) la robustesse au bruit de
@@ -406,24 +415,30 @@ des capteurs est le prérequis n° 1 du déploiement ; (iv) des variables
 absentes du jeu (alimentation, densité, saison) expliqueraient peut-être les
 erreurs restantes.
 
-### Question 21 — Intégration au service de la startup
+### Intégration au service AquaSentinel
 
 Oui : le modèle classifie une mesure en une dizaine de millisecondes et peut alimenter directement
 le service d'alerte. Il jouerait le rôle de moteur de décision entre capteurs
 et notification : chaque relevé est classé, les classes 1 et 2 déclenchent
 des recommandations graduées (aération, renouvellement d'eau). Conditions
 d'usage : capteurs calibrés sur les plages du jeu d'entraînement (l'API
-signale toute extrapolation), confiance minimale ≥ 0,99 pour une décision
+signale toute extrapolation), probabilité minimale de 0,99 (soit 99 % de confiance)
+attribuée par le modèle pour déclencher une décision
 automatique (au-dessous, abstention et expertise humaine), et réentraînement
 périodique sur des données réelles locales. Une API FastAPI de démonstration
 (quatre endpoints, tests intégrés) prouve la faisabilité technique.
 
 # II. Régression
 
-*Cette partie traite les 7 questions du cahier technique (page 7). Protocole : 80/20,
-random_state = 42, pas de stratification (cible continue).*
+La classification nous a permis d'anticiper la qualité de l'eau ; la deuxième
+brique du service AquaSentinel s'attaque à la valorisation : estimer le prix
+d'un poisson à partir de caractéristiques mesurables au moment de la vente.
 
-Le jeu choisi parmi les fichiers autorisés est `REGRESSION_FishPrice.csv`
+*Notre protocole suit le cahier technique (page 7) : partage 80/20,
+random_state = 42, pas de stratification (cible continue), trois modèles
+obligatoires évalués par MAE, RMSE et R².*
+
+Le jeu que nous avons retenu parmi les fichiers autorisés est `REGRESSION_FishPrice.csv`
 (2 281 poissons, 9 colonnes) : il contient le prix de vente en livres turques,
 une grandeur continue directement liée à la valorisation des lots — deuxième
 fonction du service AquaSentinel. Le jeu ne précise pas l'espèce élevée ; les
@@ -432,7 +447,7 @@ qualité, saison).
 
 ## II.1 Analyse des données
 
-### Question 1 — Cible et statistiques
+### Cible étudiée et statistiques descriptives
 
 La cible est **Price.TL en livres turques** (Weight en grammes servira
 d'explicative, plus utile en entrée qu'en sortie pour une balance connectée).
@@ -441,7 +456,7 @@ Statistiques : minimum 118,27 TL ; maximum 769,72 TL ; moyenne 415,88 TL ;
 du jeu couvre des lots de prix homogènes, avec une queue haute pour les
 poissons les plus lourds.
 
-### Question 2 — Distribution de la cible et des variables utiles
+### Distributions de la cible et des variables
 
 La distribution de Price.TL (figure 5) s'étale de 118 à 770 TL autour d'un
 mode voisin de la moyenne (415,88 TL), avec des queues plus fines aux deux
@@ -452,18 +467,18 @@ modalité équilibrés et sont encodées pour la modélisation.
 
 [[FIGURE:figures/regression/R1_distribution_cible_variables.png|Distribution de la cible Price.TL et des variables explicatives du jeu FishPrice.]]
 
-### Question 3 — Corrélations avec la cible
+### Corrélations des variables avec le prix
 
-| Variable | Moyenne | Écart-type | Corrélation avec la cible |
-|---|---|---|---|
-| Weight.g | 504,96 | 147,76 | **+0,794** |
-| Length.cm | 39,82 | 10,03 | +0,234 |
-| Cost.TL | 49,61 | 18,89 | +0,175 |
-| Height.cm | 8,04 | 2,06 | +0,042 |
-| Age.years | 9,89 | 5,52 | +0,030 |
-| Quality Score | 49,57 | 28,38 | −0,019 |
-| Season Availability | 0,55 | 0,26 | +0,017 |
-| Width.cm | 9,90 | 3,02 | −0,009 |
+| Variable | Moyenne | Écart-type | Coefficient de corrélation avec le prix | Lecture |
+|---|---|---|---|---|
+| Weight.g | 504,96 | 147,76 | **+0,794** | liaison forte et croissante |
+| Length.cm | 39,82 | 10,03 | +0,234 | liaison modérée |
+| Cost.TL | 49,61 | 18,89 | +0,175 | liaison faible |
+| Height.cm | 8,04 | 2,06 | +0,042 | négligeable |
+| Age.years | 9,89 | 5,52 | +0,030 | négligeable |
+| Quality Score | 49,57 | 28,38 | −0,019 | négligeable |
+| Season Availability | 0,55 | 0,26 | +0,017 | négligeable |
+| Width.cm | 9,90 | 3,02 | −0,009 | négligeable |
 
 Classement par valeur absolue : le **poids domine** (r = +0,79) ; la longueur
 et le coût d'élevage apportent des signaux faibles ; les cinq autres variables
@@ -474,14 +489,14 @@ corrélation utile à l'estimation.
 
 ## II.2 Prétraitement et modélisation
 
-### Question 4 — Transformations et effectifs
+### Transformations et effectifs des jeux
 
 Encodage des variables catégorielles en indicatrices, standardisation pour le
 KNN (dans le pipeline, ajustée sur le seul entraînement), aucune imputation
 (0 manquante). Le partage 80/20 fixé à la graine 42 donne **1 824 observations
 d'entraînement et 457 de test**.
 
-### Question 5 — Principe des trois modèles et hyperparamètres imposés
+### Principes des trois modèles et hyperparamètres imposés
 
 - **Régression linéaire** (`fit_intercept=True`) : prix prédit comme somme
   pondérée des caractéristiques ; chaque coefficient se lit en TL par unité.
@@ -492,32 +507,41 @@ d'entraînement et 457 de test**.
 
 ## II.3 Évaluation des trois modèles
 
-| Modèle | MAE (TL) | RMSE (TL) | R² |
+| Modèle | Erreur absolue moyenne (TL) | Erreur quadratique moyenne, racine (TL) | Part de variance expliquée (R²) |
 |---|---|---|---|
 | **Régression linéaire** | **42,12** | **52,16** | **70,07 %** |
 | Arbre de régression | 46,81 | 58,52 | 62,33 % |
 | KNN régression | 50,72 | 62,59 | 56,91 % |
 
-### Question 6 — Comparaison et lecture dans l'unité de la cible
+### Comparaison des trois modèles dans l'unité du prix
 
+La figure 6 confronte, pour chaque modèle, les prix prédits aux prix réels du
+jeu de test : les nuages de la régression linéaire s'alignent au plus près de
+la diagonale, l'arbre s'organise en paliers et le KNN écrase les prix élevés.
 La MAE du modèle retenu se lit : « en moyenne, l'estimation du prix se trompe
 de 42 TL » ; la RMSE (52 TL), sensible aux grandes erreurs, reste du même
 ordre — quelques poissons chers sont mal estimés mais aucune erreur
 catastrophique ne domine. Le R² de 70,07 % signifie que 70 % de la variance
 des prix est expliquée par les huit caractéristiques ; les 30 % restants
 relèvent de facteurs absents du jeu (marché, saison commerciale, négociation).
-CV 5 plis : 70,97 % ± 2,31 — la hiérarchie est stable.
+Validation croisée sur 5 plis : R² moyen de 70,97 %, avec un écart-type de
+2,31 points de pourcentage entre les plis — la hiérarchie est stable. La
+figure 7 complète ce diagnostic par l'analyse des résidus du modèle retenu :
+centrés sur zéro et sans structure, ils confirment qu'aucun biais systématique
+ne subsiste, hormis quelques fortes erreurs sur les poissons chers.
 
 [[FIGURE:figures/regression/R3_predictions_vs_reels.png|Prix prédits en fonction des prix réels pour les trois modèles (jeu de test, 457 observations).]]
 
 [[FIGURE:figures/regression/R4_residus.png|Résidus du modèle linéaire retenu : valeurs centrées autour de zéro, sans structure, avec quelques fortes erreurs sur les poissons chers.]]
 
-### Question 7 — Le meilleur R² suffit-il ?
+### Le meilleur R² suffit-il à choisir un modèle ?
 
-Non. La recommandation croise trois métriques et des contraintes d'usage :
-la linéaire gagne sur les trois simultanément (70,07 / 42,12 / 52,16), la CV
-confirme (l'écart avec l'arbre, 7,7 points de R², vaut plusieurs écarts-types
-de pli). Mais surtout pour une balance connectée embarquée : la linéaire est
+Le meilleur R² n'aurait pas suffi à lui seul : notre recommandation croise
+trois métriques et des contraintes d'usage. La linéaire gagne sur les trois
+simultanément (70,07 / 42,12 / 52,16), et la validation croisée confirme
+(l'écart avec l'arbre, 7,7 points de R², vaut plusieurs écarts-types de pli).
+L'argument décisif tient à l'usage visé, une balance connectée embarquée :
+la linéaire est
 une multiplication vectorielle (coût nul), s'extrapole de façon continue
 au-delà des plages vues, et ses coefficients se lisent en TL par gramme
 (≈ 0,4938 TL/g, soit ≈ 493,80 TL/kg) — un argument commercial direct. L'arbre
@@ -528,9 +552,14 @@ contraintes embarquées qui fonde la recommandation.
 
 # III. Clustering
 
-*Cette partie traite les 11 questions du cahier technique (pages 8-9), dont
-l'exercice théorique. K-Means imposé : n_clusters = 3, n_init = 10,
-random_state = 42.*
+Prix et qualité prédits ne suffisent pas à piloter un parc de bassins : il
+reste à savoir quels bassins se ressemblent, sans aucune étiquette
+préexistante. Cette troisième activité explore cette typologie par
+regroupement non supervisé.
+
+*Notre protocole suit le cahier technique (pages 8-9), exercice théorique
+compris. K-Means imposé : n_clusters = 3, n_init = 10, random_state = 42,
+variables standardisées avant le regroupement.*
 
 Le jeu sans étiquette choisi parmi les fichiers autorisés est
 `CLUSTERING_Pondsdata.csv` : des mesures environnementales de bassins
@@ -540,7 +569,7 @@ fonction du service AquaSentinel.
 
 ## III.1 Données et prétraitement
 
-### Question 1 — Observations, manquantes, doublons
+### Structure du jeu de données et audit de qualité
 
 Le jeu brut contient **18 102 observations et 9 colonnes**. L'audit relève
 47 lignes incomplètes et 2 valeurs de pH physiquement impossibles (pH = 0) :
@@ -550,7 +579,7 @@ qu'imputation inventée) se justifie par la faible proportion concernée (0,27 %
 et par le risque de biais qu'introduirait une imputation sur des mesures
 physiques.
 
-### Question 2 — Variables retenues
+### Variables retenues pour le regroupement
 
 Huit variables numériques sont retenues : nitrates, pH, ammoniac, température,
 oxygène dissous, turbidité, manganèse et surface. Aucune colonne-identifiant ni
@@ -558,7 +587,7 @@ oxygène dissous, turbidité, manganèse et surface. Aucune colonne-identifiant 
 écartées du calcul des distances (elles n'ont pas de sens métrique) mais
 conservées pour l'interprétation.
 
-### Question 3 — Pourquoi standardiser avant K-Means
+### Nécessité de la standardisation avant K-Means
 
 K-Means minimise des distances euclidiennes : sans standardisation, la
 turbidité (0 à 500 unités) domine totalement le pH (0 à 14) dans le calcul —
@@ -568,13 +597,13 @@ que « distance » ait un sens multidimensionnel.
 
 ## III.2 Modélisation
 
-### Question 4 — Paramètres et nombre de clusters
+### Paramètres imposés et stabilité du regroupement
 
 | Modèle | Paramètres imposés | Valeurs utilisées | Nombre de clusters |
 |---|---|---|---|
 | K-Means | n_clusters, n_init, random_state | 3, 10, 42 | **3** |
 
-### Question 5 — Inertie et silhouette : définitions, exploration
+### Inertie et coefficient de silhouette : définitions et exploration du nombre de groupes
 
 L'**inertie** est la somme des carrés des distances de chaque point à son
 centroïde : I = Σ Σ ‖x − μ_c‖² ; elle mesure la compacité — plus elle est
@@ -586,7 +615,7 @@ son propre cluster (a) et la distance moyenne au cluster voisin le plus proche
 globale de la partition, k par k.
 
 L'exploration k = 2 à 8 (figure 8 : coude de l'inertie, silhouette par k)
-montre la silhouette maximale à k = 2 (56,46 %), 40,41 % à k = 3, puis un
+montre un coefficient maximal à k = 2 (0,56), 0,40 à k = 3, puis un
 plateau décroissant. k = 2 séparerait brutalement « sain / dégradé » ;
 k = 3, imposé par le cahier et confirmé par l'analyse métier, capture un
 régime **intermédiaire** que la coupure bimodale effacerait. Le modèle final
@@ -596,20 +625,25 @@ conserve donc **k = 3**.
 
 ## III.3 Évaluation et interprétation
 
-### Question 6 — Silhouette du modèle final et significations
+### Coefficient de silhouette du modèle final
 
-**Silhouette à k = 3 : s = 40,44 %** (18 053 points ; 40,41 % sur la passe
-d'exploration, l'ajustement final étant recalculé sur l'ensemble complet). Un score proche de +1
-signifie des clusters denses et bien séparés ; proche de 0, des frontières
-indécises (points à égale distance de deux clusters) ; négatif, des points
-plus proches d'un cluster voisin que du leur — signe d'une partition erronée.
-À 40,44 %, la structure est réelle et exploitable : bien au-dessus du niveau
-aléatoire (≈ 0), sans être une séparation tranchée — cohérent avec des régimes
-de qualité qui se dégradent progressivement et non par paliers nets.
+**Coefficient de silhouette du modèle final (k = 3) : s = 0,404** (18 053
+points ; 0,4041 sur la passe d'exploration, l'ajustement final étant recalculé
+sur l'ensemble complet). Pour lire ce chiffre, il faut le rapporter à son
+échelle : un coefficient proche de +1 signifie des clusters denses et bien
+séparés ; proche de 0, des frontières indécises (points à égale distance de
+deux clusters) ; négatif, des points plus proches d'un cluster voisin que du
+leur — signe d'une partition erronée. Un coefficient de 0,404 se situe ainsi à
+40 % environ du chemin entre une partition aléatoire (0) et une séparation
+parfaite (1) — une mise à l'échelle commode pour situer le résultat, mais qui
+n'a pas le sens d'un taux de réussite : il ne s'agit pas d'un score de
+classification. La structure est réelle et exploitable, sans être une
+séparation tranchée — cohérent avec des régimes de qualité qui se dégradent
+progressivement et non par paliers nets.
 
-### Question 7 — Figure des regroupements et profils
+### Regroupements obtenus et profils des bassins
 
-| Cluster | Effectif | Part | Profil moyen (variables clés) | Interprétation métier |
+| Groupe | Effectif | Part du total | Profil moyen (variables clés) | Interprétation métier |
 |---|---|---|---|---|
 | 1 | 7 580 | 41,99 % | pH 5,5 ; nitrate 19 ; NH₃ 0,05 ; 17,4 °C ; DO 7,7 | **Eaux saines** : faible charge, oxygénation haute |
 | 2 | 6 588 | 36,49 % | pH 7,6 ; nitrate 70 ; NH₃ 0,50 ; 29,5 °C ; DO 3,9 | **Charge organique élevée** : eutrophisation installée |
@@ -617,8 +651,8 @@ de qualité qui se dégradent progressivement et non par paliers nets.
 
 La figure 9 projette les regroupements sur les deux premières composantes
 (ACP) : le cluster sain est compact et séparé ; les clusters intermédiaire et
-dégradé partagent une frontière progressive — traduction graphique de la
-silhouette de 40,44 %. En unités initiales, les trois profils racontent la
+dégradé partagent une frontière progressive — traduction graphique de ce
+coefficient de 0,40. En unités initiales, les trois groupes racontent la
 dynamique classique d'un bassin : quand la température et la charge en
 nutriments montent, l'oxygène dissous chute (solubilité et consommation
 bactérienne), l'ammoniac s'accumule — le cluster dégradé cumule tous les
@@ -626,7 +660,7 @@ signaux de stress.
 
 [[FIGURE:figures/clustering/C2_clusters.png|Regroupements K-Means (k = 3) projetés sur les deux premières composantes principales.]]
 
-### Question 8 — Observations atypiques
+### Observations atypiques
 
 Les points atypiques ont été repérés par leur distance à leur centroïde :
 181 observations (1,00 %) dépassent le 99ᵉ centile de distance, toutes dans le
@@ -641,7 +675,7 @@ Six points fictifs (température °C, turbidité NTU) : A(20,10), B(22,12),
 C(38,45), D(40,50), E(21,8), F(39,47). Centroïdes initiaux C₁ = (20,10) et
 C₂ = (40,50). Une seule itération est demandée.
 
-### Question 9 — Distances et affectations
+### Étape 1 — Distances aux centroïdes initiaux et affectations
 
 | Point | d(A→C₁) | d(→C₂) | Cluster |
 |---|---|---|---|
@@ -657,7 +691,7 @@ d(B→C₂) = √((22−40)² + (12−50)²) = √(324+1444) = √1768 = 42,05. 
 rejoint le centroïde le plus proche. *(Calcul vérifié par code :
 `results/clustering/exercice_theorique_distances.csv`.)*
 
-### Question 10 — Nouveaux centroïdes
+### Étape 2 — Recalcul des centroïdes
 
 Après affectation, chaque centroïde devient la moyenne variable par variable
 des points de son cluster. C₁ reçoit {A, B, E} : température
@@ -665,7 +699,7 @@ des points de son cluster. C₁ reçoit {A, B, E} : température
 {C, D, F} : température (38+40+39)/3 = **39,00 °C** ; turbidité
 (45+50+47)/3 = **47,33 NTU**.
 
-### Question 11 — Distinction des deux groupes
+### Étape 3 — Convergence et lecture des groupes
 
 Le premier groupe (C₁ : ~21 °C, ~10 NTU) réunit des eaux **froides et claires**
 — turbidité faible, conditions favorables. Le second (C₂ : ~39 °C, ~47 NTU)
@@ -677,20 +711,25 @@ typologie de bassins.
 
 # IV. Innovation et déploiement
 
-*Cette partie traite les 7 questions du cahier technique (page 10).*
+Les trois briques expérimentales étant validées, il nous restait à les
+assembler en un service réel : cette partie conçoit la solution AquaSentinel,
+son architecture, sa faisabilité et sa démonstration.
+
+*Notre démarche répond aux exigences du cahier technique (page 10) : solution,
+architecture, faisabilité et démonstration.*
 
 ## IV.1 Choix de la solution
 
-### Question 1 — Modèle pour la startup
+### Choix du modèle de production
 
 Le **modèle de classification (Random Forest)** sert la fonctionnalité
 principale : l'alerte qualité. C'est lui qui obtient les résultats les plus
-solides (F1 macro 98,73 % en test, 99,22 % ± 0,52 en CV), et son inférence
+solides (F1 macro 98,73 % en test, 99,22 % ± 0,52 point en validation croisée), et son inférence
 est quasi instantanée. La régression linéaire du prix (MAE 42,12 TL) et la
 typologie K-Means complètent le service comme modules secondaires, la
 démonstration s'appuie donc sur la classification.
 
-### Question 2 — Approche à règles, à données, hybride
+### Approche à règles, à données ou hybride
 
 Une approche à **règles explicites** (seuils physico-chimiques fixes, normes
 d'élevage) est transparente et ne demande pas de données, mais elle est
@@ -705,7 +744,7 @@ finement graduée. Le service retient l'hybride : validation des plages par
 règles (l'API rejette les valeurs impossibles), classification par modèle,
 et règles de graduation des alertes selon la classe et la confiance.
 
-### Question 3 — Limites pratiques et éthiques
+### Limites pratiques et éthiques
 
 Biais des données : les jeux sont synthétiques ou pédagogiques ; un déploiement
 réel exigerait des mesures locales étiquetées par des experts, sous peine de
@@ -718,12 +757,13 @@ les mesures de bassins sont des données d'exploitation sensibles (performance
 transit et en stockage, sans revente. Erreur de prédiction : l'impact d'une
 erreur sur le prix (estimer un lot 42 TL en moyenne) est commercial, mais
 une erreur de qualité d'eau mal gérée peut coûter un bassin entier —
-d'où la règle de confiance ≥ 0,99 avec abstention et expertise humaine
+d'où la règle : le modèle n'agit que s'il attribue au moins 99 % de
+confiance à sa prédiction, sinon il s'abstient et laisse place à l'expertise humaine
 au-dessous.
 
 ## IV.2 Architecture de déploiement
 
-### Question 4 — Schéma fonctionnel et technologies
+### Architecture fonctionnelle et technologies
 
 Le trajet des données : **capteurs** immergés (température, oxygène, pH,
 turbidité, ammoniac) → **passerelle IoT** qui valide les plages, horodate et
@@ -741,18 +781,18 @@ prix estimé).
 | API / service | FastAPI + joblib | léger, documenté, testé | single-instance prototype |
 | Interface | tableau de bord web | lecture temps réel | à développer pour la production |
 
-### Question 5 — Options de déploiement comparées
+### Options de déploiement comparées
 
 **API sur cloud** : inférence centralisée, mises à jour faciles, mais
 connectivité requise et coût récurrent. **Système embarqué en edge** :
 décision locale près du bassin, même hors connexion, mais déploiement et
 mises à jour sur chaque site. Pour un prototype destiné à des exploitations
-de taille moyenne, **l'API cloud est retenue d'abord** : coût de démarrage
+de taille moyenne, **nous retenons l'API cloud en premier** : coût de démarrage
 minimal, une seule instance à maintenir, itérations rapides ; l'edge devient
 pertinent à l'échelle industrielle où la latence et la résilience réseau
 comptent.
 
-### Question 6 — Contraintes techniques, financières, maintenance
+### Contraintes techniques, financières et de maintenance
 
 Techniques : calibration capteurs (poste dominant), disponibilité réseau en
 zone rurale, versionnement couplé modèle-transformations. Financières :
@@ -763,7 +803,7 @@ les saisons), réentraînement périodique supervisé par un expert, tests de
 non-régression automatisés (déjà en place dans ce dépôt : 59 tests, CI à
 chaque push).
 
-### Question 7 — Démonstration
+### Démonstration fonctionnelle
 
 La démonstration réalisée est une **API FastAPI fonctionnelle** : quatre
 endpoints (/health, /model-info, /predict, /predict-batch), chaque prédiction
@@ -786,14 +826,15 @@ davantage de la qualité métrologique et de la fraîcheur des mesures que du ch
 de l'algorithme.
 
 La comparaison des niveaux de preuve éclairerait mal si elle juxtaposait les
-scores : 98,72 % d'accuracy en classification, R² de 70,07 % en régression et
-silhouette de 40,44 % en clustering mesurent des choses différentes. Le premier
+scores : 98,72 % de bonnes prédictions en classification, R² de 70,07 % en
+régression et coefficient de silhouette de 0,40 en clustering mesurent des
+choses différentes. Le premier
 mesure la reconstruction de seuils de génération sur un jeu synthétique —
 l'avertissement scientifique du rapport en limite la portée. Le deuxième
 quantifie une relation commerciale (le poids porte l'essentiel du prix, MAPE
 10,66 % sur le test) que seule la validation sur un vrai marché confirmerait.
 Le troisième décrit une structure réelle des bassins, sans vérité terrain pour
-la valider : la silhouette de 40,44 % situe des régimes progressifs plutôt que
+la valider : le coefficient de 0,40 situe des régimes progressifs plutôt que
 des groupes tranchés. La prudence d'interprétation doit donc être graduée :
 confiance technique élevée sur la classification, confiance relative sur la
 régression, hypothèse de travail forte sur le clustering.
@@ -801,11 +842,11 @@ régression, hypothèse de travail forte sur le clustering.
 Un second point commun mérite d'être explicite : l'importance de l'incertitude
 chiffrée. Les intervalles bootstrap à 95 % de la Random Forest (F1 macro entre
 97,91 % et 99,42 %) et l'écart-type de validation croisée de la régression
-(± 2,31 points de R²) transforment un score ponctuel en fourchette défendable
+(± 2,31 points de pourcentage de R²) transforment un score ponctuel en fourchette défendable
 devant un exploitant : la classification alerte de façon fiable, l'estimation
 de prix se donne comme un ordre de grandeur (± 42 TL en moyenne) et non comme
 une promesse. Cette graduation alimente directement les règles de service de la
-Partie IV — seuil de confiance 0,99, abstention au-dessous, typologie présentée
+Partie IV — seuil de confiance de 99 %, abstention au-dessous, typologie présentée
 comme indicateur et non comme verdict.
 
 Enfin, les trois études partagent la même frontière : aucune ne démontre une
@@ -817,13 +858,14 @@ prototype, et le premier poste du plan de déploiement.
 
 # Conclusion générale
 
-Le projet démontre la faisabilité technique des trois briques du service
+Notre projet démontre la faisabilité technique des trois briques du service
 AquaSentinel. La **classification** de la qualité de l'eau atteint 98,72 %
-d'accuracy (Random Forest, confirmée par CV à 99,22 % ± 0,52) et suffit à
+de bonnes prédictions (Random Forest, confirmée par validation croisée à
+99,22 % ± 0,52 point) et suffit à
 déclencher des alertes graduées ; l'**estimation de prix** par régression
 linéaire (MAE 42,12 TL, R² 70,07 %) donne à l'éleveur un repère objectif de
 négociation fondé presque uniquement sur le poids (≈ 493,80 TL/kg) ; la
-**typologie de bassins** par K-Means (silhouette 40,44 %) sépare eaux saines,
+**typologie de bassins** par K-Means (coefficient de silhouette 0,40) sépare eaux saines,
 intermédiaires et dégradées et identifie 1 % de bassins en crise. Ces
 résultats, reproductibles de bout en bout (graine 42, notebooks exécutables,
 59 tests, CI non-régression à 1e-6), fondent la preuve de concept demandée.
@@ -866,16 +908,16 @@ CLUSTERING_Pondsdata.csv.)
 
 [4] Équipe pédagogique du module Digital Skills et IA, *Cahier des charges
 technique — Smart Startup Aquatech (template de rapport)*, Université
-Abdelmalek Essaâdi, FST Tanger, 2026. (Structure des quatre parties, questions,
+Abdelmalek Essaâdi, FST Tanger, 2026. (Structure des quatre parties, exigences détaillées,
 tableaux attendus.)
 
 [5] F. Pedregosa, G. Varoquaux *et al.*, « Scikit-learn: Machine Learning in
 Python », *Journal of Machine Learning Research*, vol. 12, pp. 2825-2830,
-2011. (Bibliothèque d'apprentissage utilisée pour les trois activités.)
+2011. (Bibliothèque des trois activités.)
 
 [6] T. Hastie, R. Tibshirani et J. Friedman, *The Elements of Statistical
-Learning*, 2ᵉ éd. New York : Springer, 2009. (Fondements des modèles
-comparés : linéaires, arbres, voisinage.)
+Learning*, 2ᵉ éd. New York : Springer, 2009. (Fondements : linéaires,
+arbres, voisinage.)
 
 [7] L. Breiman, « Random Forests », *Machine Learning*, vol. 45, n° 1,
 pp. 5-32, 2001. (Modèle retenu pour la classification.)
@@ -890,38 +932,34 @@ validation of cluster analysis », *Journal of Computational and Applied
 Mathematics*, vol. 20, pp. 53-65, 1987. (Score de silhouette.)
 
 [10] C. E. Boyd et C. S. Tucker, *Pond Aquaculture Water Quality Management*.
-Boston, MA : Kluwer Academic Publishers, 1998. (Contexte métier : seuils de
-qualité d'eau en élevage.)
+Boston, MA : Kluwer Academic Publishers, 1998. (Seuils métier de qualité
+d'eau.)
 
 [11] W. H. Kruskal et W. A. Wallis, « Use of ranks in one-criterion variance
 analysis », *Journal of the American Statistical Association*, vol. 47,
-pp. 583-621, 1952. (Test d'association variables-classe, Question I.7.)
+pp. 583-621, 1952. (Association variables-classe, I.1.)
 
 [12] F. Wilcoxon, « Individual comparisons by ranking methods », *Biometrics
-Bulletin*, vol. 1, n° 6, pp. 80-83, 1945. (Test apparié de comparaison des
-modèles optimisés, Partie I.)
+Bulletin*, vol. 1, n° 6, pp. 80-83, 1945. (Comparaison appariée des
+modèles, Partie I.)
 
 # Annexes
 
 ## Annexe A — Audit du fichier source et extraits de code commentés
 
-L'audit du fichier attribué (Question 2) : lecture brute du XLSX via openpyxl,
-diagnostic du défaut de fusion (une colonne textuelle unique), scission sur le
-séparateur point-virgule, puis validation exhaustive — chaque cellule
-reconstruite est comparée au CSV officiel : **0 différence sur 64 500 valeurs**,
-0 valeur manquante, 0 doublon. Extraits commentés (notebook complet dans le
-dépôt) :
+L'audit du fichier attribué (section I.1) est mené en lecture brute du XLSX
+via openpyxl : diagnostic du défaut de fusion, scission sur le séparateur
+point-virgule, puis validation exhaustive contre le CSV officiel —
+**0 différence sur 64 500 valeurs**, 0 manquante, 0 doublon. Extraits
+commentés (notebook complet dans le dépôt) :
 
 ```python
-# Lecture brute, sans interprétation, pour diagnostiquer le défaut de format
+# Lecture brute pour diagnostiquer le défaut de format (15 colonnes fusionnées en une)
 wb = openpyxl.load_workbook(CHEMIN_XLSX, read_only=True, data_only=True)
-ws = wb.active
-premiere = next(ws.iter_rows(values_only=True))
-assert len(premiere) == 1  # défaut confirmé : 15 colonnes fusionnées en une
-
+premiere = next(wb.active.iter_rows(values_only=True))
+assert len(premiere) == 1
 # Scission et reconstruction, puis validation cellule par cellule
-reconstruit = premiere[0].split(";")
-diff = (reconstruit != attendu_csv)  # 0 différence sur 64 500 valeurs
+diff = (premiere[0].split(";") != attendu_csv)  # 0 différence sur 64 500 valeurs
 ```
 
 Le même audit existe pour la Partie III : 18 102 lignes brutes, 47 incomplètes
@@ -929,17 +967,14 @@ et 2 pH impossibles écartés — 18 053 relevés retenus, décision documentée
 
 ## Annexe B — Matrices de confusion des cinq modèles
 
-Matrices complètes sur le jeu de test (860 observations) dans
-`results/classification/confusion_matrices/` : une par modèle
-(cm_knn, cm_régression, cm_arbre, cm_gaussiannb, cm_random) plus
-cm_finale_avec_totaux (Question 18). La hiérarchie des modèles tient aux
-erreurs entre classes adjacentes (1↔2), jamais aux confusions extrêmes (0↔2).
+Matrices du jeu de test (860 observations) dans
+`results/classification/confusion_matrices/` : une par modèle, plus
+`cm_finale_avec_totaux`. La hiérarchie tient aux erreurs entre classes
+adjacentes (1↔2), pas aux confusions extrêmes (0↔2).
 
 ## Annexe C — Reproductibilité et preuves
 
-Graine unique 42 dans tous les modules ; jeux consignés par SHA-256 ;
-trois notebooks exécutables de bout en bout (0 erreur) ; 59 tests pytest ;
-CI GitHub Actions rejouant à chaque push la non-régression des métriques à
-1e-6 près, les artefacts et l'API. La **matrice de conformité**
-(`rapport_final/matrice_conformite.csv`) croise les 64 exigences
-institutionnelles avec leurs preuves — toutes « Conforme ».
+Graine unique 42 ; jeux consignés par SHA-256 ; notebooks exécutables
+(0 erreur) ; 59 tests pytest ; CI rejouant la non-régression à 1e-6 près.
+La **matrice de conformité** (`rapport_final/`) croise exigences et preuves :
+toutes « Conforme ».

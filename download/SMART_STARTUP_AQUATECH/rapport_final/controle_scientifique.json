@@ -622,5 +622,11 @@
     "rapport": 40.44,
     "reel": 40.44,
     "statut": "OK"
+  },
+  {
+    "verification": "Harmonisation : aucune proportion brute 0,xxxx dans les tableaux du rapport",
+    "rapport": "0 occurrence",
+    "reel": "0 occurrence(s) []",
+    "statut": "OK"
   }
 ]

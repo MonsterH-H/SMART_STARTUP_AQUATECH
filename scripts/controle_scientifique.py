@@ -242,6 +242,15 @@ check("Résumé MAE 42,12", 42.12, round(lin["mae_test"], 2), 0.005)
 check("Résumé R2 70,07", 70.07, round(lin["r2_test"] * 100, 2), 0.005)
 check("Résumé silhouette 40,44", 40.44, round(km["silhouette"] * 100, 2), 0.005)
 
+
+# ============ HARMONISATION : aucune proportion brute dans les tableaux du rapport ============
+import re as _re
+rap = (ROOT / "rapport_final" / "rapport_final_aquatech.md").read_text(encoding="utf-8")
+props_brutes = [m.group(0) for m in _re.finditer(r"\| 0,[0-9]{4}", rap)]
+verifs.append({"verification": "Harmonisation : aucune proportion brute 0,xxxx dans les tableaux du rapport",
+               "rapport": "0 occurrence", "reel": f"{len(props_brutes)} occurrence(s) {props_brutes[:3]}",
+               "statut": "OK" if not props_brutes else "ÉCART"})
+
 # ============ RÉSULTAT ============
 ecarts = [v for v in verifs if v["statut"] == "ÉCART"]
 print(f"Vérifications totales : {len(verifs)}")

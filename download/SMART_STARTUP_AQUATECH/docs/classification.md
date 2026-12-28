@@ -637,24 +637,24 @@ correspondance documentée [1] ; le fichier seul ne suffirait pas à l'établir.
 
 | Modèle | Accuracy | Précision macro | Rappel macro | F1 macro |
 |---|---|---|---|---|
-| KNN (k = 5) + StandardScaler | 0,8558 | 0,8821 | 0,8622 | 0,8477 |
-| Régression logistique + StandardScaler | 0,8140 | 0,8137 | 0,8190 | 0,8080 |
-| Arbre de décision (prof. 5) | 0,9233 | 0,9280 | 0,9248 | 0,9241 |
-| GaussianNB (var_smoothing = 1e-9) | 0,8698 | 0,8922 | 0,8756 | 0,8640 |
-| Random Forest (100 arbres) | **0,9872** | **0,9873** | **0,9874** | **0,9873** |
+| KNN (k = 5) + StandardScaler | 85,58 % | 88,21 % | 86,22 % | 84,77 % |
+| Régression logistique + StandardScaler | 81,40 % | 81,37 % | 81,90 % | 80,80 % |
+| Arbre de décision (prof. 5) | 92,33 % | 92,80 % | 92,48 % | 92,41 % |
+| GaussianNB (var_smoothing = 1e-9) | 86,98 % | 89,22 % | 87,56 % | 86,40 % |
+| Random Forest (100 arbres) | **98,72 %** | **98,73 %** | **98,74 %** | **98,73 %** |
 
 La **figure comparative** demandée (Figure 7, `07_comparaison_modeles.png`) présente, pour chaque
 modèle, quatre barres (accuracy, précision macro, rappel macro, F1 macro) avec valeurs numériques,
 légende complète et interprétation ci-dessous.
 
 **Interprétation.** Le Random Forest domine nettement et surtout **uniformément** : ses quatre
-métriques sont égales à ±0,0002, signe d'un modèle performant sur toutes les classes (rappels :
+métriques sont égales à ± 0,02 point de pourcentage près, signe d'un modèle performant sur toutes les classes (rappels :
 0,989 / 0,993 / 0,980). L'arbre bridé à 5 niveaux est homogène mais plafonné (0,92). KNN et
 GaussianNB affichent un F1 macro nettement inférieur à leur accuracy (0,85 et 0,86 contre 0,86 et
 0,87) : le rappel de la classe 2 les pénalise — exactement le défaut que le F1 macro est conçu pour
 révéler (question 4). La régression logistique ferme la marche (0,81) : résultat attendu d'un modèle
 linéaire face à une structure par plages non monotones (question 6) — l'expérience V3c le confirme
-en faisant grimper ce même modèle à 0,9415 en CV dès que des termes d'interaction d'ordre 2 lui
+en faisant grimper ce même modèle à 94,15 % en validation croisée dès que des termes d'interaction d'ordre 2 lui
 permettent d'exprimer des frontières par intervalles.
 
 **Diagnostic de généralisation complémentaire (validation croisée sur le train uniquement).**
@@ -664,21 +664,21 @@ permettent d'exprimer des frontières par intervalles.
 
 | Modèle | F1 macro CV (moy ± std) | Accuracy CV | F1 par fold |
 |---|---|---|---|
-| KNN (k = 5) | 0,8790 ± 0,0146 | 0,8828 | 0,8714 ; 0,8751 ; 0,8918 ; 0,8986 ; 0,8578 |
-| Régression logistique | 0,8289 ± 0,0107 | 0,8334 | 0,8152 ; 0,8387 ; 0,8386 ; 0,8357 ; 0,8164 |
-| Arbre (prof. 5) | 0,9197 ± 0,0066 | 0,9189 | 0,9151 ; 0,9181 ; 0,9194 ; 0,9324 ; 0,9137 |
-| GaussianNB | 0,8914 ± 0,0171 | 0,8942 | 0,8815 ; 0,8897 ; 0,9071 ; 0,9128 ; 0,8658 |
-| Random Forest | **0,9922 ± 0,0052** | **0,9922** | 0,9842 ; 0,9899 ; 0,9986 ; 0,9971 ; 0,9914 |
+| KNN (k = 5) | 87,90 % ± 1,46 % | 88,28 % | 87,14 % ; 87,51 % ; 89,18 % ; 89,86 % ; 85,78 % |
+| Régression logistique | 82,89 % ± 1,07 % | 83,34 % | 81,52 % ; 83,87 % ; 83,86 % ; 83,57 % ; 81,64 % |
+| Arbre (prof. 5) | 91,97 % ± 0,66 % | 91,89 % | 91,51 % ; 91,81 % ; 91,94 % ; 93,24 % ; 91,37 % |
+| GaussianNB | 89,14 % ± 1,71 % | 89,42 % | 88,15 % ; 88,97 % ; 90,71 % ; 91,28 % ; 86,58 % |
+| Random Forest | **99,22 % ± 0,52 %** | **99,22 %** | 98,42 % ; 98,99 % ; 99,86 % ; 99,71 % ; 99,14 % |
 
 **Diagnostic de sur/sous-apprentissage** (écarts entraînement–test et courbes, figures 11-12) :
-l'arbre est légèrement **sous-ajusté** par construction (profondeur 5 imposée ; test 0,9233 >
-train 0,9206, et la courbe de validation montre un gain jusqu'à une profondeur de 9-11) ; le KNN
+l'arbre est légèrement **sous-ajusté** par construction (profondeur 5 imposée ; test 92,33 % >
+train 92,06 %, et la courbe de validation montre un gain jusqu'à une profondeur de 9-11) ; le KNN
 présente un surapprentissage modéré (écart 0,053) ; la régression logistique est sous-ajustée
 **structurellement** (hypothèse de linéarité, pas un problème de quantité de données) ; le Random
 Forest affiche un entraînement parfait (1,000) mais une CV à 0,992 ± 0,005 — un écart inférieur à
 1 point et une excellente CV : ce score d'entraînement reflète la variance des arbres profonds
 agrégés, **pas un surapprentissage pathologique**, comme le confirment la validation croisée
-imbriquée (0,9928 ± 0,0044) et la stabilité inter-folds.
+imbriquée (99,28 % ± 0,44 point) et la stabilité inter-folds.
 
 **Résultats de la recherche expérimentale (V1 à V6).** Chaque hypothèse a été testée sur les mêmes
 folds ; le Tableau 12 résume les variantes et les décisions (détails complets et gains dans
@@ -686,47 +686,47 @@ folds ; le Tableau 12 résume les variantes et les décisions (détails complets
 
 **Tableau 12 — Expérimentations V1–V6 (F1 macro en validation croisée, train uniquement).**
 
-| Version | Hypothèse / modification | Modèle | F1 macro CV (moy ± std) | Gain vs baseline RF (0,9922) | Décision |
+| Version | Hypothèse / modification | Modèle | F1 macro CV (moy ± std) | Gain vs baseline RF (99,22 %) | Décision |
 |---|---|---|---|---|---|
-| V1-a | RobustScaler au lieu de StandardScaler | KNN | 0,8830 ± 0,0138 | −0,109 | Retenu pour la grille V5 du KNN (meilleur scaler pour KNN) |
-| V1-b/c | log1p (+ Standard ou Robust) | KNN | 0,8702 / 0,8735 | −0,12 | Rejeté (dégrade KNN) |
-| V1-d | log1p avant GaussianNB | GaussianNB | 0,9015 ± 0,0184 | −0,091 | Amélioration réelle du modèle (+0,010) ; ne change pas la hiérarchie |
-| V1-e | log1p pour la régression logistique | LogReg | 0,8400 ± 0,0115 | −0,152 | Idem (+0,011) |
-| V2-a/b | Winsorisation k = 3 / k = 1,5 | KNN | 0,8826 / 0,8617 | −0,110 / −0,131 | **Rejeté** : la winsorisation agressive dégrade (les extrêmes informent la classe 2) |
-| V2-c | Winsorisation k = 3 avant RF | RF | 0,9922 ± 0,0052 | 0,000 | Neutre — arbres insensibles aux échelles/queues |
-| V2-d/e | Suppression des pH > 14 (train seul) | KNN / RF | 0,8809 / 0,9922 ± 0,0030 | — / −0,000 | Quasi neutre ; **aucune suppression retenue** dans le pipeline final |
-| V3-a/b | Ratios Ca/dureté, Ca/alcalinité, DO×DBO | KNN / RF | 0,8764 / 0,9931 ± 0,0042 | −0,116 / **+0,0009** | **Rejeté** : gain dans le bruit ; la génération n'a pas introduit de dépendance exploitable |
-| V3-c | Polynômes d'ordre 2 | LogReg | **0,9415 ± 0,0067** | −0,051 | Retenu comme **preuve de non-linéarité** (+0,11 pour ce modèle) |
-| V4-a/b | SelectKBest MI k = 6 / k = 8 | RF | 0,9072 / 0,9361 | −0,085 / −0,056 | **Rejeté** : la sélection détruit du signal réel |
-| V4-c | RFE (8 variables) | RF | 0,9662 ± 0,0109 | −0,026 | **Rejeté** (idem) |
-| V4-d | SelectKBest k = 6 | KNN | 0,8537 ± 0,0043 | −0,139 | **Rejeté** (idem) |
-| V5 | GridSearchCV (grilles raisonnables) | KNN | 0,8903 ± 0,0123 (k=3, RobustScaler) | −0,102 | Candidat optimisé |
-| V5 | idem | LogReg | 0,8312 ± 0,0120 (C=100) | −0,161 | Candidat optimisé |
-| V5 | idem | Arbre | **0,9891 ± 0,0057** (prof. illimitée, entropy) | −0,003 | Candidat optimisé — confirme le sous-ajustement de la profondeur 5 |
-| V5 | idem | GaussianNB | 0,8978 ± 0,0184 (var_smoothing=1e-8) | −0,094 | Candidat optimisé |
-| V5 | idem | RF | **0,9928 ± 0,0044** (250 arbres, max_features=√) | +0,0006 | Candidat optimisé |
-| V6 | Modèles complémentaires | ExtraTrees | 0,9621 ± 0,0069 | −0,030 | Documenté, non retenu |
-| V6 | idem | GradientBoosting | 0,9940 ± 0,0033 | +0,0018 | Documenté |
-| V6 | idem | **HistGradBoosting** | **0,9960 ± 0,0023** | **+0,0038** | Meilleur score CV — testé contre la baseline en V7 |
-| V6 | idem | Voting (RF+ET+GB) | 0,9954 ± 0,0028 | +0,0032 | Documenté |
+| V1-a | RobustScaler au lieu de StandardScaler | KNN | 88,30 % ± 1,38 % | −10,9 points | Retenu pour la grille V5 du KNN (meilleur scaler pour KNN) |
+| V1-b/c | log1p (+ Standard ou Robust) | KNN | 87,02 % / 87,35 % | −12,0 points | Rejeté (dégrade KNN) |
+| V1-d | log1p avant GaussianNB | GaussianNB | 90,15 % ± 1,84 % | −9,1 points | Amélioration réelle du modèle (+1,0 point) ; ne change pas la hiérarchie |
+| V1-e | log1p pour la régression logistique | LogReg | 84,00 % ± 1,15 % | −15,2 points | Idem (+1,1 points) |
+| V2-a/b | Winsorisation k = 3 / k = 1,5 | KNN | 88,26 % / 86,17 % | −11,0 / −13,1 points | **Rejeté** : la winsorisation agressive dégrade (les extrêmes informent la classe 2) |
+| V2-c | Winsorisation k = 3 avant RF | RF | 99,22 % ± 0,52 % | 0,0 point | Neutre — arbres insensibles aux échelles/queues |
+| V2-d/e | Suppression des pH > 14 (train seul) | KNN / RF | 88,09 % / 99,22 % ± 0,30 % | — / −0,0 points point | Quasi neutre ; **aucune suppression retenue** dans le pipeline final |
+| V3-a/b | Ratios Ca/dureté, Ca/alcalinité, DO×DBO | KNN / RF | 87,64 % / 99,31 % ± 0,42 % | −11,6 / **+10,0 points point** | **Rejeté** : gain dans le bruit ; la génération n'a pas introduit de dépendance exploitable |
+| V3-c | Polynômes d'ordre 2 | LogReg | **94,15 % ± 0,67 %** | −5,1 points | Retenu comme **preuve de non-linéarité** (+11,0 points pour ce modèle) |
+| V4-a/b | SelectKBest MI k = 6 / k = 8 | RF | 90,72 % / 93,61 % | −8,5 points / −5,6 points | **Rejeté** : la sélection détruit du signal réel |
+| V4-c | RFE (8 variables) | RF | 96,62 % ± 1,09 % | −2,6 points | **Rejeté** (idem) |
+| V4-d | SelectKBest k = 6 | KNN | 85,37 % ± 0,43 % | −13,9 points | **Rejeté** (idem) |
+| V5 | GridSearchCV (grilles raisonnables) | KNN | 89,03 % ± 1,23 % (k=3, RobustScaler) | −10,2 points | Candidat optimisé |
+| V5 | idem | LogReg | 83,12 % ± 1,20 % (C=100) | −16,1 points | Candidat optimisé |
+| V5 | idem | Arbre | **98,91 % ± 0,57 %** (prof. illimitée, entropy) | −0,3 points | Candidat optimisé — confirme le sous-ajustement de la profondeur 5 |
+| V5 | idem | GaussianNB | 89,78 % ± 1,84 % (var_smoothing=1e-8) | −9,4 points | Candidat optimisé |
+| V5 | idem | RF | **99,28 % ± 0,44 %** (250 arbres, max_features=√) | +6,0 points % | Candidat optimisé |
+| V6 | Modèles complémentaires | ExtraTrees | 96,21 % ± 0,69 % | −3,0 points | Documenté, non retenu |
+| V6 | idem | GradientBoosting | 99,40 % ± 0,33 % | +18,0 points % | Documenté |
+| V6 | idem | **HistGradBoosting** | **99,60 % ± 0,23 %** | **+38,0 points %** | Meilleur score CV — testé contre la baseline en V7 |
+| V6 | idem | Voting (RF+ET+GB) | 99,54 % ± 0,28 % | +32,0 points % | Documenté |
 
 **Tableau 13 — Sélection finale (V7).**
 
 | Pipeline | F1 macro CV | Écart entraînement–CV | Test (évaluation unique) | Décision |
 |---|---|---|---|---|
-| **Random Forest baseline (100 arbres)** | 0,9922 ± 0,0052 | 1,000 → 0,992 (écart 0,8 pt) | accuracy 0,9872 ; F1 macro 0,9873 | **Pipeline final retenu** |
-| HistGradBoosting (V6) | 0,9960 ± 0,0023 | 1,000 → 0,996 | non évalué sur le test (candidat rejeté avant l'évaluation finale) | Rejeté : gain non significatif |
+| **Random Forest baseline (100 arbres)** | 99,22 % ± 0,52 % | 1,000 → 0,992 (écart 0,8 pt) | accuracy 98,72 % ; F1 macro 98,73 % | **Pipeline final retenu** |
+| HistGradBoosting (V6) | 99,60 % ± 0,23 % | 1,000 → 0,996 | non évalué sur le test (candidat rejeté avant l'évaluation finale) | Rejeté : gain non significatif |
 
 **Test statistique apparié (V7).** Sur les 5 mêmes folds, HistGradBoosting surpasse la baseline RF
-de +0,0037 en moyenne ([+0,0101 ; +0,0058 ; 0,0000 ; +0,0014 ; +0,0014]), mais le test de Wilcoxon
-apparié donne **p = 0,0625** (t apparié : p = 0,114) — non significatif au seuil de 5 % ; avec 5
-folds, 0,0625 est d'ailleurs la plus petite p-value atteignable, donc le test manque de puissance
+de +0,37 % en moyenne ([+1,01 % ; +0,58 % ; 0,00 % ; +0,14 % ; +0,14 %]), mais le test de Wilcoxon
+apparié donne **p = 6,25 %** (t apparié : p = 0,114) — non significatif au seuil de 5 % ; avec 5
+folds, 6,25 % est d'ailleurs la plus petite p-value atteignable, donc le test manque de puissance
 pour trancher. **Décision argumentée** : conformément à la règle qui interdit de sélectionner sur un
 score maximal isolé, la **baseline RF est conservée** : elle est quasi équivalente en performance,
 plus simple (hyperparamètres imposés par le cahier), interprétable (`feature_importances_`, arbre
 lisible), déjà évaluée selon le protocole, et son gain de complexité par rapport à HistGradBoosting
 est nul en bénéfice démontré. La **validation croisée imbriquée** (5 externes × 5 internes) estime le
-processus complet de réglage à **0,9928 ± 0,0044** — cohérente avec la CV simple : pas de biais
+processus complet de réglage à **99,28 % ± 0,44 %** — cohérente avec la CV simple : pas de biais
 d'optimisme mesurable.
 
 **Robustesse et incertitude (modèle final et baseline).** Bootstrap du test (B = 1 000) : F1 macro
@@ -881,8 +881,8 @@ biologique — surtout sur un jeu synthétique dont la cible fut construite par 
 `random_state=42`), sans standardisation. La recommandation ne repose pas sur le score seul mais
 sur un faisceau de critères :
 
-1. **Performance** : F1 macro test 0,9873, accuracy 0,9872 ; CV 0,9922 ± 0,0052 ; CV imbriquée
-   0,9928 ± 0,0044 — le meilleur ou quasi-meilleur sur toutes les métriques.
+1. **Performance** : F1 macro test 98,73 %, accuracy 98,72 % ; CV 99,22 % ± 0,52 % ; CV imbriquée
+   99,28 % ± 0,44 % — le meilleur ou quasi-meilleur sur toutes les métriques.
 2. **Erreurs qui comptent pour l'usage** : rappel **homogène** par classe (0,989 / 0,993 / 0,980) ;
    si la classe 2 est la « mauvaise » qualité [1], le modèle ne sacrifie pas la classe à risque —
    critère décisif pour un service d'alerte (6 fausses alertes manquées sur 300, contre 41 % pour
@@ -893,7 +893,7 @@ sur un faisceau de critères :
    confiance ≥ 0,99, utiles pour filtrer les alertes).
 4. **Complexité et interprétabilité** : deux hyperparamètres actifs, entraînement en 0,9 s,
    importances directement disponibles ; l'alternative mieux placée en CV (HistGradBoosting,
-   0,9960) n'apporte **aucun gain statistiquement significatif** (Wilcoxon apparié p = 0,0625) et
+   99,60 %) n'apporte **aucun gain statistiquement significatif** (Wilcoxon apparié p = 6,25 %) et
    coûte l'interprétabilité et la conformité au cahier — elle est écartée en connaissance de cause.
 5. **Conformité** : le modèle retenu est exactement la baseline imposée par le cahier pédagogique ;
    aucune optimisation n'a été substituée aux résultats officiels.
@@ -925,7 +925,7 @@ sur un faisceau de critères :
 
 | Bruit relatif (× écart-type) | 0 % | 1 % | 2 % | 5 % | 10 % |
 |---|---|---|---|---|---|
-| F1 macro sur test | 0,9873 | 0,9667 | 0,9338 | 0,8255 | 0,6660 |
+| F1 macro sur test | 98,73 % | 96,67 % | 93,38 % | 82,55 % | 66,60 % |
 
 **Tableau 19 — Les 11 erreurs du modèle final** (extrait ; fichier complet :
 `results/erreurs_modele_final.csv`).
@@ -993,7 +993,7 @@ métrologiques à lever avant tout pilote réel.
 découlent directement des mesures de ce rapport ; ils constituent la feuille de route que
 recommande le groupe 5, par ordre de priorité :
 
-1. **Ne pas déployer en l'état.** Les métriques (0,9872) valent pour le jeu synthétique ; aucune
+1. **Ne pas déployer en l'état.** Les métriques (98,72 %) valent pour le jeu synthétique ; aucune
    décision d'exploitation ne doit reposer sur le modèle actuel seul.
 2. **Prioriser la métrologie avant le modèle.** La robustesse mesurée (Tableau 18) montre un F1
    macro à 0,93 dès 2 % de bruit relatif et 0,67 à 10 % : capteurs calibrés (dérive < 1-2 %),
@@ -1035,10 +1035,10 @@ de généralisation, recherche expérimentale V0–V7 de 24 pipelines, vérifica
 manuelle exacte des métriques, explicabilité et analyse critique.
 
 **Résultats saillants** : le modèle recommandé est la **Random Forest baseline (100 arbres)** —
-accuracy 0,9872, F1 macro 0,9873 sur le test, rappel homogène sur les trois classes, CV 0,9922 ±
-0,0052, CV imbriquée 0,9928 ± 0,0044, calibration exploitable en production (confiance ≥ 0,99 ⇒
+accuracy 98,72 %, F1 macro 98,73 % sur le test, rappel homogène sur les trois classes, CV 99,22 % ±
+0,52 %, CV imbriquée 99,28 % ± 0,44 %, calibration exploitable en production (confiance ≥ 0,99 ⇒
 100 % d'exactitude observée). Les alternatives plus complexes n'apportent aucun gain
-statistiquement significatif (p = 0,0625) et ont été documentées puis écartées — décision
+statistiquement significatif (p = 6,25 %) et ont été documentées puis écartées — décision
 argumentée, conforme à l'exigence de ne pas poursuivre le score maximal. Les six variables les
 plus influentes sont H2S, DBO, oxygène dissous, turbidité, nitrite et ammoniac.
 
@@ -1154,7 +1154,7 @@ de ces références ne décrit le jeu de données étudié, qui est couvert par 
 | 14 | Principe des modèles, hyperparamètres imposés/effectifs | 5 modèles entraînés réellement | Tableau 9 ; valeurs effectives détaillées | Tableau 9 | Traité |
 | 15 | Transformation vs entraînement vs prédiction | Distinction + illustration du pipeline KNN | Code illustré ; anti-fuite démontré | §I.4-Q15 | Traité |
 | 16 | Matrices de confusion, classes reconnues/confondues, explication métier | 5 matrices sur le même test + figure | Erreurs concentrées classe 2→{0,1} ; lecture métier appuyée sur [1] | Figure 8 ; §I.5-Q16 | Traité |
-| 17 | Métriques Python, une ligne par modèle, figure comparative légendée | accuracy, précision/rappel/F1 macro + Figure 7 | Tableau 10 ; RF 0,9873 ; interprétation | Tableau 10 ; Figure 7 | Traité |
+| 17 | Métriques Python, une ligne par modèle, figure comparative légendée | accuracy, précision/rappel/F1 macro + Figure 7 | Tableau 10 ; RF 98,73 % ; interprétation | Tableau 10 ; Figure 7 | Traité |
 | 18 | Reproduction d'une matrice avec totaux | Tableau 3×3 + totaux marginaux | Tableau 14 (matrice du modèle final) | Tableau 14 | Traité |
 | 19 | Formules, calculs manuels, convention 0/0, comparaison au code | Calculs OvR manuels + safe_div + cas factice + assert | Écart manuel/scikit-learn = 0 (Tableau 16) ; convention 0 = zero_division=0 | §I.6-Q19 ; Tableaux 15-16 | Traité |
 | 20 | Modèle recommandé, limites discutées | Critères multiples (performance, erreurs métier, stabilité, robustesse, parcimonie) | RF baseline retenue ; 7 limites discutées ; Tableaux 18-19 | §I.7-Q20 | Traité |
@@ -1182,40 +1182,40 @@ sont des moyennes de validation croisée **sur le train uniquement**.
 
 | Version | Hypothèse / modification | Modèle | F1 macro CV (moy ± std) | Écart train–CV | Accuracy test | F1 macro test | Gain vs V0 (CV) | Décision |
 |---|---|---|---|---|---|---|---|---|
-| V0 | Baseline officielle (cahier) | RF(100) | 0,9922 ± 0,0052 | +0,008 | 0,9872 | 0,9873 | — | **Référence conservée** |
-| V0 | Baseline officielle | KNN(5) | 0,8790 ± 0,0146 | +0,028 | 0,8558 | 0,8477 | — | Baseline documentée |
-| V0 | Baseline officielle | LogReg | 0,8289 ± 0,0107 | +0,007 | 0,8140 | 0,8080 | — | Baseline documentée |
-| V0 | Baseline officielle | Arbre prof. 5 | 0,9197 ± 0,0066 | +0,002 | 0,9233 | 0,9241 | — | Baseline documentée |
-| V0 | Baseline officielle | GaussianNB | 0,8914 ± 0,0171 | −0,001 | 0,8698 | 0,8640 | — | Baseline documentée |
-| V1a | RobustScaler | KNN(5) | 0,8830 ± 0,0138 | +0,031 | — | — | −0,109 | Retenu pour grille V5 KNN |
-| V1b | log1p + StandardScaler | KNN(5) | 0,8702 ± 0,0132 | +0,030 | — | — | −0,122 | Rejeté |
-| V1c | log1p + RobustScaler | KNN(5) | 0,8735 ± 0,0148 | +0,027 | — | — | −0,119 | Rejeté |
-| V1d | log1p | GaussianNB | 0,9015 ± 0,0184 | +0,008 | — | — | −0,091 | Amélioration du modèle, non décisif |
-| V1e | log1p + StandardScaler | LogReg | 0,8400 ± 0,0115 | +0,006 | — | — | −0,152 | Idem |
-| V2a | Winsorisation k = 3 | KNN(5) | 0,8826 ± 0,0131 | +0,024 | — | — | −0,110 | Neutre, non retenu |
-| V2b | Winsorisation k = 1,5 | KNN(5) | 0,8617 ± 0,0113 | +0,023 | — | — | −0,131 | **Rejeté** (les extrêmes informent) |
-| V2c | Winsorisation k = 3 | RF(100) | 0,9922 ± 0,0052 | +0,008 | — | — | 0,000 | Neutre, non retenu |
-| V2d | Suppression pH > 14 (train) | KNN(5) | 0,8809 ± 0,0091 | +0,023 | — | — | −0,111 | Neutre, non retenu |
-| V2e | Suppression pH > 14 (train) | RF(100) | 0,9922 ± 0,0030 | +0,008 | — | — | −0,000 | Neutre, non retenu |
-| V3a | Ratios chimiques + interaction | KNN(5) | 0,8764 ± 0,0116 | +0,028 | — | — | −0,116 | Rejeté |
-| V3b | Ratios chimiques + interaction | RF(100) | 0,9931 ± 0,0042 | +0,007 | — | — | +0,0009 | Rejeté (bruit) |
-| V3c | Polynômes d'ordre 2 | LogReg | 0,9415 ± 0,0067 | −0,004 | — | — | −0,051 | Preuve de non-linéarité |
-| V4a | SelectKBest MI k = 6 | RF(100) | 0,9072 ± 0,0023 | +0,085 | — | — | −0,085 | **Rejeté** |
-| V4b | SelectKBest MI k = 8 | RF(100) | 0,9361 ± 0,0094 | +0,056 | — | — | −0,056 | **Rejeté** |
-| V4c | RFE (8 variables) | RF(100) | 0,9662 ± 0,0109 | +0,026 | — | — | −0,026 | **Rejeté** |
-| V4d | SelectKBest MI k = 6 | KNN(5) | 0,8537 ± 0,0043 | +0,048 | — | — | −0,139 | **Rejeté** |
-| V5 | GridSearchCV (grille 72 comb.) | KNN | 0,8903 ± 0,0123 | +0,014 | — | — | −0,102 | Candidat optimisé (k=3, Robust) |
-| V5 | GridSearchCV (25 comb.) | LogReg | 0,8312 ± 0,0120 | +0,007 | — | — | −0,161 | Candidat optimisé (C=100) |
-| V5 | GridSearchCV (48 comb.) | Arbre | 0,9891 ± 0,0057 | +0,011 | — | — | −0,003 | Candidat optimisé (prof. libre) |
-| V5 | GridSearchCV (8 comb.) | GaussianNB | 0,8978 ± 0,0184 | −0,006 | — | — | −0,094 | Candidat optimisé (1e-8) |
-| V5 | GridSearchCV (18 comb.) | RF | 0,9928 ± 0,0044 | +0,007 | — | — | +0,0006 | Candidat optimisé (250 arbres) |
-| V6 | Modèle complémentaire | ExtraTrees(300) | 0,9621 ± 0,0069 | +0,036 | — | — | −0,030 | Documenté, écarté |
-| V6 | Modèle complémentaire | GradientBoosting | 0,9940 ± 0,0033 | +0,006 | — | — | +0,0018 | Documenté |
-| V6 | Modèle complémentaire | HistGradBoosting | **0,9960 ± 0,0023** | +0,004 | — | — | +0,0038 | Candidat n°1 → V7 |
-| V6 | Modèle complémentaire | Voting (soft) | 0,9954 ± 0,0028 | +0,005 | — | — | +0,0032 | Documenté |
-| V7 | Test apparié vs baseline (5 folds) | HistGradBoosting | 0,9960 ± 0,0023 | — | — | — | +0,0037 | **Rejeté** : p = 0,0625 (non significatif) |
-| V7 | Validation croisée imbriquée (5×5, grille compacte RF) | RF | 0,9928 ± 0,0044 | — | — | — | — | Estimation non biaisée du protocole |
-| **V7-final** | **Évaluation finale unique sur le test intact** | **RF(100) baseline** | 0,9922 ± 0,0052 | +0,008 | **0,9872** | **0,9873** | 0,000 | **Pipeline final retenu** |
+| V0 | Baseline officielle (cahier) | RF(100) | 99,22 % ± 0,52 % | +0,8 points | 98,72 % | 98,73 % | — | **Référence conservée** |
+| V0 | Baseline officielle | KNN(5) | 87,90 % ± 1,46 % | +2,8 points | 85,58 % | 84,77 % | — | Baseline documentée |
+| V0 | Baseline officielle | LogReg | 82,89 % ± 1,07 % | +0,7 points | 81,40 % | 80,80 % | — | Baseline documentée |
+| V0 | Baseline officielle | Arbre prof. 5 | 91,97 % ± 0,66 % | +0,2 points | 92,33 % | 92,41 % | — | Baseline documentée |
+| V0 | Baseline officielle | GaussianNB | 89,14 % ± 1,71 % | −0,1 points | 86,98 % | 86,40 % | — | Baseline documentée |
+| V1a | RobustScaler | KNN(5) | 88,30 % ± 1,38 % | +3,1 points | — | — | −10,9 points | Retenu pour grille V5 KNN |
+| V1b | log1p + StandardScaler | KNN(5) | 87,02 % ± 1,32 % | +3,0 points | — | — | −12,2 points | Rejeté |
+| V1c | log1p + RobustScaler | KNN(5) | 87,35 % ± 1,48 % | +2,7 points | — | — | −11,9 points | Rejeté |
+| V1d | log1p | GaussianNB | 90,15 % ± 1,84 % | +0,8 points | — | — | −9,1 points | Amélioration du modèle, non décisif |
+| V1e | log1p + StandardScaler | LogReg | 84,00 % ± 1,15 % | +0,6 points | — | — | −15,2 points | Idem |
+| V2a | Winsorisation k = 3 | KNN(5) | 88,26 % ± 1,31 % | +2,4 points | — | — | −11,0 points | Neutre, non retenu |
+| V2b | Winsorisation k = 1,5 | KNN(5) | 86,17 % ± 1,13 % | +2,3 points | — | — | −13,1 points | **Rejeté** (les extrêmes informent) |
+| V2c | Winsorisation k = 3 | RF(100) | 99,22 % ± 0,52 % | +0,8 points | — | — | 0,0 point | Neutre, non retenu |
+| V2d | Suppression pH > 14 (train) | KNN(5) | 88,09 % ± 0,91 % | +2,3 points | — | — | −11,1 points | Neutre, non retenu |
+| V2e | Suppression pH > 14 (train) | RF(100) | 99,22 % ± 0,30 % | +0,8 points | — | — | −0,0 points | Neutre, non retenu |
+| V3a | Ratios chimiques + interaction | KNN(5) | 87,64 % ± 1,16 % | +2,8 points | — | — | −11,6 points | Rejeté |
+| V3b | Ratios chimiques + interaction | RF(100) | 99,31 % ± 0,42 % | +0,7 points | — | — | +9,0 points % | Rejeté (bruit) |
+| V3c | Polynômes d'ordre 2 | LogReg | 94,15 % ± 0,67 % | −0,4 points | — | — | −5,1 points | Preuve de non-linéarité |
+| V4a | SelectKBest MI k = 6 | RF(100) | 90,72 % ± 0,23 % | +8,5 points | — | — | −8,5 points | **Rejeté** |
+| V4b | SelectKBest MI k = 8 | RF(100) | 93,61 % ± 0,94 % | +5,6 points | — | — | −5,6 points | **Rejeté** |
+| V4c | RFE (8 variables) | RF(100) | 96,62 % ± 1,09 % | +2,6 points | — | — | −2,6 points | **Rejeté** |
+| V4d | SelectKBest MI k = 6 | KNN(5) | 85,37 % ± 0,43 % | +4,8 points | — | — | −13,9 points | **Rejeté** |
+| V5 | GridSearchCV (grille 72 comb.) | KNN | 89,03 % ± 1,23 % | +1,4 points | — | — | −10,2 points | Candidat optimisé (k=3, Robust) |
+| V5 | GridSearchCV (25 comb.) | LogReg | 83,12 % ± 1,20 % | +0,7 points | — | — | −16,1 points | Candidat optimisé (C=100) |
+| V5 | GridSearchCV (48 comb.) | Arbre | 98,91 % ± 0,57 % | +1,1 points | — | — | −0,3 points | Candidat optimisé (prof. libre) |
+| V5 | GridSearchCV (8 comb.) | GaussianNB | 89,78 % ± 1,84 % | −0,6 points | — | — | −9,4 points | Candidat optimisé (1e-8) |
+| V5 | GridSearchCV (18 comb.) | RF | 99,28 % ± 0,44 % | +0,7 points | — | — | +6,0 points % | Candidat optimisé (250 arbres) |
+| V6 | Modèle complémentaire | ExtraTrees(300) | 96,21 % ± 0,69 % | +3,6 points | — | — | −3,0 points | Documenté, écarté |
+| V6 | Modèle complémentaire | GradientBoosting | 99,40 % ± 0,33 % | +0,6 points | — | — | +18,0 points % | Documenté |
+| V6 | Modèle complémentaire | HistGradBoosting | **99,60 % ± 0,23 %** | +0,4 points | — | — | +38,0 points % | Candidat n°1 → V7 |
+| V6 | Modèle complémentaire | Voting (soft) | 99,54 % ± 0,28 % | +0,5 points | — | — | +32,0 points % | Documenté |
+| V7 | Test apparié vs baseline (5 folds) | HistGradBoosting | 99,60 % ± 0,23 % | — | — | — | +37,0 points % | **Rejeté** : p = 6,25 % (non significatif) |
+| V7 | Validation croisée imbriquée (5×5, grille compacte RF) | RF | 99,28 % ± 0,44 % | — | — | — | — | Estimation non biaisée du protocole |
+| **V7-final** | **Évaluation finale unique sur le test intact** | **RF(100) baseline** | 99,22 % ± 0,52 % | +0,008 | **98,72 %** | **98,73 %** | 0,000 | **Pipeline final retenu** |
 
 **Synthèse des expériences rejetées et retenues** : retenus — baseline RF (pipeline final),
 RobustScaler pour le KNN optimisé (V1a), log1p pour GaussianNB/LogReg (améliorations réelles mais
@@ -1306,7 +1306,7 @@ ne réentraîne jamais pendant les requêtes.
 reproductibles depuis la racine du dépôt :
 
 - `python scripts/train.py` — entraîne les 5 modèles et affiche les métriques : identiques
-  au notebook (accuracy RF 0,9872 ; matrice [[277,0,3],[0,278,2],[3,3,294]]).
+  au notebook (accuracy RF 98,72 % ; matrice [[277,0,3],[0,278,2],[3,3,294]]).
 - `python scripts/evaluate.py` — compare chaque métrique à `results/metrics/` et échoue
   (exit 1) si un écart dépasse 1e-6 : contrôle de non-régression.
 - `python scripts/export_models.py` — export complet + rechargement en processus neuf.

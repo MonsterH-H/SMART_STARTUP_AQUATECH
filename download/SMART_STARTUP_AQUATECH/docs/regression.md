@@ -167,16 +167,16 @@ jeu**, donc pas d'effectifs par modalité à présenter.
 Tableau complet (consigné dans `results/regression/correlations_cible.csv`), classé par
 |r| décroissant :
 
-| Variable | Moyenne | Écart-type | Corrélation (Pearson) | Signe |
+| Variable | Moyenne | Écart-type | Coefficient de corrélation (Pearson) | Lecture |
 |---|---|---|---|---|
-| `Weight.g` | 504,96 | 147,76 | **+0,794** | positif |
-| `Length.cm` | 39,82 | 10,03 | +0,234 | positif |
-| `Cost.TL` | 49,61 | 18,89 | +0,175 | positif |
-| `Height.cm` | 8,04 | 2,05 | +0,042 | positif |
-| `Age.years` | 9,89 | 5,52 | +0,030 | positif |
-| `Quality Score` | 49,57 | 28,37 | −0,019 | négatif |
-| `Season Availability` | 0,55 | 0,26 | +0,017 | positif |
-| `Width.cm` | 9,90 | 3,02 | −0,009 | négatif |
+| `Weight.g` | 504,96 | 147,76 | **+0,794** | liaison forte et croissante |
+| `Length.cm` | 39,82 | 10,03 | +0,234 | liaison modérée |
+| `Cost.TL` | 49,61 | 18,89 | +0,175 | liaison faible |
+| `Height.cm` | 8,04 | 2,05 | +0,042 | négligeable |
+| `Age.years` | 9,89 | 5,52 | +0,030 | négligeable |
+| `Quality Score` | 49,57 | 28,37 | −0,019 | négligeable |
+| `Season Availability` | 0,55 | 0,26 | +0,017 | négligeable |
+| `Width.cm` | 9,90 | 3,02 | −0,009 | négligeable |
 
 **Interprétation des valeurs les plus fortes (sans conclure à une causalité)** : le
 **poids** domine (r = +0,794 ; Spearman ρ = +0,779, robuste aux extrêmes) : un poisson
