@@ -39,10 +39,49 @@ const CM = 567;
 const BODY = 22;
 const LIGNE15 = 360;
 
-const md = fs.readFileSync(SRC, "utf-8");
+const RAW_MD = fs.readFileSync(SRC, "utf-8");
+
+// ---------------------------------------------------------------- jointeur de paragraphes
+// Le MD source est coupé à ~80 colonnes ; on fusionne les lignes d'un même
+// paragraphe (séparé par lignes vides) pour que l'emphase multi-lignes
+// (*note*, **gras**) soit convertie et non rendue littéralement.
+// Sections « une entrée par ligne » exclues ; blocs de code intouchés.
+const NO_JOIN = new Set(["Liste des figures", "Liste des tableaux", "Liste des abréviations"]);
+function preprocess(md) {
+  const out = [];
+  let cur = [];
+  let inCode = false, noJoin = false;
+  const flush = () => { if (cur.length) { out.push(cur.join(" ").replace(/\s+/g, " ").trim()); cur = []; } };
+  for (const L of md.split("\n")) {
+    const t = L.trim();
+    if (t.startsWith("```")) { flush(); inCode = !inCode; out.push(L); continue; }
+    if (inCode) { out.push(L); continue; }
+    if (t.startsWith("# ")) { flush(); noJoin = NO_JOIN.has(t.slice(2).trim()); out.push(L); continue; }
+    if (noJoin) { out.push(L); continue; }
+    if (t === "") { flush(); continue; }
+    if (t.startsWith("|") || t.startsWith("[[FIGURE:") || t.startsWith("## ") || t.startsWith("### ") || t.startsWith("- ") || /^\d+\.\s/.test(t)) {
+      flush();
+      if (t.startsWith("- ")) { cur = [t]; } // item de liste : nouveau paragraphe avec ses continuations
+      else out.push(L);
+      continue;
+    }
+    cur.push(t);
+  }
+  flush();
+  return out.join("\n");
+}
+const md = preprocess(RAW_MD);
 
 // ---------------------------------------------------------------- helpers
+// Typographie française : espace insécable avant : ; ! ? %, et dans les milliers.
+function fr(t) {
+  return t
+    .replace(/ ([!?;:])/g, "\u00A0$1")
+    .replace(/ %/g, "\u00A0%")
+    .replace(/(\d) (\d{3})(?!\d)/g, "$1\u00A0$2");
+}
 function inline(text) {
+  text = fr(text);
   const runs = [];
   const re = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
   let last = 0, m;
@@ -56,6 +95,14 @@ function inline(text) {
   }
   if (last < text.length) runs.push({ text: text.slice(last) });
   return runs;
+}
+
+// ---------------------------------------------------------------- titres des tableaux
+// Récupérés depuis la « Liste des tableaux » du MD, pour des légendes complètes.
+const tableTitles = {};
+for (const L of md.split("\n")) {
+  const m = L.trim().match(/^Tableau (\d+) — (.+) \(Partie [^)]+\)\.?$/);
+  if (m) tableTitles[Number(m[1])] = m[2].trim();
 }
 
 function mdTable(rows) {
@@ -152,8 +199,8 @@ function heading(text, level, opts = {}) {
     heading: lv[level],
     keepNext: true,
     keepLines: true,
-    children: [new TextRun({ text, font: HFONT, size: sizes[level], bold: true, color: VIOLET })],
-    spacing: { before: level === 1 ? 160 : 120, after: 60, line: LIGNE15 },
+    children: [new TextRun({ text: fr(text), font: HFONT, size: sizes[level], bold: true, color: VIOLET })],
+    spacing: { before: level === 1 ? 130 : 90, after: 60, line: LIGNE15 },
     alignment: AlignmentType.LEFT,
     ...opts.para,
   });
@@ -164,7 +211,6 @@ function renderBlocks(liste) {
   let inBiblio = false, inAnnexes = false;
   const titresPartie = {
     "I. Classification": ["I", "CLASSIFICATION"],
-    "I. Classification (suite)": null,
     "II. Régression": ["II", "RÉGRESSION"],
     "III. Clustering": ["III", "CLUSTERING"],
     "IV. Innovation et déploiement": ["IV", "INNOVATION ET DÉPLOIEMENT"],
@@ -173,7 +219,8 @@ function renderBlocks(liste) {
     if (b.type === "h1" && titresPartie[b.text]) {
       const [n, t] = titresPartie[b.text];
       out.push(new Paragraph({
-        children: [new TextRun({ text: `PARTIE ${n} — ${t}`, font: HFONT, size: 18, bold: true, color: "FFFFFF" })],
+        heading: HeadingLevel.HEADING_1,
+        children: [new TextRun({ text: fr(`PARTIE ${n} — ${t}`), font: HFONT, size: 18, bold: true, color: "FFFFFF" })],
         shading: { type: ShadingType.CLEAR, fill: VIOLET },
         alignment: AlignmentType.CENTER,
         pageBreakBefore: true,
@@ -221,19 +268,19 @@ function renderBlocks(liste) {
       try {
         const buf = fs.readFileSync(abs);
         const dim = imageSize(buf);
-        const maxPx = 380;
+        const maxPx = b.src.startsWith("figures/architecture/") ? 620 : 355;
         const ratio = Math.min(1, maxPx / dim.width);
         out.push(new Paragraph({
           alignment: AlignmentType.CENTER, keepNext: true,
-          spacing: { before: 60, after: 40 },
+          spacing: { before: 30, after: 30 },
           children: [new ImageRun({ data: buf, type: "png", transformation: { width: Math.round(dim.width * ratio), height: Math.round(dim.height * ratio) } })],
         }));
       } catch (e) {
         out.push(new Paragraph({ children: [new TextRun({ text: "[figure manquante : " + b.src + "]", font: CFONT, size: 18, color: "AA0000" })], alignment: AlignmentType.CENTER }));
       }
       out.push(new Paragraph({
-        alignment: AlignmentType.CENTER, spacing: { after: 80 },
-        children: [new TextRun({ text: `Figure ${rel} — ${b.caption}`, font: HFONT, size: 18, italics: true, color: GRIS })],
+        alignment: AlignmentType.CENTER, spacing: { after: 50 },
+        children: [new TextRun({ text: fr(`Figure ${rel} — ${b.caption}`), font: HFONT, size: 18, italics: true, color: GRIS })],
       }));
       continue;
     }
@@ -241,14 +288,14 @@ function renderBlocks(liste) {
       const rel = tabCounter++;
       out.push(mdTable(b.rows));
       out.push(new Paragraph({
-        alignment: AlignmentType.CENTER, spacing: { after: 120 },
-        children: [new TextRun({ text: `Tableau ${rel}`, font: HFONT, size: 18, italics: true, color: GRIS })],
+        alignment: AlignmentType.CENTER, spacing: { after: 90 },
+        children: [new TextRun({ text: fr(`Tableau ${rel}${tableTitles[rel] ? " — " + tableTitles[rel] : ""}`), font: HFONT, size: 18, italics: true, color: GRIS })],
       }));
       continue;
     }
     out.push(new Paragraph({
       children: inline(b.text).map((r) => new TextRun({ font: BFONT, size: inBiblio ? 20 : BODY, color: NOIR, ...r })),
-      spacing: inBiblio ? { line: 240, after: 20 } : { line: LIGNE15, after: 60 },
+      spacing: inBiblio ? { line: 240, after: 20 } : { line: LIGNE15, after: 50 },
       alignment: inBiblio ? AlignmentType.LEFT : AlignmentType.JUSTIFIED,
     }));
   }
@@ -272,13 +319,6 @@ function buildFront() {
       }));
       if (isSommaire) {
         out.push(new TableOfContents("Sommaire", { hyperlink: true, headingStyleRange: "1-2" }));
-        out.push(new Paragraph({
-          spacing: { before: 200 },
-          children: [new TextRun({
-            text: "Nota : ce sommaire est généré par champs Word. Après toute modification, clic droit sur le sommaire puis « Mettre à jour les champs » pour actualiser la pagination.",
-            italics: true, size: 18, color: "888888", font: BFONT,
-          })],
-        }));
         out.push(new Paragraph({ children: [new PageBreak()] }));
       }
       inResume = b.text === "Résumé";
@@ -310,7 +350,7 @@ function buildFront() {
 // ---------------------------------------------------------------- couverture
 function coverLine(text, opts = {}) {
   return new Paragraph({
-    children: [new TextRun({ text, font: HFONT, size: opts.size || 22, bold: !!opts.bold, color: opts.color || NOIR })],
+    children: [new TextRun({ text: fr(text), font: HFONT, size: opts.size || 22, bold: !!opts.bold, color: opts.color || NOIR })],
     alignment: AlignmentType.CENTER,
     spacing: { before: opts.before || 0, after: opts.after || 60 },
   });
@@ -325,6 +365,7 @@ const cover = [
   coverLine("RAPPORT DE PROJET APPLIQUÉ", { size: 36, bold: true, color: VIOLET, before: 600, after: 160 }),
   coverLine("Smart Startup Aquatech", { size: 44, bold: true, after: 100 }),
   coverLine("Machine Learning appliqué à l'aquaculture", { size: 24, after: 520 }),
+  coverLine("Startup présentée — « AquaSentinel » · Groupe n° 5", { size: 26, bold: true, color: VIOLET, after: 320 }),
   new Table({
     width: { size: 7000, type: WidthType.DXA },
     layout: TableLayoutType.FIXED,

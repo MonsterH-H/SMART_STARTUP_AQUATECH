@@ -1,2 +1,4 @@
 skills/
 node_modules/
+.gitcreds/
+tool-results/
