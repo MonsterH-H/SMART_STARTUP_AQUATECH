@@ -18,11 +18,12 @@ chacune avec son jeu de données, son notebook exécuté, son rapport PDF et ses
 - **Partie II — Régression** (prix du poisson FishPrice, 2 281 obs.) : trois modèles
   imposés, régression linéaire retenue (MAE 42,12 TL, R² 0,7007) ;
 - **Partie III — Clustering** (bassins Pondsdata, 18 102 obs.) : K-Means k=3 imposé,
-  typologie sain/intermédiaire/dégradé (silhouette 0,404), exercice théorique résolu.
+  typologie sain/intermédiaire/dégradé (silhouette 0,4044), exercice théorique résolu.
 
-Un **rapport final unique** (`rapport_final/rapport_final_aquatech.pdf`, conforme au
-template institutionnel de l'école) couvre les trois activités et l'architecture de
-déploiement. Aucun résultat de ce dépôt n'est inventé : chaque chiffre provient de
+Un **rapport final unique** (`rapport_final/rapport_final_aquatech.pdf`, 30 pages, conforme au
+template institutionnel de l'école : couverture UEA, sommaire à champs Word,
+pagination romaine puis arabe, bandeaux de partie) couvre les trois activités et
+l'architecture de déploiement. Aucun résultat de ce dépôt n'est inventé : chaque chiffre provient de
 l'exécution réelle des notebooks (graine 42) et reste vérifiable dans
 `results/classification/`, `results/regression/` et `results/clustering/`.
 
