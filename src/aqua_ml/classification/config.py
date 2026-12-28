@@ -12,9 +12,9 @@ import json
 from pathlib import Path
 
 # --------------------------------------------------------------------------
-# Racine du dépôt : src/aqua_ml/config.py -> remonte de deux niveaux.
+# Racine du dépôt : src/aqua_ml/classification/config.py -> remonte de trois niveaux.
 # --------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 # Répertoires (arborescence cible du projet finalisé)
 DATA_RAW_DIR = ROOT / "data" / "raw"
@@ -22,7 +22,7 @@ DATA_PROCESSED_DIR = ROOT / "data" / "processed"
 NOTEBOOKS_DIR = ROOT / "notebooks"
 FIGURES_DIR = ROOT / "figures"
 RESULTS_DIR = ROOT / "results"
-METRICS_DIR = RESULTS_DIR / "metrics"
+METRICS_DIR = RESULTS_DIR / "classification"
 EXPERIMENTS_DIR = RESULTS_DIR / "experiments"
 MODELS_DIR = ROOT / "models"
 API_DIR = ROOT / "api"
@@ -208,7 +208,7 @@ def build_optimized_models() -> dict:
 def load_reference_metrics() -> dict:
     """Charge les métriques de référence évaluées par le notebook.
 
-    Source de vérité : results/metrics/final_model_evaluation.json. Sert aux
+    Source de vérité : results/classification/final_model_evaluation.json. Sert aux
     tests de non-régression et à la documentation des artefacts.
     """
     with open(FINAL_EVAL_JSON, encoding="utf-8") as f:

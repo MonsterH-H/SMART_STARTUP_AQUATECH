@@ -91,7 +91,7 @@ curl -X POST http://127.0.0.1:8000/predict \
 ## Schéma d'entrée
 
 Les 14 variables attendues (noms et types exacts) sont documentées dans
-`api/schemas.py` (`WaterObservation`) et dans `src/aqua_ml/config.py`
+`api/schemas.py` (`WaterObservation`) et dans `src/aqua_ml/classification/config.py`
 (`FEATURES` — l'ordre y est canonique). L'API ne modifie jamais les données :
 les valeurs transitent du JSON vers le modèle telles quelles.
 

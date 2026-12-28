@@ -35,9 +35,9 @@ jobs:
           pip install -r requirements.txt
 
       - name: Syntaxe des modules et scripts
-        run: python -m py_compile src/aqua_ml/*.py src/aqua_ml/regression/*.py src/aqua_ml/clustering/*.py scripts/*.py api/*.py tests/*.py
+        run: python -m py_compile src/aqua_ml/*.py src/aqua_ml/classification/*.py src/aqua_ml/regression/*.py src/aqua_ml/clustering/*.py scripts/*.py api/*.py tests/*.py
 
-      - name: Non-régression des métriques (écart < 1e-6 vs results/metrics)
+      - name: Non-régression des métriques (écart < 1e-6 vs results/classification)
         run: python scripts/evaluate.py
 
       - name: Non-régression Partie II (régression FishPrice)

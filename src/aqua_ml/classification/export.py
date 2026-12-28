@@ -21,7 +21,7 @@ from pathlib import Path
 import joblib
 import sklearn
 
-from aqua_ml import config
+from aqua_ml.classification import config
 
 
 def _artifact_filename(model_name: str) -> str:
@@ -128,7 +128,7 @@ def export_models(models: dict, X_test, y_test, summary_final: dict,
         "statuts": {
             "baseline": (
                 "Les cinq modèles officiels V0, entraînés sur (X_train, y_train) ; "
-                "évaluation officielle sur le test (cf. results/metrics/model_metrics.csv)."
+                "évaluation officielle sur le test (cf. results/classification/model_metrics.csv)."
             ),
             "optimized": (
                 "Candidats issus du GridSearchCV V5 (résultats CV sur le train "
@@ -180,7 +180,7 @@ def export_models(models: dict, X_test, y_test, summary_final: dict,
                     "f1_macro_test": summary_final["f1_macro_test"],
                     "matrice_confusion_test": summary_final["matrice_confusion_test"],
                     "cv_5_folds_f1_macro": {"moyenne": 0.9922, "ecart_type": 0.0052},
-                    "source": "results/metrics/final_model_evaluation.json",
+                    "source": "results/classification/final_model_evaluation.json",
                 },
                 "statut": (
                     "Pipeline final retenu, évalué une seule fois sur le test intact ; "

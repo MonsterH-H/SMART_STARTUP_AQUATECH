@@ -3,7 +3,7 @@
     "best_cv_f1_macro": 0.8903420348711917,
     "std_cv_f1_macro": 0.012263559195258237,
     "n_combinaisons": 72,
-    "duree_s": 9.7,
+    "duree_s": 9.5,
     "best_params": {
       "model__metric": "euclidean",
       "model__n_neighbors": "3",
@@ -25,7 +25,7 @@
     "best_cv_f1_macro": 0.9890593957682491,
     "std_cv_f1_macro": 0.005733066436553552,
     "n_combinaisons": 48,
-    "duree_s": 4.0,
+    "duree_s": 4.1,
     "best_params": {
       "criterion": "entropy",
       "max_depth": "None",
@@ -45,7 +45,7 @@
     "best_cv_f1_macro": 0.9928034294647535,
     "std_cv_f1_macro": 0.004366969614881936,
     "n_combinaisons": 18,
-    "duree_s": 121.8,
+    "duree_s": 119.3,
     "best_params": {
       "max_features": "sqrt",
       "min_samples_leaf": "1",

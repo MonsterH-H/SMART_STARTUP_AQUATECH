@@ -12,8 +12,8 @@ import time
 
 import pandas as pd
 
-from aqua_ml import config
-from aqua_ml.data import make_split
+from aqua_ml.classification import config
+from aqua_ml.classification.data import make_split
 
 
 def train_baseline_models(X_train, y_train, models: dict | None = None) -> pd.DataFrame:

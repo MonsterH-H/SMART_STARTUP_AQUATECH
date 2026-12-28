@@ -111,7 +111,7 @@ def atypical_points(df: pd.DataFrame, labels, quantile: float = 0.99) -> pd.Data
 
 
 def save_metrics(metrics: dict, name: str = "clustering_kmeans_final") -> None:
-    """Écrit les métriques du modèle final dans results/metrics/."""
+    """Écrit les métriques du modèle final dans results/clustering/."""
     config.METRICS_DIR.mkdir(parents=True, exist_ok=True)
     with open(config.METRICS_DIR / f"{name}.json", "w", encoding="utf-8") as f:
         json.dump(metrics, f, ensure_ascii=False, indent=2)

@@ -1,7 +1,7 @@
 """Tests des modèles : entraînement, métriques de référence, artefacts exportés.
 
 Vérifie que le paquet reproduit exactement les résultats du notebook
-(comparaison à 1e-6 avec results/metrics/) et que les artefacts joblib se
+(comparaison à 1e-6 avec results/classification/) et que les artefacts joblib se
 rechargent correctement depuis un nouveau processus.
 """
 
@@ -41,7 +41,7 @@ def test_baseline_metrics_match_reference(trained):
     models, _, X_test, _, y_test = trained
     metrics = evaluate_on_test(models, X_test, y_test)
     problems = check_against_reference(metrics, tol=1e-6)
-    assert problems == [], "Dérive vs results/metrics/ : " + " ; ".join(problems)
+    assert problems == [], "Dérive vs results/classification/ : " + " ; ".join(problems)
 
 
 def test_final_model_confusion_matrix(trained):

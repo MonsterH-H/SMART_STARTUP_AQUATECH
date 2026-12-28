@@ -6,7 +6,7 @@ Usage :
     python scripts/evaluate.py --json
 
 Reproduit l'évaluation officielle (test + CV 5 plis sur le train) et compare
-chaque métrique aux valeurs consignées dans results/metrics/ — un écart
+chaque métrique aux valeurs consignées dans results/classification/ — un écart
 supérieur à 1e-6 signale une dérive du protocole et échoue (exit 1).
 """
 
@@ -67,7 +67,7 @@ def main() -> int:
             for p in problems:
                 print(f"  - {p}")
         else:
-            print("\nCohérence vérifiée : chaque métrique coïncide avec results/metrics/ (écart < 1e-6).")
+            print("\nCohérence vérifiée : chaque métrique coïncide avec results/classification/ (écart < 1e-6).")
 
     return 1 if problems else 0
 
