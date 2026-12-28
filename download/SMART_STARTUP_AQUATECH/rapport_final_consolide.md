@@ -85,18 +85,18 @@ DOI 10.17632/y78ty2g293.1, CC BY 4.0). **Protocole** : séparation stratifiée 8
 logistique, arbre profondeur 5, GaussianNB, Random Forest 100 arbres).
 
 **Résultats sur le test (n = 860)** : la **Random Forest baseline domine** —
-accuracy **0,9872**, F1 macro **0,9873**, rappel homogène par classe (0,989 / 0,993 /
-0,980), matrice de confusion avec 11 erreurs seulement ; la validation croisée 5 plis
-confirme (0,9922 ± 0,0052) et la CV imbriquée écarte le surapprentissage. Les quatre
-autres modèles s'échelonnent de 0,83 (régression logistique) à 0,985 (arbre) de F1 macro.
+accuracy **98,72 %**, F1 macro **98,73 %**, rappel homogène par classe (98,90 % /
+99,30 % / 97,98 %), matrice de confusion avec 11 erreurs seulement ; la validation croisée 5 plis
+confirme (99,22 % ± 0,52 point de pourcentage) et la CV imbriquée écarte le surapprentissage. Les quatre
+autres modèles s'échelonnent de 83,00 % (régression logistique) à 98,46 % (arbre) de F1 macro.
 L'explicabilité (importances) identifie six variables motrices (turbidité, oxygène
 dissous, nitrate, pH, température, ammoniac) ; l'analyse des erreurs montre des
 recouvrements de plages entre classes, un plafond irréductible (aucun des 24 pipelines
-testés ne dépasse 0,996 en CV). La robustesse au bruit de mesure chute (F1 0,93 à 2 % de
+testés ne dépasse 99,60 % de F1 macro en CV). La robustesse au bruit de mesure chute (F1 93,00 % avec 2 % de
 bruit relatif) : **la précision métrologique des capteurs est le prérequis n° 1 de tout
 déploiement**. Recommandation : Random Forest baseline retenue pour le moteur d'alerte
 (gain des candidats optimisés non significatif, McNemar/bootstrap à l'appui), filtre de
-confiance ≥ 0,99 (zéro erreur observée sous ce seuil) pour toute alerte automatique.
+confiance ≥ 99,00 % (zéro erreur observée sous ce seuil) pour toute alerte automatique.
 Détail intégral (21 questions) : `rapport_classification.pdf`.
 
 ## 5. Partie II — Régression : prédiction du prix du poisson
@@ -110,9 +110,8 @@ trois modèles imposés — régression linéaire (`fit_intercept=True`), arbre 
 (`max_depth=5`), KNN (`n_neighbors=5`, standardisé).
 
 **Résultats sur le test** : la **régression linéaire domine sur les trois métriques
-simultanément** — MAE **42,12 TL**, RMSE **52,16 TL**, R² **0,7007** — devant l'arbre
-(46,81 / 58,52 / 0,6233) et le KNN (50,72 / 62,59 / 0,5691) ; la CV 5 plis confirme
-(0,710 ± 0,023). La cible est expliquée à 70 % par une relation quasi exclusivement
+simultanément** — MAE **42,12 TL**, RMSE **52,16 TL**, R² **70,07 %** — devant l'arbre
+(R² 62,33 %) et le KNN (R² 56,91 %) ; la CV 5 plis confirme (71,00 % ± 2,30 points). La cible est expliquée à 70,07 % par une relation quasi exclusivement
 linéaire au **poids** (r = +0,794 ; coefficient ≈ 494 TL/kg, +1,95 TL/cm de longueur) ;
 l'erreur absolue médiane (35,6 TL ≈ 8,6 % du prix) et la part de prédictions à ±10 %
 (56,7 %) qualifient l'outil d'**aide à la fixation du prix** : indicatif, pas une
@@ -133,9 +132,9 @@ environnementaux de bassins **sans aucune étiquette**. **Jeu** :
 sur les 7 mesures standardisées (Station et Date écartées — identifiant et horodatage) ;
 exploration coude/silhouette pour k = 2..8, k = 3 conservé pour le modèle final.
 
-**Résultats** : silhouette **0,404** (inertie 38 890) — structure réelle, aux frontières
+**Résultats** : silhouette **40,41 %** (inertie 38 890) — structure réelle, aux frontières
 progressives : l'inertie décroît sans coude net et la silhouette la plus nette serait
-bimodale (0,565 à k = 2). Les trois profils graduents un **axe d'eutrophisation** :
+bimodale (56,46 % à k = 2). Les trois profils graduents un **axe d'eutrophisation** :
 **cluster 1 — 42,0 % de bassins sains** (17,4 °C, oxygène 7,7 mg/L, turbidité 49 NTU,
 ammoniac 0,05) ; **cluster 2 — 36,5 % en dérive intermédiaire** (29,5 °C, 3,9 mg/L) ;
 **cluster 0 — 21,5 % dégradés** (34,0 °C, oxygène 3,1 mg/L, turbidité 231 NTU, ammoniac
@@ -152,7 +151,7 @@ Détail intégral (11 questions) : `rapport_clustering.pdf`.
 ## 7. Partie IV — Innovation et déploiement
 
 **Choix de la solution.** Chaque module s'appuie sur son modèle gagnant : Random Forest
-100 arbres pour l'alerte qualité (F1 macro 0,9873), régression linéaire pour le prix
+100 arbres pour l'alerte qualité (F1 macro 98,73 %), régression linéaire pour le prix
 (MAE 42,12 TL, 9 paramètres), typologie K-Means k = 3 pour le profilage. Ces choix
 expérimentaux sont **argumentés par les métriques ET les contraintes d'usage**
 (interprétabilité, coût embarqué, erreurs métier) — pas par le score seul. Comparaison
@@ -184,7 +183,7 @@ module prix** (9 paramètres, aucune dépendance réseau à la pesée). Contrain
 prévu ; réentraînement sur données réelles étiquetées, validation bloquée dans le temps),
 **financières** (coût capteurs calibrés, hébergement — un prototype démontable avant tout
 investissement), **maintenance** (versionnage des artefacts et non-régression automatisée :
-la CI rejoue les 33 tests et la comparaison des métriques à chaque modification).
+la CI rejoue les 59 tests et la comparaison des métriques à chaque modification).
 **Limites pratiques et éthiques** : biais des jeux synthétiques (performance mesurée = 
 reconstruction de la génération, pas une performance terrain), qualité capteurs
 (mesures impossibles observées dans les jeux réels : pH = 0), confidentialité (les relevés
@@ -204,7 +203,7 @@ la **régression** livre un estimateur de prix à ±42 TL (linéaire, R² 0,70, 
 directement déployable sur balance connectée ; le **clustering** fait émerger une
 typologie graduée des bassins (sain 42 % / intermédiaire 36,5 % / dégradé 21,5 %,
 silhouette 0,40, 11 questions dont l'exercice théorique). L'apport pour la startup est
-un **démonstrateur complet et honnête** : API fonctionnelle, 33 tests automatisés,
+un **démonstrateur complet et honnête** : API fonctionnelle, 59 tests automatisés,
 artefacts rechargeables, CI de non-régression — et une doctrine claire : les modèles
 assistent, l'exploitant décide.
 
@@ -262,6 +261,6 @@ of cluster analysis », *J. Comput. Appl. Math.*, vol. 20, pp. 53–65, 1987.
 | Résultats versionnés | `results/` (classification : 41 fichiers ; `results/regression/` : 7 ; `results/clustering/` : 5 + exploration k) |
 | Figures 300 DPI | `figures/` (16, classification), `figures/regression/` (R1-R5), `figures/clustering/` (C1-C3) |
 | API prototype | `api/` (FastAPI : `/health`, `/model-info`, `/predict`, `/predict-batch`) |
-| Tests automatisés | `tests/` (33 tests pytest, non-régression à 1e-6) |
+| Tests automatisés | `tests/` (59 tests pytest : 33 classification, 13 régression, 13 clustering — non-régression à 1e-6) |
 | CI GitHub Actions | `.github/workflows/ci.yml` (tests + non-régression + chargement artefacts + API à chaque push) |
 | Rapports PDF | `rapport_classification.pdf` (30 p.), `rapport_regression.pdf` (17 p.), `rapport_clustering.pdf` (17 p.), présent rapport final |

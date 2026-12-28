@@ -246,23 +246,49 @@ linéaire recalibre simplement ses coefficients).
 
 ## 8. Partie II.3 — Évaluation des trois modèles
 
+### Les trois métriques, avant de les lire
+
+Aucune métrique ne se lit sans savoir ce qu'elle mesure. Les trois utilisées ici se
+complètent et se contrôlent mutuellement :
+
+- **MAE** (*mean absolute error*, erreur absolue moyenne) : la moyenne des écarts
+  absolus entre prix prédit et prix réel. Elle se lit **directement en livres turques**
+  — « en moyenne, le modèle se trompe de X TL » — et donne un poids identique à chaque
+  erreur, petite ou grande. C'est la métrique la plus parlante pour un exploitant.
+- **RMSE** (*root mean squared error*) : la racine carrée de la moyenne des écarts au
+  carré. Elle aussi s'exprime en TL, mais elle **pénalise davantage les grandes erreurs**
+  (un écart de 100 TL compte pour 10 000, un écart de 10 TL pour 100). Quand
+  RMSE ≫ MAE, quelques poissons très mal estimés tirent la moyenne quadratique.
+- **R²** (*coefficient de détermination*) : la part de la variance des prix réels
+  expliquée par le modèle, de 0 % (pas mieux que prédire systématiquement le prix moyen)
+  à 100 % (prédiction parfaite). Il se lit en **pourcentage de variance expliquée** —
+  ici 70,07 % pour le modèle retenu, soit 29,93 % de variance qui échappe aux 8
+  caractéristiques disponibles. Attention : un bon R² global peut masquer des erreurs
+  localisés, d'où la lecture conjointe des trois métriques.
+
+La **validation croisée** 5 plis citée en complément découpe l'entraînement en cinq
+blocs : le modèle apprend sur cinq fois quatre blocs et est évalué sur le cinquième,
+cinq fois de suite. La moyenne des cinq scores résume la performance atteignable, et
+l'écart-type mesure sa **stabilité** — un modèle à 71,00 % ± 2,30 points est préférable
+à un modèle à 71 % ± 10 points, aussi bon soit-il en apparence.
+
 ### Question 6. *Comparez les résultats des trois modèles sur le même jeu de test. Interprétez la MAE et la RMSE dans l'unité de la cible.*
 
 **Tableau imposé par le cahier** (test n = 457, consigné dans
 `results/regression/regression_metrics.csv`) :
 
-| Modèle | MAE (TL) | RMSE (TL) | R² |
+| Modèle | MAE (TL) | RMSE (TL) | R² (variance expliquée) |
 |---|---|---|---|
-| Régression linéaire | **42,12** | **52,16** | **0,7007** |
-| Arbre de régression | 46,81 | 58,52 | 0,6233 |
-| KNN régression | 50,72 | 62,59 | 0,5691 |
+| Régression linéaire | **42,12** | **52,16** | **70,07 %** |
+| Arbre de régression | 46,81 | 58,52 | 62,33 % |
+| KNN régression | 50,72 | 62,59 | 56,91 % |
 
 Diagnostic du surapprentissage (métriques d'entraînement) : linéaire
-R²_train = 0,714 (écart train-test 0,013) ; arbre R²_train = 0,715 (écart 0,091 —
-l'arbre de profondeur 5 absorbe du bruit de quantification) ; KNN R²_train = 0,711
-(écart 0,142 — le voisinage mémorise le train). La validation croisée 5 folds sur le
+R²_train = 71,40 % (écart train-test 1,33 point) ; arbre R²_train = 71,46 % (écart 9,13
+points — l'arbre de profondeur 5 absorbe du bruit de quantification) ; KNN R²_train =
+71,11 % (écart 14,19 points — le voisinage mémorise le train). La validation croisée 5 folds sur le
 train (`results/regression/regression_cv.csv`) confirme le classement : linéaire
-**0,710 ± 0,023**, arbre 0,612 ± 0,025, KNN 0,565 ± 0,024.
+**71,00 % ± 2,30 points**, arbre 61,20 % ± 2,49 points, KNN 56,50 % ± 2,40 points.
 
 **Interprétation dans l'unité de la cible (livres turques)** :
 - **MAE = 42,12 TL** (linéaire) : en moyenne, l'estimation du prix se trompe de
@@ -274,8 +300,8 @@ train (`results/regression/regression_cv.csv`) confirme le classement : linéair
   **102,4 TL**. Pour un prix moyen de 415,88 TL, la RMSE du modèle reste nettement
   sous l'écart-type du marché (92,77 TL) : le modèle **réduit l'incertitude de 43,8 %**
   par rapport à l'estimateur trivial « toujours prédire la moyenne ».
-- **R² = 0,7007** : 70,1 % de la variance des prix est expliquée par les 8
-  caractéristiques ; les 29,9 % restants relèvent de facteurs absents du jeu (marché,
+- **R² = 70,07 %** : 70,07 % de la variance des prix est expliquée par les 8
+  caractéristiques ; les 29,93 % restants relèvent de facteurs absents du jeu (marché,
   demande, présentation du lot).
 - **56,7 % des prédictions tombent à ±10 % du prix réel** et 29,3 % à ±5 % ; les
   sous-estimations représentent 50,5 % des cas (le modèle n'est pas biaisé
@@ -288,14 +314,79 @@ distances euclidiennes même standardisées. La figure R3 (prédictions vs valeu
 réelles) montre la droite du linéaire bien calée sur la diagonale, l'arbre en marches
 d'escalier, le KNN plus dispersé.
 
+### Analyse individuelle des trois modèles
+
+**Régression linéaire — l'hyperplan de référence.** Objectif : établir la relation
+moyenne entre les 8 caractéristiques et le prix sous hypothèse de linéarité. Elle
+apprend 9 nombres (8 coefficients + intercept) en une passe, sans hyperparamètre à
+régler au-delà de `fit_intercept=True` imposé. Résultats : MAE 42,12 TL, RMSE 52,16 TL,
+R² 70,07 % sur le test, quasiment identiques côté entraînement (71,40 %) — l'écart
+train-test de 1,33 point signale un modèle **qui ne surapprend pas** : ses erreurs de
+test sont structurelles (relation incomplète), pas de la mémorisation. La CV
+(71,00 % ± 2,30 points) montre la même stabilité d'un pli à l'autre. Points forts :
+interprétabilité totale (chaque coefficient se lit en TL par unité — ≈ 494 TL/kg pour
+le poids), coût de calcul négligeable (une multiplication vectorielle), extrapolation
+continue au-delà des plages vues. Limites : la linéarité est une hypothèse forte ; si
+le marché pratiquait des prix non linéaires (paliers de poids, prime de rareté), le
+modèle les raterait systématiquement ; l'hétéroscédasticité modérée observée sur les
+résidus (variance croissante aux prix élevés) rappelle que ses intervalles de
+confiance naïfs seraient trop optimistes pour les poissons chers. Comportement face
+aux erreurs : elles sont symétriques (50,5 % de sous-estimations) et concentrées
+(médiane 35,6 TL), sans direction systématique. **Conclusion : meilleur modèle sur
+les trois métriques, et le seul qui répond aux contraintes embarquées ; retenu.**
+
+**Arbre de régression — les seuils en escalier.** Objectif : capter des relations non
+linéaires par découpage récursif de l'espace en régions à prix homogène, borné à
+`max_depth=5` imposé (32 feuilles au maximum). Résultats : MAE 46,81 TL, RMSE
+58,52 TL, R² 62,33 % en test contre 71,46 % en entraînement — un écart de 9,13 points
+qui révèle la limite de la profondeur imposée : l'arbre apprend des seuils très
+découpés sur le train qui ne se transfèrent qu'imparfaitement au test. Points forts :
+captation naturelle des paliers et interactions ; lisibilité des règles feuille à
+feuille ; insensibilité aux échelles (pas de standardisation requise). Limites :
+prédictions en **escalier** — impossible d'émettre un prix fin entre deux seuils,
+alors que le prix croît continûment avec le poids ; **pas d'extrapolation** au-delà
+des plages d'entraînement (un poisson plus lourd que tout ce qui a été vu reçoit la
+moyenne de la feuille extrême) ; instabilité des seuils d'un échantillon à l'autre.
+Face aux erreurs : concentration sur les paliers de prix où les sauts de feuille
+créent des écarts abrupts. **Conclusion : second crédible (62,33 %), précieux pour
+détecter d'éventuels effets de seuil, mais moins adapté à une cible continue et
+contre-indiqué pour l'embarqué en l'état.**
+
+**KNN régression — la mémoire des voisins.** Objectif : prédire par analogie — le prix
+d'un poisson vaut la moyenne des 5 poissons les plus semblables (distance euclidienne
+dans l'espace standardisé des 8 variables, `n_neighbors=5` imposé). Résultats : MAE
+50,72 TL, RMSE 62,59 TL, R² 56,91 % en test contre 71,11 % en entraînement — l'écart
+de 14,19 points est le plus fort des trois : le voisinage **mémorise** l'entraînement
+(chaque point du train est son propre voisin) puis dégrade nettement sur des poissons
+sans jumeaux proches. Points forts : aucune hypothèse de forme ; gratuit à entraîner ;
+s'adapte localement aux zones denses. Limites : les 7 variables quasi non informatives
+(quality, season, width…) **diluent les distances** — le voisinage se calcule surtout
+sur des dimensions qui n'ont rien à voir avec le prix, et le « plus proche voisin »
+n'est pas le plus ressemblant ; coût de calcul croissant avec le jeu ; nécessite de
+transporter les données en mémoire (1 824 vecteurs) pour chaque prédiction, inadapté à
+une balance connectée autonome. Face aux erreurs : les poissons des zones clairsemées
+de l'espace des caractéristiques sont les plus mal estimés. **Conclusion : distancé
+(56,91 %) pour des raisons structurelles et non accidentelles ; écarté.**
+
+**Comparaison transversale.** L'écart linéaire-arbre (7,74 points de R²) et
+arbre-KNN (5,42 points) racontent la même histoire : le prix FishPrice est **quasi
+linéaire dans le poids** (r = +0,794, 7 autres variables marginales), un régime qui
+avantagent la forme la plus simple. L'arbre perd à traduire un continu en seuils, le
+KNN à retrouver des voisins pertinents dans 8 dimensions dont 7 sont du bruit pour la
+cible. Les trois courbes prédictions-réelles (figure R3) le montrent visuellement :
+droite bien calée pour le linéaire, marches d'escalier pour l'arbre, nuage plus diffus
+pour le KNN. Aucune contradiction à signaler entre métriques, CV et analyse des
+résidus : la conclusion est robuste.
+
 ### Question 7. *Le meilleur R² suffit-il à choisir un modèle pour votre startup ? Justifiez votre recommandation à partir des trois métriques et des contraintes de l'usage envisagé.*
 
 **Non, le meilleur R² ne suffit pas** — il faut le croiser avec les erreurs métier et les
 contraintes de déploiement. La recommandation du groupe procède en quatre temps :
 
 1. **Cohérence des métriques.** La régression linéaire gagne sur **les trois métriques
-   simultanément** (R² 0,7007 ; MAE 42,12 ; RMSE 52,16), et la CV confirme (0,710 ±
-   0,023 : l'écart avec l'arbre, 0,10 de R², vaut plus de 4 écarts-types de fold). Ce
+   simultanément** (R² 70,07 % ; MAE 42,12 TL ; RMSE 52,16 TL), et la CV confirme
+   (71,00 % ± 2,30 points : l'écart avec l'arbre, 7,87 points de R², vaut plus de 3
+   écarts-types de fold). Ce
    n'est pas un artefact du split.
 2. **Erreurs qui comptent pour AquaSentinel.** L'usage est une **aide à la fixation du
    prix** : sous-estimer un lot ampute la marge, sur-estimer décrédibilise le service
@@ -308,7 +399,7 @@ contraintes de déploiement. La recommandation du groupe procède en quatre temp
    plus léger (9 paramètres, une multiplication vectorielle), **le seul
    interprétable** (le coefficient du poids se lit directement : ≈ 494 TL/kg, +1,95
    TL/cm — un argument commercial face aux exploitants qui veulent comprendre le
-   prix), et le plus stable dans le temps. L'arbre est un bon second (0,6233) mais
+   prix), et le plus stable dans le temps. L'arbre est un bon second (62,33 %) mais
    n'extrapole pas hors des plages vues ; le KNN exige de transporter tout le jeu
    d'entraînement en mémoire — inadapté à l'embarqué.
 4. **Verdict.** **La régression linéaire est retenue** pour le service de pricing
@@ -349,8 +440,8 @@ KNN. L'analyse exploratoire a établi une **structure quasi exclusivement pilot�
 poids** (r = +0,794), les 7 autres variables étant marginales ou décorrélatives de la
 cible. Sur la séparation 80/20 officielle (1 824 / 457, graine 42), les trois modèles
 obligatoires sont comparés loyalement : la **régression linéaire domine sur les trois
-métriques** (MAE 42,12 TL ; RMSE 52,16 TL ; R² 0,7007), devant l'arbre de profondeur 5
-(46,81 / 58,52 / 0,6233) et le KNN à 5 voisins (50,72 / 62,59 / 0,5691) ; la validation
+métriques** (MAE 42,12 TL ; RMSE 52,16 TL ; R² 70,07 %), devant l'arbre de profondeur 5
+(MAE 46,81 TL ; R² 62,33 %) et le KNN à 5 voisins (MAE 50,72 TL ; R² 56,91 %) ; la validation
 croisée confirme le classement et écarte l'hypothèse du hasard de split.
 
 **Recommandation** : la régression linéaire est retenue pour le module de pricing

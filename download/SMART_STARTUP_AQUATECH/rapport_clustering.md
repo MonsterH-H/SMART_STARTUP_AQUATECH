@@ -221,29 +221,29 @@ figure C1) :
 
 | k | Inertie | Silhouette |
 |---|---|---|
-| 2 | 45 501 | **0,565** |
-| **3** | **38 890** | **0,404** |
-| 4 | 34 411 | 0,402 |
-| 5 | 31 617 | 0,384 |
-| 6 | 29 782 | 0,380 |
-| 7 | 28 410 | 0,376 |
-| 8 | 27 352 | 0,376 |
+| 2 | 45 501 | **56,46 %** |
+| **3** | **38 890** | **40,41 %** |
+| 4 | 34 411 | 40,24 % |
+| 5 | 31 617 | 38,44 % |
+| 6 | 29 782 | 37,98 % |
+| 7 | 28 410 | 37,61 % |
+| 8 | 27 352 | 37,57 % |
 
 **Interprétation.** L'inertie décroît **régulièrement, sans coude net** : la structure
 est graduelle (un continuum hydraulique), pas une séparation en groupes saillants. La
-silhouette est maximale à k = 2 (0,565) — la coupure la plus nette est bimodale (sain vs
-dégradé) — puis vaut 0,404 à k = 3 et plafonne ensuite. **Le modèle final conserve
+silhouette est maximale à k = 2 (56,46 %) — la coupure la plus nette est bimodale (sain vs
+dégradé) — puis vaut 40,41 % à k = 3 et plafonne ensuite. **Le modèle final conserve
 k = 3** comme imposé par le cahier, et ce choix est défendable métier : trois profils
 graduent la réponse de l'exploitant (routine / vigilance / intervention), là où k = 2
 perd la nuance intermédiaire qui est justement la plus utile pour agir **avant** la
-dégradation. La silhouette de 0,40 reste bien au-dessus du niveau aléatoire (≈ 0,05) :
+dégradation. La silhouette de 40,41 % reste bien au-dessus du niveau aléatoire (≈ 5 %) :
 la structure k = 3 est réelle, simplement aux frontières progressives.
 
 ## 8. Partie III.3 — Évaluation et interprétation
 
 ### Question 6. *Calculez le score de silhouette du modèle à trois clusters, s'il est calculable. Expliquez ce que signifient un score proche de 1, un score proche de 0 et un score négatif.*
 
-**Silhouette du modèle final (k = 3) : s = 0,404** (calculée sur l'intégralité des
+**Silhouette du modèle final (k = 3) : s = 40,41 %** (calculée sur l'intégralité des
 18 053 relevés standardisés ; inertie 38 889,6).
 
 - **s proche de +1** : chaque relevé est bien plus proche des points de son cluster que
@@ -253,7 +253,7 @@ la structure k = 3 est réelle, simplement aux frontières progressives.
 - **s négatif** : des relevés sont en moyenne **plus proches d'un autre cluster que du
   leur** — mauvaises affectations, partition à revoir (k ou variables).
 
-À 0,404, le modèle est dans le registre **« structure réelle, frontières partiellement
+À 40,41 %, le modèle est dans le registre **« structure réelle, frontières partiellement
 recouvertes »** : nettement mieux que du hasard, mais loin du 0,9 d'une séparation
 franche. C'est cohérent avec l'exploration (k = 2 plus net) et avec la nature du
 phénomène : l'état d'un bassin évolue continûment, les relevés de transition sont
@@ -371,9 +371,9 @@ un nettoyage minimal et **entièrement documenté** : 47 lignes incomplètes et 
 trois profils gradués le long d'un axe d'eutrophisation unique : **42,0 % de bassins
 sains** (17,4 °C, 7,7 mg/L d'oxygène, 49 NTU), **36,5 % en dérive intermédiaire** et
 **21,5 % dégradés** (34 °C, 3,1 mg/L, 231 NTU, 0,83 mg/L d'ammoniac). La silhouette de
-**0,404** atteste une structure réelle aux frontières progressives — cohérent avec
+**40,41 %** atteste une structure réelle aux frontières progressives — cohérent avec
 l'absence de coude franc dans l'inertie et avec la nature continue du phénomène ;
-l'exploration montre qu'une coupure bimodale serait plus nette (0,565) mais moins utile
+l'exploration montre qu'une coupure bimodale serait plus nette (56,46 %) mais moins utile
 à l'exploitant, le k = 3 imposé graduant la réponse opérationnelle (routine / vigilance /
 intervention). Les **181 relevés atypiques** (99ᵉ centile de distance, tous dans le
 cluster dégradé) sont interprétés comme des transitions — des instants à surveiller, pas
