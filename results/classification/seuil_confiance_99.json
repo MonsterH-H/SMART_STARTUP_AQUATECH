@@ -1,0 +1,11 @@
+{
+  "seuil_confiance": 0.99,
+  "jeu": "test stratifié 80/20, graine 42 (860 observations)",
+  "couverture": 61.4,
+  "n_couvertes": 528,
+  "n_abstentions": 332,
+  "f1_macro_couvertes": 100.0,
+  "f1_macro_erreurs_toutes_sous_seuil": true,
+  "confiance_max_des_erreurs": 0.83,
+  "rejoue_accuracy_test": 98.72
+}

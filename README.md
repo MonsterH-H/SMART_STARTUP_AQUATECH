@@ -20,19 +20,21 @@ chacune avec son jeu de données, son notebook exécuté, son rapport PDF et ses
 - **Partie III — Clustering** (bassins Pondsdata, 18 102 obs.) : K-Means k=3 imposé,
   typologie sain/intermédiaire/dégradé (coefficient de silhouette 0,404), exercice théorique résolu.
 
-Un **rapport final unique** (`rapport_final/rapport_final_aquatech.pdf`, 30 pages, conforme au
+Un **rapport final unique** (`rapport_final/rapport_final_aquatech.pdf`, 28 pages, conforme au
 template institutionnel de l'école : couverture UEA, sommaire à champs Word,
 pagination romaine puis arabe, bandeaux de partie) couvre les trois activités et
-l'architecture de déploiement. Aucun résultat de ce dépôt n'est inventé : chaque chiffre provient de
+l'architecture de déploiement, illustrée par deux schémas (figure 10 : chaîne de décision
+hybride ; figure 11 : architecture à quatre couches avec technologies justifiées) et audité par
+une revue à six agents (`rapport_final/registre_revue_6agents.md`). Aucun résultat de ce dépôt n'est inventé : chaque chiffre provient de
 l'exécution réelle des notebooks (graine 42) et reste vérifiable dans
 `results/classification/`, `results/regression/` et `results/clustering/`.
 
 > **Avertissement scientifique** — le jeu de données est **synthétique** (Mendeley Data,
-> DOI 10.17632/y78ty2g293.1, CC BY 4.0) : les excellentes métriques (accuracy test
-> 98,72 %) mesurent la reconstruction d'une règle de génération par plages de seuils et
+> DOI 10.17632/y78ty2g293.1, CC BY 4.0) : les excellentes métriques (taux de bonnes prédictions
+> test 98,72 %) mesurent la reconstruction d'une règle de génération par plages de seuils et
 > **ne prouvent aucune performance terrain**. L'API est un **prototype expérimental**,
 > pas un système validé pour des décisions d'exploitation aquacole (détails dans le
-> rapport, question 21, et l'annexe E).
+> rapport, partie IV.1 « Limites pratiques et éthiques »).
 
 ## Démarrage rapide
 
