@@ -1,22 +1,29 @@
-# Smart Startup Aquatech — Partie I : Classification de la qualité de l'eau
+# Smart Startup Aquatech — Classification, régression et clustering (Parties I, II, III)
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5.2-F7931E?logo=scikitlearn&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-33%2F33%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-59%2F59%20passed-brightgreen)
 ![CI](https://github.com/MonsterH-H/SMART_STARTUP_AQUATECH/actions/workflows/ci.yml/badge.svg)
 ![Licence](https://img.shields.io/badge/Licence-MIT-green)
 
 **Groupe 5 — Module Digital Skills & IA — Cycle d'ingénieur IAGE — 2026-2027**
 Startup fictive : **AquaSentinel**
 
-Projet de Machine Learning mené de bout en bout : audit d'un jeu de données attribué,
-analyse exploratoire, préparation sans fuite d'information, cinq modèles imposés par le
-cahier pédagogique, recherche expérimentale organisée (V0 → V7), vérification
-mathématique manuelle des métriques, explicabilité, interprétation aquacole, **modèles
-entraînés exportés sur disque, script d'inférence autonome, API FastAPI fonctionnelle et
-33 tests automatisés**. Aucun résultat de ce dépôt n'est inventé : chaque chiffre provient
-de l'exécution réelle du notebook (graine 42) et reste vérifiable dans `results/`.
+Projet de Machine Learning mené de bout en bout sur **trois activités indépendantes**,
+chacune avec son jeu de données, son notebook exécuté, son rapport PDF et ses tests :
+
+- **Partie I — Classification** (qualité de l'eau, 4 300 obs.) : cinq modèles imposés,
+  Random Forest retenue (F1 macro test 0,9873), API FastAPI et artefacts joblib ;
+- **Partie II — Régression** (prix du poisson FishPrice, 2 281 obs.) : trois modèles
+  imposés, régression linéaire retenue (MAE 42,12 TL, R² 0,7007) ;
+- **Partie III — Clustering** (bassins Pondsdata, 18 102 obs.) : K-Means k=3 imposé,
+  typologie sain/intermédiaire/dégradé (silhouette 0,404), exercice théorique résolu.
+
+Un **rapport final consolidé** (`rapport_final_consolide.pdf`, 9 pages) synthétise les
+trois parties et l'architecture de déploiement. Aucun résultat de ce dépôt n'est inventé :
+chaque chiffre provient de l'exécution réelle des notebooks (graine 42) et reste
+vérifiable dans `results/`, `results/regression/` et `results/clustering/`.
 
 > **Avertissement scientifique** — le jeu de données est **synthétique** (Mendeley Data,
 > DOI 10.17632/y78ty2g293.1, CC BY 4.0) : les excellentes métriques (accuracy test
@@ -34,8 +41,10 @@ cd SMART_STARTUP_AQUATECH
 python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
 
-# 2. Exécuter le notebook complet (Run All, ≈ 11 min) — régénère figures/ et results/
-jupyter notebook notebooks/classification_aquaculture.ipynb
+# 2. Exécuter les notebooks (Run All) — classification ≈ 11 min, II/III ≈ 1 min chacun
+jupyter notebook notebooks/classification_aquaculture.ipynb   # Partie I
+jupyter notebook notebooks/regression_fishprice.ipynb          # Partie II
+jupyter notebook notebooks/clustering_pondsdata.ipynb          # Partie III
 #    ou en lot :
 jupyter nbconvert --to notebook --execute --inplace notebooks/classification_aquaculture.ipynb
 
@@ -50,7 +59,7 @@ python scripts/predict.py --Temp 26.0 --DO_mgL 5.5 --pH 7.9 ...   # une observat
 uvicorn api.main:app --reload             # documentation : http://127.0.0.1:8000/docs
 
 # 6. Lancer les tests
-pytest tests/ -v                          # 31 tests : données, modèles, inférence, API
+pytest tests/ -v                          # 59 tests : classif (33), régression (13), clustering (13)
 ```
 
 ## Problématique et données
@@ -104,6 +113,12 @@ défectueux (15 colonnes fusionnées en une colonne textuelle) : il a été reco
 
 ## Résultats principaux
 
+Les trois activités sont **strictement séparées** : jeu de données, notebook, rapport,
+résultats et tests distincts.
+
+**Partie I — Classification de la qualité de l'eau** (jeu de 4 300 obs., rapport
+`rapport_classification.pdf`, 30 p.) :
+
 | Indicateur | Valeur mesurée |
 |---|---|
 | Modèle retenu | **Random Forest baseline (100 arbres, `random_state=42`)** |
@@ -113,6 +128,33 @@ défectueux (15 colonnes fusionnées en une colonne textuelle) : il a été reco
 | CV 5 folds (F1 macro) | 0,9922 ± 0,0052 |
 | CV imbriquée (F1 macro) | 0,9928 ± 0,0044 |
 | Erreurs de test | 11, toutes à confiance < 0,99 |
+
+**Partie II — Régression du prix du poisson** (FishPrice, 2 281 obs., rapport
+`rapport_regression.pdf`, 17 p.) :
+
+| Indicateur | Valeur mesurée |
+|---|---|
+| Modèle retenu | **Régression linéaire (`fit_intercept=True`)** |
+| MAE test (n = 457) | **42,12 TL** (erreur médiane 35,6 TL ≈ 8,6 % du prix) |
+| RMSE test | 52,16 TL (p95 des erreurs : 102,4 TL) |
+| R² test | 0,7007 (CV 5 folds : 0,710 ± 0,023) |
+| Lecture métier | Prix ≈ **494 TL/kg** de poids + 1,95 TL/cm de longueur |
+| Verdict | Linéaire > arbre (0,6233) > KNN (0,5691) sur les trois métriques |
+
+**Partie III — Clustering des bassins** (Pondsdata, 18 102 obs. → 18 053 après audit,
+rapport `rapport_clustering.pdf`, 17 p.) :
+
+| Indicateur | Valeur mesurée |
+|---|---|
+| Modèle | **K-Means (k=3, n_init=10, graine 42)**, 7 mesures standardisées |
+| Silhouette | **0,404** (structure réelle, frontières progressives ; k=2 : 0,565) |
+| Inertie | 38 889,6 (espace standardisé) |
+| Profils | C1 sain 42,0 % (17,4 °C, OD 7,7) ; C2 intermédiaire 36,5 % ; C0 dégradé 21,5 % (34 °C, OD 3,1) |
+| Atypiques | 181 relevés (99ᵉ centile de distance, tous cluster 0) — des transitions à surveiller |
+| Exercice théorique | Itération manuelle vérifiée : centroïdes (21 ; 10) et (39 ; 47,33) |
+
+**Synthèse** : `rapport_final_consolide.pdf` (9 pages) — les trois parties, l'architecture
+de déploiement et les limites communes.
 | Vérification manuelle vs scikit-learn | écart **exactement nul** |
 
 Le modèle retenu est celui qu'impose le cahier pédagogique — décision argumentée : le
@@ -128,19 +170,26 @@ SMART_STARTUP_AQUATECH/
 ├── data/
 │   ├── raw/                                 # fichiers attribués (non modifiés)
 │   │   ├── CLASSIFICATION_Groupe5_AquacultureWaterQuality (2).xlsx
-│   │   └── CLASSIFICATION_Groupe5_AquacultureWaterQuality (2).csv
+│   │   ├── REGRESSION_FishPrice.csv         # Partie II
+│   │   └── CLUSTERING_Pondsdata.csv          # Partie III
 │   └── processed/
-│       └── dataset_nettoyé_audit.csv        # reconstruction validée (0 cellule différente)
-├── notebooks/
-│   └── classification_aquaculture.ipynb    # 61 cellules de code, exécutable de haut en bas
-├── src/aqua_ml/                            # paquet Python (source de vérité unique)
-│   ├── config.py                           #   variables, graine, hyperparamètres V0
-│   ├── data.py                             #   chargement + invariants bloquants
-│   ├── preprocessing.py                    #   validation des entrées (API/script)
-│   ├── training.py                         #   entraînement baseline
-│   ├── evaluation.py                       #   métriques + contrôle vs référence
-│   ├── export.py                           #   joblib + model_metadata.json
-│   └── inference.py                        #   prédiction structurée
+│       ├── dataset_nettoyé_audit.csv        # I : reconstruction validée (0 cellule différente)
+│       ├── regression_fishprice.csv         # II : jeu audité (2 281 × 9)
+│       └── clustering_pondsdata.csv          # III : jeu audité (18 053 relevés)
+├── notebooks/                              # un notebook exécuté par activité
+│   ├── classification_aquaculture.ipynb    # I  : 150 cellules (61 code), exécutable de bout en bout
+│   ├── regression_fishprice.ipynb          # II : 34 cellules — EDA, 3 modèles, résidus
+│   └── clustering_pondsdata.ipynb          # III: 34 cellules — audit, K-Means, profils, exercice
+├── src/aqua_ml/                            # paquets Python (source de vérité unique)
+│   ├── config.py                           #   I : variables, graine, hyperparamètres V0
+│   ├── data.py                             #   I : chargement + invariants bloquants
+│   ├── preprocessing.py                    #   I : validation des entrées (API/script)
+│   ├── training.py                         #   I : entraînement baseline
+│   ├── evaluation.py                       #   I : métriques + contrôle vs référence
+│   ├── export.py                           #   I : joblib + model_metadata.json
+│   ├── inference.py                        #   I : prédiction structurée
+│   ├── regression/                         #   II : config, data (audit+split), training, evaluation
+│   └── clustering/                         #   III: config, data (audit+bornes), evaluation (profils, atypiques)
 ├── models/
 │   ├── baseline/                           # 5 pipelines V0 (référence pédagogique)
 │   ├── optimized/                          # 5 candidats V5 (GridSearchCV, non retenus)
@@ -154,18 +203,28 @@ SMART_STARTUP_AQUATECH/
 │   ├── evaluate.py                          # évalue + contrôle non-régression (exit 1 si écart)
 │   ├── export_models.py                    # export joblib + rechargement vérifié
 │   └── predict.py                          # prédiction autonome (CLI, JSON, démos)
-├── tests/                                  # 31 tests pytest (tous réussis)
+├── tests/                                  # 59 tests pytest : classif (33), régression (13), clustering (13)
 │   ├── test_data.py, test_models.py, test_inference.py, test_api.py
 │   └── conftest.py
-├── figures/                                # 16 figures en français, 300 DPI
-├── results/
-│   ├── metrics/                            # model_metrics, cross_validation, matrices…
-│   ├── experiments/                        # journal V0–V7, gridsearch_best_params…
+├── figures/                                # I : 16 figures en français, 300 DPI
+│   ├── regression/                         # II : R1-R5 (distributions, prédictions, résidus, coefficients)
+│   └── clustering/                         # III: C1-C3 (coude/silhouette, regroupements, dispersion)
+├── results/                                # I : 41 fichiers (metrics, experiments, matrices, métadonnées)
+│   ├── regression/                         # II : métriques, CV, corrélations, évaluation finale
+│   ├── clustering/                         # III: K-Means final, profils, atypiques, exercice théorique
+│   ├── metrics/                            # I : model_metrics, cross_validation, matrices…
+│   ├── experiments/                        # I : journal V0–V7, gridsearch + exploration k (III)
 │   ├── confusion_matrices/
 │   └── experiment_metadata.json            # protocole, environnement, SHA-256
-├── references/bibliographie.md             # 23 références IEEE vérifiables
-├── rapport_classification.md               # rapport source : 21 questions + annexes A-E
-├── rapport_classification.docx / .pdf      # rapport final : 30 pages (21 questions, recommandations, annexes A et E)
+├── references/bibliographie.md             # 23 références IEEE vérifiables (Partie I)
+├── rapport_classification.md               # I : source — 21 questions + annexes A-E
+├── rapport_regression.md                   # II : source — 7 questions du cahier + annexes
+├── rapport_clustering.md                   # III: source — 11 questions + exercice théorique
+├── rapport_final_consolide.md              # synthèse des trois parties + déploiement
+├── rapport_classification.docx / .pdf      # I  : 30 pages (21 questions, recommandations)
+├── rapport_regression.docx / .pdf          # II : 17 pages (7 questions, MAE/RMSE/R²)
+├── rapport_clustering.docx / .pdf         # III: 17 pages (11 questions, profils, exercice)
+├── rapport_final_consolide.docx / .pdf    # synthèse 9 pages (3 parties + Partie IV)
 ├── requirements.txt
 ├── README.md                               # ce fichier
 └── LICENSE                                  # MIT (code) — données sources CC BY 4.0
@@ -227,7 +286,7 @@ Documentation interactive : http://127.0.0.1:8000/docs — détails et exemples 
   compare chaque métrique à `results/metrics/` (échoue si écart > 1e-6) ; la ligne 2900
   du jeu donne classe 0 dans le notebook, le script et l'API ; l'artefact rechargé dans
   un processus neuf reproduit exactement le modèle en mémoire.
-- **33 tests pytest** : invariants des données, reproduction des métriques de référence,
+- **59 tests pytest** : invariants des données, reproduction des métriques de référence,
   rechargement des artefacts, rejet propre des entrées invalides (422), signalement des
   extrapolations, endpoints de l'API.
 - **Anti-fuite** : toutes les transformations « apprenantes » vivent dans les pipelines,
@@ -239,7 +298,7 @@ Documentation interactive : http://127.0.0.1:8000/docs — détails et exemples 
 ```bash
 make help        # liste des cibles
 make install     # virtualenv + dépendances
-make test        # suite complète (33 tests)
+make test        # suite complète (59 tests)
 make evaluate    # non-régression : échoue si écart > 1e-6 vs résultats de référence
 make export      # régénère les 11 artefacts + métadonnées (vérifications incluses)
 make api         # démarre l'API (Swagger sur /docs)
@@ -248,7 +307,7 @@ make notebook    # réexécute le notebook complet
 
 Une **CI GitHub Actions** (`.github/workflows/ci.yml`) s'exécute à chaque push
 et pull request sur `main` : installation, contrôle syntaxe, non-régression des
-métriques (`scripts/evaluate.py`, échec si écart > 1e-6), 33 tests pytest,
+métriques (`scripts/evaluate.py`, échec si écart > 1e-6), 59 tests pytest,
 chargement des artefacts versionnés dans un contexte neuf et vérification des
 endpoints de l'API — badge de statut en tête de ce README.
 

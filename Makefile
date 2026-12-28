@@ -2,7 +2,7 @@
 # Raccourcis des opérations courantes. Python 3.12 requis.
 # Usage : make <cible>   (make help pour la liste)
 
-.PHONY: help install notebook train evaluate export predict api test test-fast lint clean bundle
+.PHONY: help install notebook notebook-regression notebook-clustering train evaluate export predict api test test-fast lint clean bundle
 
 PYTHON ?= python3
 VENV   ?= .venv
@@ -17,9 +17,17 @@ install: ## Crée le virtualenv et installe les dépendances
 	$(BIN)/pip install -r requirements.txt
 	@echo "Virtualenv prêt : source $(VENV)/bin/activate"
 
-notebook: ## Réexécute le notebook complet de haut en bas (≈ 12 min)
+notebook: ## Réexécute le notebook de classification de haut en bas (≈ 12 min)
 	$(BIN)/jupyter nbconvert --to notebook --execute --inplace \
 		notebooks/classification_aquaculture.ipynb
+
+notebook-regression: ## Réexécute le notebook de la Partie II (≈ 1 min)
+	$(BIN)/jupyter nbconvert --to notebook --execute --inplace \
+		notebooks/regression_fishprice.ipynb
+
+notebook-clustering: ## Réexécute le notebook de la Partie III (≈ 1 min)
+	$(BIN)/jupyter nbconvert --to notebook --execute --inplace \
+		notebooks/clustering_pondsdata.ipynb
 
 train: ## Entraîne les 5 modèles de la baseline et affiche les métriques
 	$(BIN)/python scripts/train.py
@@ -36,7 +44,7 @@ predict: ## Prédiction de démonstration sur 4 observations réelles du jeu
 api: ## Démarre l'API FastAPI (http://127.0.0.1:8000/docs)
 	$(BIN)/uvicorn api.main:app --reload
 
-test: ## Suite complète des tests pytest (33 tests)
+test: ## Suite complète des tests pytest (59 tests : I 33, II 13, III 13)
 	$(BIN)/pytest tests/ -v
 
 test-fast: ## Tests sans la CV des modèles optimisés (rapide)

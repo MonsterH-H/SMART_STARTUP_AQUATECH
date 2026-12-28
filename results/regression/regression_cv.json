@@ -1,0 +1,22 @@
+{
+  "cv_r2_moyenne": {
+    "Régression linéaire": 0.709661,
+    "Arbre de régression": 0.612435,
+    "KNN régression": 0.564669
+  },
+  "cv_r2_ecart_type": {
+    "Régression linéaire": 0.023094,
+    "Arbre de régression": 0.024904,
+    "KNN régression": 0.023991
+  },
+  "cv_mae_moyenne": {
+    "Régression linéaire": 39.471444,
+    "Arbre de régression": 45.315218,
+    "KNN régression": 48.148823
+  },
+  "cv_rmse_moyenne": {
+    "Régression linéaire": 49.477562,
+    "Arbre de régression": 57.176637,
+    "KNN régression": 60.606283
+  }
+}

@@ -1,6 +1,7 @@
-# CI du projet Smart Startup Aquatech (Partie I : Classification).
-# À chaque push/PR sur main : installation, vérification des artefacts,
-# non-régression des métriques, tests pytest et API, export vérifié.
+# CI du projet Smart Startup Aquatech — Parties I, II et III.
+# À chaque push/PR sur main : installation, syntaxe, non-régression des
+# métriques des trois activités, tests pytest (59), chargement des artefacts
+# versionnés et endpoints de l'API.
 # Les modèles étant versionnés dans le dépôt, la CI vérifie leur chargement
 # SANS réentraîner ni réécrire les artefacts (scripts/export_models.py reste
 # une opération locale volontaire).
@@ -34,12 +35,50 @@ jobs:
           pip install -r requirements.txt
 
       - name: Syntaxe des modules et scripts
-        run: python -m py_compile src/aqua_ml/*.py scripts/*.py api/*.py tests/*.py
+        run: python -m py_compile src/aqua_ml/*.py src/aqua_ml/regression/*.py src/aqua_ml/clustering/*.py scripts/*.py api/*.py tests/*.py
 
       - name: Non-régression des métriques (écart < 1e-6 vs results/metrics)
         run: python scripts/evaluate.py
 
-      - name: Tests pytest (données, modèles, inférence, API)
+      - name: Non-régression Partie II (régression FishPrice)
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "src")
+          import pandas as pd
+          from aqua_ml.regression import config, data, training, evaluation
+
+          df = data.load_dataset()
+          X_train, X_test, y_train, y_test = data.make_split(df)
+          models = config.build_baseline_models()
+          training.train_baseline_models(X_train, y_train, models)
+          m = evaluation.evaluate_models(models, X_test, y_test)
+          ref = pd.read_csv(config.METRICS_DIR / "regression_metrics.csv", index_col=0)
+          for model in m.index:
+              for col in ("mae_test", "rmse_test", "r2_test"):
+                  assert abs(m.loc[model, col] - ref.loc[model, col]) < 1e-6, \
+                      f"{model}.{col} diverge"
+          print("Partie II : métriques reproduites à 1e-6 près")
+          PY
+
+      - name: Non-régression Partie III (clustering Pondsdata)
+        run: |
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "src")
+          from aqua_ml.clustering import config, data, evaluation
+
+          df = data.load_dataset()
+          assert len(df) == 18053
+          _, _, labels, metrics = evaluation.fit_and_evaluate(df)
+          ref = json.loads(
+              (config.METRICS_DIR / "clustering_kmeans_final.json").read_text())
+          assert abs(metrics["inertie"] - ref["inertie"]) < 1e-6
+          assert abs(metrics["silhouette"] - ref["silhouette"]) < 1e-6
+          print("Partie III : K-Means reproduit (inertie + silhouette) à 1e-6 près")
+          PY
+
+      - name: Tests pytest (classification, régression, clustering, API)
         run: pytest tests/ -v
 
       - name: Chargement des artefacts versionnés (nouveau contexte)
@@ -50,7 +89,6 @@ jobs:
           from aqua_ml.export import load_production_model
           from aqua_ml.data import load_dataset
           from aqua_ml import config
-          import pandas as pd
 
           model = load_production_model()
           df = load_dataset()
@@ -82,4 +120,4 @@ jobs:
 
       - name: Résumé
         if: always()
-        run: echo "CI terminée (deps, syntaxe, non-régression, pytest, artefacts, API)"
+        run: echo "CI terminée (deps, syntaxe, non-régression I+II+III, pytest 59, artefacts, API)"

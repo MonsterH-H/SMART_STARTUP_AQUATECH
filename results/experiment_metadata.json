@@ -192,7 +192,9 @@
         "10%": 0.666
       }
     },
-    "section_exploitation": "Section 15 du notebook : export joblib des 5 modèles baseline, des 5 candidats optimisés V5 (models/optimized/, statut expérimental non retenu, fidélité CV vérifiée < 1e-6 vs gridsearch_best_params.json) et du pipeline final (models/production/), rechargement vérifié depuis le disque, inférence autonome (scripts/predict.py), API FastAPI (api/) testée par 33 tests pytest (tests/)."
+    "section_exploitation": "Section 15 du notebook : export joblib des 5 modèles baseline, des 5 candidats optimisés V5 (models/optimized/, statut expérimental non retenu, fidélité CV vérifiée < 1e-6 vs gridsearch_best_params.json) et du pipeline final (models/production/), rechargement vérifié depuis le disque, inférence autonome (scripts/predict.py), API FastAPI (api/) testée par 33 tests pytest (tests/).",
+    "partie_ii_regression": "REGRESSION_FishPrice.csv (2 281 obs.) : cible Price.TL, split 80/20 non stratifié (1 824/457, graine 42), 3 modèles imposés (linéaire fit_intercept=True, arbre max_depth=5, KNN k=5 standardisé) — notebook notebooks/regression_fishprice.ipynb (34 cellules), rapport rapport_regression.pdf (17 p.), résultats results/regression/.",
+    "partie_iii_clustering": "CLUSTERING_Pondsdata.csv (18 102 relevés → 18 053 après audit : 47 lignes incomplètes et 2 pH impossibles écartés, 0,27 %) : K-Means k=3, n_init=10, graine 42, 7 mesures standardisées — silhouette 0,404, profils sain/intermédiaire/dégradé ; notebook notebooks/clustering_pondsdata.ipynb (34 cellules), rapport rapport_clustering.pdf (17 p.), résultats results/clustering/."
   },
   "verifications": {
     "manuelle_vs_scikitlearn": {
@@ -231,11 +233,12 @@
     "metadonnees_modeles": "models/model_metadata.json"
   },
   "verification_qualite": {
-    "tests_pytest": "33 tests, tous réussis (tests/test_data, test_models, test_inference, test_api ; dont vérification de fidélité CV des 5 candidats V5 exportés)",
+    "tests_pytest": "59 tests, tous réussis : classification (33 — données, modèles, inférence, API), régression (13 — invariants, split, métriques à 1e-6, coefficients), clustering (13 — audit, K-Means, profils, atypiques, exercice théorique)",
     "coherence_metriques": "scripts/evaluate.py : chaque métrique coïncide avec results/metrics/ (écart < 1e-6)",
     "rechargement_artefact": "models/production/random_forest_final.joblib rechargé dans un processus Python neuf (scripts/export_models.py)",
     "api_endpoints": "GET /health, GET /model-info, POST /predict, POST /predict-batch testés sur serveur uvicorn réel (HTTP 200) ; entrées invalides rejetées en 422",
     "coherence_notebook_script_api": "ligne 2900 → classe 0 (confiance 1,0) dans le notebook, scripts/predict.py et l'API",
-    "automatisation": "Makefile (make help/test/evaluate/export/api/notebook) et CI GitHub Actions (.github/workflows/ci.yml) : non-régression des métriques, tests, chargement des artefacts et endpoints API à chaque push/PR sur main"
+    "automatisation": "Makefile (make help/test/evaluate/export/api/notebook) et CI GitHub Actions (.github/workflows/ci.yml) : non-régression des métriques, tests, chargement des artefacts et endpoints API à chaque push/PR sur main",
+    "rapports": "Quatre rapports PDF : rapport_classification.pdf (30 p., 21 questions), rapport_regression.pdf (17 p., 7 questions), rapport_clustering.pdf (17 p., 11 questions), rapport_final_consolide.pdf (9 p., synthèse des trois parties + architecture de déploiement)"
   }
 }

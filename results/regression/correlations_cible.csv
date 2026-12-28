@@ -1,0 +1,9 @@
+variable,moyenne,ecart_type,correlation_pearson,correlation_spearman
+Weight.g,504.962,147.758,0.7939,0.7789
+Length.cm,39.819,10.027,0.2338,0.2292
+Cost.TL,49.608,18.889,0.1753,0.1768
+Height.cm,8.043,2.055,0.0419,0.0416
+Age.years,9.894,5.517,0.0296,0.0296
+Quality Score,49.566,28.375,-0.0189,-0.0121
+Season Availability,0.549,0.261,0.0166,0.0106
+Width.cm,9.898,3.021,-0.0087,-0.0134
